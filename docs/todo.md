@@ -22,7 +22,8 @@
 - [x] Testi di Termini e Privacy Policy in italiano e inglese (`docs/legal/`).
 - [ ] *(Insieme)* Creare le pagine wiki `warera-classifiche/termini` e `warera-classifiche/privacy` su r/WarEraITA e riservarne la modifica ai mod.
 - [ ] *(Insieme)* Compilare la pagina dell'app (descrizione breve, link a Termini e Privacy, icona): vedi `docs/pagina-app.md`.
-- [ ] **Decidere sul logo WarEra:** permesso scritto dagli sviluppatori oppure emblema nostro (Devvit Rules).
+- [x] Logo WarEra sostituito da un emblema nostro (mappamondo SVG, Devvit Rules).
+- [ ] Icona dell'app per la pagina nell'App Directory, con lo stesso mappamondo.
 - [ ] Verificare dal telefono gli avatar del post di prova `t3_1yhqeyc`.
 - [ ] Proteggere le route `/api/` delle azioni manuali con un controllo moderatore lato server.
 

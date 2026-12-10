@@ -31,9 +31,9 @@ Fonte: documentazione ufficiale nel repo [`reddit/devvit-docs`](https://github.c
 - Limiti: solo `https`, **timeout di 30 s per richiesta**. Una singola chiamata batch WarEra dura pochi secondi, quindi va bene.
 - Un'app che usa `fetch` deve avere **Termini e condizioni** e una **Privacy Policy** collegati nei dettagli dell'app.
 
-## Immagini (logo e avatar)
+## Immagini (emblema, bandiere e avatar)
 - Il client non può fare fetch esterni. Per le immagini la strada documentata è:
-  - **logo:** incluso negli asset statici del client;
+  - **emblema:** mappamondo SVG inline in `index.html` (niente logo WarEra, vedi Devvit Rules); bandiere SVG in `public/flags/`;
   - **avatar:** `media.upload({ url, type: 'image' })` lato server, che li ricarica su Reddit e restituisce un `mediaUrl` ospitato da Reddit. Si fa durante lo snapshot, solo per i 10 della Top 10.
 - **Verificato in playtest (2026-12-10):** `<img src="https://media.warera.io/...">` nella webview **non viene caricato**. Gli avatar vanno ricaricati con `media.upload` (fatto in `hostAvatars`, `src/server/publish.ts`).
 - Il playtest ricarica l'app a ogni modifica dei file. Lanciare in parallelo un'altra build (es. `npm run build:client`) può creare due upload della stessa versione e far fermare il playtest con *"This AppVersion already exists"*: in quel caso basta rilanciare `npm run playtest`.

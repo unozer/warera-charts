@@ -380,15 +380,11 @@ def main() -> None:
       text-transform: uppercase;
     }}
     .brand-logo {{
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      object-fit: contain;
-      background: #080E0F;
-      border: 1px solid rgba(220, 93, 95, 0.55);
-      box-shadow: 0 0 12px rgba(220, 93, 95, 0.22);
-      padding: 2px;
+      width: 32px;
+      height: 32px;
       flex-shrink: 0;
+      color: inherit;
+      filter: drop-shadow(0 0 6px rgba(220, 93, 95, 0.35));
     }}
     .title {{
       font-family: var(--we-mono);
@@ -549,7 +545,11 @@ def main() -> None:
   <div class="card">
     <div class="header">
       <div class="brand">
-        <img class="brand-logo" src="https://warera.io/android-chrome-192x192.png?v=3" alt="WarEra Logo" />
+        <svg class="brand-logo" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.6" />
+          <ellipse cx="12" cy="12" rx="4.3" ry="10" fill="none" stroke="currentColor" stroke-width="1.3" />
+          <path d="M12 2v20M2 12h20M3.4 7h17.2M3.4 17h17.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+        </svg>
         <span>WARERA</span>
       </div>
       <div class="title">TOP 10 - DANNO SETTIMANALE</div>

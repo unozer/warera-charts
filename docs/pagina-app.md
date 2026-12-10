@@ -19,7 +19,7 @@ Pagina: <https://developers.reddit.com/apps/warera-classifiche> → impostazioni
 | Descrizione / About | Presa dal `README.md` nella root, già pronto, in inglese. Si aggiorna a ogni `devvit upload`/`publish`. |
 | Terms and Conditions | `https://www.reddit.com/r/WarEraITA/wiki/warera-classifiche/termini` |
 | Privacy Policy | `https://www.reddit.com/r/WarEraITA/wiki/warera-classifiche/privacy` |
-| Icona | Da decidere: un'icona nostra, **non** il logo WarEra (vedi sotto). |
+| Icona | Il nostro mappamondo (lo stesso della card), **non** il logo WarEra. |
 
 ## Pagine wiki da creare su r/WarEraITA
 
@@ -32,9 +32,4 @@ Il wiki di Reddit usa Markdown, quindi i file si incollano così come sono. Dopo
 
 ## Logo e marchio WarEra
 
-Le Devvit Rules vietano loghi e marchi di terzi **senza permesso scritto** ("You may not use external logos or trademarks in your app without express written permission"; "Don't use third-party IP w/o permission"). Oggi la card mostra il logo ufficiale WarEra (`public/logo.png`). Le strade possibili:
-
-1. **Chiedere un permesso scritto** agli sviluppatori di WarEra (Discord o email) per usare logo e nome in un'app della community.
-2. **Togliere il logo** e usare un emblema nostro (es. la fiamma già usata per il danno), tenendo il nome "WarEra" solo come riferimento descrittivo ("classifiche di WarEra").
-
-Decisione: vedi `decisioni.md`.
+Le Devvit Rules vietano loghi e marchi di terzi **senza permesso scritto** ("You may not use external logos or trademarks in your app without express written permission"; "Don't use third-party IP w/o permission"). **Deciso:** il logo ufficiale è stato tolto. La card usa un emblema nostro, un mappamondo stilizzato nello stesso rosso della scritta, e il nome "WarEra" resta solo come riferimento descrittivo. Dettagli in `decisioni.md` §10.

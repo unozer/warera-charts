@@ -22,7 +22,7 @@ devvit.json            Configurazione app Devvit (nome, permessi HTTP/Redis, men
 src/shared/            Tipi, formato danni (come il gioco), settimana/titolo ISO — server e client
 src/server/            Server Devvit: client API WarEra, snapshot, pubblicazione, cron, menu
 src/client/            Card del post (webview): legge /api/leaderboard e disegna la Top 10
-public/                Pagina del post (index.html, logo) e bundle client generato
+public/                Pagina del post (index.html, bandiere SVG) e bundle client generato
 tools/                 Script di build multipiattaforma (clean, watch)
 preview/               Anteprima locale della card in Python (non fa parte dell'app)
 docs/                  Documentazione
