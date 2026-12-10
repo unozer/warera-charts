@@ -187,7 +187,7 @@ def main() -> None:
     }}
     .card {{
       width: 100%;
-      max-width: 720px;
+      max-width: 680px;
       background-color: var(--we-surface);
       background-image:
         linear-gradient(rgba(45, 212, 191, 0.03) 1px, transparent 1px),
@@ -196,31 +196,31 @@ def main() -> None:
       border: 1px solid var(--we-border);
       border-top: 3px solid var(--we-red);
       border-radius: 8px;
-      padding: 22px 20px 20px;
+      padding: 18px 16px 16px;
       box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
     }}
     .header {{
       text-align: center;
-      margin-bottom: 16px;
-      padding-bottom: 14px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--we-border);
     }}
     .brand {{
       font-family: var(--we-mono);
-      font-size: 13px;
+      font-size: 11px;
       letter-spacing: 3.5px;
       color: var(--we-red);
       font-weight: 700;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       text-transform: uppercase;
     }}
     .title {{
       font-family: var(--we-mono);
-      font-size: 23px;
+      font-size: 19px;
       font-weight: 800;
       letter-spacing: 0.6px;
       color: #FFFFFF;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       text-transform: uppercase;
     }}
     .meta {{
@@ -228,36 +228,36 @@ def main() -> None:
       flex-direction: column;
       align-items: center;
       gap: 8px;
-      font-size: 13px;
+      font-size: 12px;
       color: var(--we-muted);
     }}
     .badge {{
       background: rgba(13, 21, 22, 0.75);
       border: 1px solid var(--we-border);
-      padding: 5px 12px;
+      padding: 4px 10px;
       border-radius: 4px;
       color: var(--we-text);
       font-weight: 600;
-      font-size: 13px;
+      font-size: 12px;
       letter-spacing: 0.2px;
     }}
     .week-range {{
       font-family: var(--we-mono);
-      font-size: 13.5px;
-      font-weight: 600;
-      color: #B6C7C9;
-      letter-spacing: 0.4px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #DCE6E7;
+      letter-spacing: 0.5px;
     }}
     .list {{
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }}
     .row {{
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 14px;
+      padding: 8px 12px;
       border-radius: 6px;
       background: rgba(13, 21, 22, 0.65);
       border: 1px solid var(--we-border);
@@ -286,24 +286,24 @@ def main() -> None:
     .row-left {{
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       min-width: 0;
     }}
     .pos {{
       font-family: var(--we-mono);
-      width: 30px;
+      width: 26px;
       text-align: center;
       font-weight: 700;
-      font-size: 15px;
+      font-size: 13px;
       color: var(--we-muted);
       flex-shrink: 0;
     }}
     .rank-1 .pos, .rank-2 .pos, .rank-3 .pos {{
-      font-size: 20px;
+      font-size: 17px;
     }}
     .avatar {{
-      width: 38px;
-      height: 38px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       object-fit: cover;
       border: 1px solid var(--we-border);
@@ -316,18 +316,18 @@ def main() -> None:
       justify-content: center;
       font-family: var(--we-mono);
       font-weight: 700;
-      font-size: 15px;
+      font-size: 13px;
       color: var(--we-text);
     }}
     .player-info {{
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       min-width: 0;
     }}
     .username {{
       font-weight: 600;
-      font-size: 16px;
+      font-size: 14px;
       color: #FFFFFF;
       white-space: nowrap;
       overflow: hidden;
@@ -335,11 +335,11 @@ def main() -> None:
     }}
     .country-tag {{
       font-family: var(--we-mono);
-      font-size: 12px;
+      font-size: 10.5px;
       color: var(--we-muted);
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 2px 7px;
+      padding: 1px 6px;
       border-radius: 4px;
       flex-shrink: 0;
     }}
@@ -353,12 +353,12 @@ def main() -> None:
     .score {{
       font-family: var(--we-mono);
       font-weight: 700;
-      font-size: 16px;
+      font-size: 14px;
       color: var(--we-gold);
       font-variant-numeric: tabular-nums;
     }}
     .unit {{
-      font-size: 15px;
+      font-size: 13px;
     }}
   </style>
 </head>
