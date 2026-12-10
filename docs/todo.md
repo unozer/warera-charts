@@ -9,15 +9,17 @@
 ## Fase 2: Setup Progetto Devvit
 - [ ] Inizializzare il progetto Devvit (`npm create devvit` / struttura `devvit.json`, `src/server`, `src/client`).
 - [ ] Configurare i permessi in `devvit.json` (accesso API Reddit, chiamate HTTP verso `api2.warera.io`, Redis, Scheduler).
-- [ ] Implementare il client server-side per interrogare `api2.warera.io/trpc/` (e gestire eventuale cache/rate limit o fallback).
+- [ ] Implementare il client server-side per interrogare `api2.warera.io/trpc/`: pausa su `ratelimit-remaining`/`ratelimit-reset`, retry su 429/5xx, voci batch fallite ritentate e snapshot annullato se restano mancanti (logica di riferimento in `preview/generate_preview.py`).
+- [ ] Verificare con un `devvit playtest` minimo, **prima** del resto: (a) se il dominio `api2.warera.io` per le chiamate HTTP richiede approvazione Reddit; (b) se il post può caricare immagini esterne (`warera.io`, `media.warera.io`) o se logo e avatar vanno inclusi nell'app o caricati con `media.upload`.
 
 ## Fase 3: Grafica Custom Post (HTML/CSS)
 - [x] Creare script di anteprima locale (`preview/generate_preview.py`) con dati reali di oggi (`preview/classifica.html`, `preview/data.json`).
 - [x] Validare/rifinire il layout HTML/CSS insieme all'utente (tema WarEra `#0D1516`, logo ufficiale, avatar tondi, icona fiamma SVG, settimana estesa).
+- [x] Correzioni allo script di anteprima (2026-12-10): errori batch non più ignorati, rate limit letto dagli header, formato danni identico al gioco, settimana/anno ISO dallo snapshot, escape HTML, output UTF-8 su Windows.
 - [ ] Adattare il template HTML/CSS per Devvit Web (`src/client/index.html`) gestendo vista compatta ed espansa.
 
 ## Fase 4: Automazione & Test
-- [ ] Implementare il cron di snapshot (`50 23 * * 0` e `55 23 * * 0` UTC) con salvataggio idempotente su Redis.
+- [ ] Implementare il cron di snapshot (`50 23 * * 0` e `55 23 * * 0` UTC) con salvataggio idempotente su Redis e le regole di validità di `decisioni.md` §2 (prima di 00:00 UTC, nessun utente mancante, danno totale non in calo).
 - [ ] Implementare il cron di pubblicazione (`0 4,5 * * 1` UTC → `06:00 Europe/Rome`) con `reddit.submitCustomPost`, titolo `Classifica danni settimana X - YYYY` e flair `classifiche` (senza sticky automatico per ora).
 - [ ] *(Opzionale futuro)* Sentire gli altri mod per eventuale sticky automatico su slot 2.
 - [ ] Aggiungere un comando manuale da menu moderatore per testare snapshot e pubblicazione in qualsiasi momento (su subreddit di test o `r/WarEraITA`).

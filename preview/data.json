@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-10T12:24:32.465989+00:00",
-  "totalUsersScanned": 305,
+  "generatedAt": "2026-12-10T18:02:26.564748+00:00",
+  "totalUsersScanned": 309,
   "top10": [
     {
       "id": "6969525d94c35f7bd58c7e5b",
@@ -9,8 +9,8 @@
       "countryCode": "si",
       "countryName": "Slovenia",
       "countryFlag": "🇸🇮",
-      "damage": 31319080,
-      "damageFormatted": "31.3M"
+      "damage": 32470714,
+      "damageFormatted": "32.47M"
     },
     {
       "id": "69ae88ea84786b5c772ef9a7",
@@ -19,8 +19,8 @@
       "countryCode": "si",
       "countryName": "Slovenia",
       "countryFlag": "🇸🇮",
-      "damage": 26202662,
-      "damageFormatted": "26.2M"
+      "damage": 29669019,
+      "damageFormatted": "29.67M"
     },
     {
       "id": "69df77a40e1f8588dc6a8081",
@@ -29,48 +29,8 @@
       "countryCode": "it",
       "countryName": "Italia",
       "countryFlag": "🇮🇹",
-      "damage": 23688984,
-      "damageFormatted": "23.7M"
-    },
-    {
-      "id": "69771149bb31638073c34dc3",
-      "username": "Chaos_imo",
-      "avatarUrl": "https://media.warera.io/avatars/69771149bb31638073c34dc3-1771018091112-vgod2g3g.png",
-      "countryCode": "si",
-      "countryName": "Slovenia",
-      "countryFlag": "🇸🇮",
-      "damage": 22696167,
-      "damageFormatted": "22.7M"
-    },
-    {
-      "id": "69ce6f3724a65424203d7013",
-      "username": "Palmiro_Togliatti",
-      "avatarUrl": "https://media.warera.io/avatars/69ce6f3724a65424203d7013-1796121645191-srknvss9.png",
-      "countryCode": "si",
-      "countryName": "Slovenia",
-      "countryFlag": "🇸🇮",
-      "damage": 20660492,
-      "damageFormatted": "20.7M"
-    },
-    {
-      "id": "69d3bf008137730fe4345d1e",
-      "username": "Gio_32_Warrior",
-      "avatarUrl": "https://media.warera.io/avatars/69d3bf008137730fe4345d1e-1788185120664-wnkccmgv.png",
-      "countryCode": "si",
-      "countryName": "Slovenia",
-      "countryFlag": "🇸🇮",
-      "damage": 19955427,
-      "damageFormatted": "20.0M"
-    },
-    {
-      "id": "69da83234336cd270a198f29",
-      "username": "xiosolox",
-      "avatarUrl": "https://media.warera.io/avatars/69da83234336cd270a198f29-1776753762234-z24psck2.jpg",
-      "countryCode": "li",
-      "countryName": "Liechtenstein",
-      "countryFlag": "🇱🇮",
-      "damage": 19850425,
-      "damageFormatted": "19.9M"
+      "damage": 27499177,
+      "damageFormatted": "27.5M"
     },
     {
       "id": "696951ebf8fa9f2c178a3a5c",
@@ -79,28 +39,68 @@
       "countryCode": "si",
       "countryName": "Slovenia",
       "countryFlag": "🇸🇮",
-      "damage": 19788624,
-      "damageFormatted": "19.8M"
+      "damage": 25344014,
+      "damageFormatted": "25.34M"
     },
     {
-      "id": "696fe534461406ffbefd11c0",
-      "username": "LordGattoRosso",
-      "avatarUrl": "https://media.warera.io/avatars/696fe534461406ffbefd11c0-1796583379340-v3zalnnz.png",
-      "countryCode": "it",
-      "countryName": "Italia",
-      "countryFlag": "🇮🇹",
-      "damage": 19721298,
-      "damageFormatted": "19.7M"
-    },
-    {
-      "id": "6a181d88174bfac0e839d39f",
-      "username": "CoccoBill",
-      "avatarUrl": "https://media.warera.io/avatars/6a181d88174bfac0e839d39f-1792841663544-r8ajjims.png",
+      "id": "6a411c93acbed8c908b4c74a",
+      "username": "AntonioGramish",
+      "avatarUrl": "https://media.warera.io/avatars/6a411c93acbed8c908b4c74a-1792848338127-fx4tqq8m.png",
       "countryCode": "si",
       "countryName": "Slovenia",
       "countryFlag": "🇸🇮",
-      "damage": 19370461,
-      "damageFormatted": "19.4M"
+      "damage": 24577562,
+      "damageFormatted": "24.58M"
+    },
+    {
+      "id": "69ce6f3724a65424203d7013",
+      "username": "Palmiro_Togliatti",
+      "avatarUrl": "https://media.warera.io/avatars/69ce6f3724a65424203d7013-1796121645191-srknvss9.png",
+      "countryCode": "si",
+      "countryName": "Slovenia",
+      "countryFlag": "🇸🇮",
+      "damage": 24315378,
+      "damageFormatted": "24.32M"
+    },
+    {
+      "id": "6a65e9b725cc3dc563291f49",
+      "username": "Alek_96",
+      "avatarUrl": "https://media.warera.io/avatars/6a65e9b725cc3dc563291f49-1785065087087-gvo5nanv.webp",
+      "countryCode": "it",
+      "countryName": "Italia",
+      "countryFlag": "🇮🇹",
+      "damage": 24157522,
+      "damageFormatted": "24.16M"
+    },
+    {
+      "id": "69d3bf008137730fe4345d1e",
+      "username": "Gio_32_Warrior",
+      "avatarUrl": "https://media.warera.io/avatars/69d3bf008137730fe4345d1e-1788185120664-wnkccmgv.png",
+      "countryCode": "si",
+      "countryName": "Slovenia",
+      "countryFlag": "🇸🇮",
+      "damage": 23292765,
+      "damageFormatted": "23.29M"
+    },
+    {
+      "id": "69771149bb31638073c34dc3",
+      "username": "Chaos_imo",
+      "avatarUrl": "https://media.warera.io/avatars/69771149bb31638073c34dc3-1771018091112-vgod2g3g.png",
+      "countryCode": "si",
+      "countryName": "Slovenia",
+      "countryFlag": "🇸🇮",
+      "damage": 23254360,
+      "damageFormatted": "23.25M"
+    },
+    {
+      "id": "69d2ed249f38d300d59a2af1",
+      "username": "frappa10",
+      "avatarUrl": "https://media.warera.io/avatars/69d2ed249f38d300d59a2af1-1793011708836-zc9zsqg5.webp",
+      "countryCode": "it",
+      "countryName": "Italia",
+      "countryFlag": "🇮🇹",
+      "damage": 22494882,
+      "damageFormatted": "22.49M"
     }
   ]
 }

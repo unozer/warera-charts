@@ -18,6 +18,11 @@ In questo file vengono tracciate le scelte tecniche e operative prese durante lo
   1. **Doppio Snapshot di sicurezza:** Domenica alle **23:50 UTC** (`50 23 * * 0`) e alle **23:55 UTC** (`55 23 * * 0`) — legge i dati da WarEra e li salva in **Redis** di Devvit. Lo snapshot delle 23:55 sovrascrive quello delle 23:50 solo se va a buon fine.
   2. **Pubblicazione:** Lunedì alle **06:00 ora italiana (`Europe/Rome`)** tutto l'anno — cron su `0 4,5 * * 1` (04:00 e 05:00 UTC) con controllo nel codice dell'ora `Europe/Rome == 6` (per gestire automaticamente ora solare UTC+1 e ora legale UTC+2) e flag di idempotenza su Redis.
 - **Motivazione:** Le classifiche settimanali di WarEra si azzerano la domenica alle 24:00 UTC; il doppio snapshot protegge da eventuali timeout momentanei dell'API o ritardi dello scheduler poco prima del reset.
+- **Regole di validità dello snapshot** (aggiunte il 2026-12-10). Un cron in ritardo che parte dopo il reset riceverebbe danni azzerati e la chiamata "andrebbe a buon fine", sovrascrivendo lo snapshot buono. Uno snapshot si salva solo se:
+  1. è iniziato **e** terminato prima di lunedì 00:00 UTC (stessa settimana di gioco);
+  2. tutti gli utenti sono stati scaricati (solo `NOT_FOUND` è scartabile, vedi `api-warera.md`);
+  3. se esiste già uno snapshot della stessa settimana, il **danno totale** del nuovo è ≥ di quello vecchio (nella settimana il danno può solo crescere).
+- **Chiave dello snapshot:** ogni snapshot salva `capturedAt` (UTC) e la settimana ISO (`anno-settimana`). La pubblicazione del lunedì legge lo snapshot della settimana **precedente**; se manca, non pubblica e lo segnala ai mod.
 
 ### 3. Documentazione di progetto
 - **Decisione:** Mantenere tutta la documentazione, le decisioni e la lista delle attività in file Markdown nella cartella `docs/`.
@@ -38,6 +43,8 @@ In questo file vengono tracciate le scelte tecniche e operative prese durante lo
 ### 6. Layout Card e Formato Post Reddit
 - **Decisione:**
   - **Stile grafico:** Palette ufficiale WarEra (`#0D1516` / `#121E20`, font `Cascadia Mono`, accenti `#DC5D5F` e `#F5C451`), logo ufficiale con riquadro scuro, avatar tondi, icona fiamma SVG per il danno, lista nazioni per esteso e range settimana in italiano (es. `07 - 13 Dicembre 2026`).
-  - **Titolo post:** `Classifica danni settimana <X> - <ANNO>` (dove `<X>` è il numero della settimana ISO nell'anno).
+  - **Titolo post:** `Classifica danni settimana <X> - <ANNO>`, dove `<X>` e `<ANNO>` sono settimana e **anno ISO** calcolati dalla data dello snapshot (in UTC), **non** dalla data di pubblicazione. Esempio: lo snapshot del 03/01/2027 dà `settimana 53 - 2026` (il 2026 ha 53 settimane ISO).
+  - **Formato numeri:** identico al gioco (`Intl.NumberFormat` compatto `en-US`, max 2 decimali, `k`/`M`/`B`), vedi `api-warera.md`.
+  - **Sicurezza:** username e URL avatar sono scelti dai giocatori; nel template vanno sempre con escape (o `textContent`), e gli avatar solo se `https://`.
   - **Post Flair:** `classifiche` (risolto automaticamente dai template del subreddit).
   - **Sticky:** **Disabilitato per ora** (su `r/WarEraITA` ci sono già 2 post pinnati; da verificare con gli altri mod se attivare in seguito la sostituzione automatica dello slot 2).
