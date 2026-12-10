@@ -1,0 +1,27 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "warera-charts",
+  "server": {},
+  "permissions": {
+    "http": {
+      "enable": true,
+      "domains": ["api2.warera.io"]
+    },
+    "redis": true
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "WarEra: test snapshot classifica",
+        "description": "Scarica ora i danni settimanali (Italia + proxy) e mostra il primo in classifica. Non salva e non pubblica nulla.",
+        "forUserType": "moderator",
+        "location": "subreddit",
+        "endpoint": "/internal/menu/test-snapshot"
+      }
+    ]
+  },
+  "scripts": {
+    "dev": "npm run watch",
+    "build": "npm run build"
+  }
+}

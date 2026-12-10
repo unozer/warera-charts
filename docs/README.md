@@ -15,6 +15,27 @@ Sistema automatico per pubblicare ogni lunedì su [r/WarEraITA](https://www.redd
 - **Backend & Scheduling:** Server Devvit ospitato su Reddit con cron integrati in `devvit.json` e persistenza su **Redis** di Devvit.
 - **Fonte dati:** API tRPC di WarEra (`https://api2.warera.io/trpc/`).
 
+## Struttura del repo
+
+```text
+devvit.json            Configurazione app Devvit (nome, permessi HTTP/Redis, menu, script)
+src/shared/            Tipi, formato danni (come il gioco), settimana/titolo ISO — server e client
+src/server/            Server Devvit: client API WarEra, snapshot, endpoint /internal/
+preview/               Anteprima locale della card in Python (non fa parte dell'app)
+docs/                  Documentazione
+```
+
+## Comandi
+
+| Comando | Cosa fa |
+| :--- | :--- |
+| `npm install` | Installa le dipendenze (Node ≥ 24, consigliato 24.18 come da `.nvmrc`) |
+| `npm test` | Typecheck, lint (Biome), test unitari e build |
+| `npm run login` | Login Devvit con il proprio account Reddit (una volta sola) |
+| `npm run upload` | Build e `devvit upload`: registra l'app e crea il subreddit privato di test |
+| `npm run playtest` | Installa l'app sul subreddit di test con aggiornamento automatico e log nel terminale |
+| `python preview/generate_preview.py [--cache]` | Rigenera l'anteprima HTML con i dati reali |
+
 ## Indice documentazione
 
 - [api-warera.md](./api-warera.md) — Endpoint WarEra, rate limit, `countryId` Italia e strategia tRPC batching.

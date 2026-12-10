@@ -40,6 +40,17 @@ In questo file vengono tracciate le scelte tecniche e operative prese durante lo
   - **Nazioni incluse:** **Italia** (`it`) + le 3 nazioni proxy italiane: **Slovenia** (`si`), **Liechtenstein** (`li`), **Mongolia** (`mn`).
 - **Motivazione:** Le 3 nazioni proxy ospitano giocatori italiani che devono comparire nella classifica della community `r/WarEraITA`. In grafica/tabella possiamo mostrare la bandiera della nazione di appartenenza (o un badge) accanto a ciascun player.
 
+### 7. Struttura del progetto Devvit
+- **Decisione:** Partire dal template ufficiale **`reddit/devvit-template-bare`** (commit `13dd59e`, Devvit `0.15.7`), copiato nella root del repo invece di usare il wizard `npm create devvit`, che richiede il login.
+- **Motivazione:**
+  - Senza framework (server Node `http`, build con esbuild): la card è HTML/CSS statico e React non serve.
+  - Test con il runner integrato di Node, typecheck TypeScript e lint Biome già configurati, più la CI GitHub.
+- **Dettagli:**
+  - Nome app `warera-charts` (globale su Reddit: se al primo upload risulta occupato, va cambiato in `devvit.json`).
+  - Per ora **solo server**: il post (`post` in `devvit.json`, `src/client`) arriva con la Fase 3.
+  - Il client API e le regole di snapshot sono il porting in TypeScript della logica già verificata in `preview/generate_preview.py`, con test sull'API simulata.
+  - Menu moderatore *"WarEra: test snapshot classifica"*: esegue uno snapshot senza salvare né pubblicare e mostra un toast. Serve a verificare dal subreddit di test che il dominio `api2.warera.io` funzioni.
+
 ### 6. Layout Card e Formato Post Reddit
 - **Decisione:**
   - **Stile grafico:** Palette ufficiale WarEra (`#0D1516` / `#121E20`, font `Cascadia Mono`, accenti `#DC5D5F` e `#F5C451`), logo ufficiale con riquadro scuro, avatar tondi, icona fiamma SVG per il danno, lista nazioni per esteso e range settimana in italiano (es. `07 - 13 Dicembre 2026`).

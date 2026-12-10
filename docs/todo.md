@@ -7,9 +7,14 @@
 - [x] Verificare i prerequisiti locali per Devvit (`node v24.14.0` e `npm 11.16.0` già installati).
 
 ## Fase 2: Setup Progetto Devvit
-- [ ] Inizializzare il progetto Devvit (`npm create devvit` / struttura `devvit.json`, `src/server`, `src/client`).
-- [ ] Configurare i permessi in `devvit.json` (accesso API Reddit, chiamate HTTP verso `api2.warera.io`, Redis, Scheduler).
-- [ ] Implementare il client server-side per interrogare `api2.warera.io/trpc/`: pausa su `ratelimit-remaining`/`ratelimit-reset`, retry su 429/5xx, voci batch fallite ritentate e snapshot annullato se restano mancanti (logica di riferimento in `preview/generate_preview.py`).
+- [x] Inizializzare il progetto Devvit dal template `devvit-template-bare` (`devvit.json`, `src/server`, `src/shared`, test, CI). Vedi `decisioni.md` §7.
+- [x] Configurare i permessi in `devvit.json`: HTTP verso `api2.warera.io` e Redis. Lo scheduler va aggiunto in Fase 4.
+- [x] Implementare il client server-side per `api2.warera.io/trpc/` (`src/server/warera.ts`): pausa su `ratelimit-remaining`/`ratelimit-reset`, retry su 429/5xx/rete, voci batch fallite ritentate e snapshot annullato se restano mancanti, batch in parallelo (4).
+- [x] Snapshot e regole di validità (`src/server/snapshot.ts`: `takeSnapshot`, `rejectReason`) con test.
+- [x] Menu moderatore *"WarEra: test snapshot classifica"* (solo toast + log, non salva e non pubblica).
+- [ ] *(Utente)* `npm run login` e poi `npm run upload`: registra l'app, crea il subreddit privato di test e **avvia la revisione del dominio** `api2.warera.io`.
+- [ ] Dopo l'approvazione del dominio: `npm run playtest`, poi dal subreddit di test usare il menu *"WarEra: test snapshot classifica"*.
+- [ ] Aggiornare Node a 24.18 (`.nvmrc`, consigliato dal template; ora c'è 24.13, che passa comunque tutti i test).
 - [x] Verificare nella documentazione Devvit come funzionano playtest, HTTP fetch e immagini (vedi `docs/devvit.md`): il playtest avviene in un subreddit privato separato; `api2.warera.io` richiede una revisione Reddit di 1–2 giorni lavorativi.
 - [ ] **Subito:** primo `devvit upload` / `devvit playtest` minimo con `permissions.http.domains: ["api2.warera.io"]`, per far partire la revisione del dominio.
 - [ ] Nel playtest, verificare se la webview carica direttamente gli avatar da `media.warera.io`; altrimenti caricarli con `media.upload` durante lo snapshot. Il logo va negli asset del client.
