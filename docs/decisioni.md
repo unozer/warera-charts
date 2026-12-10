@@ -46,7 +46,8 @@ In questo file vengono tracciate le scelte tecniche e operative prese durante lo
   - Senza framework (server Node `http`, build con esbuild): la card è HTML/CSS statico e React non serve.
   - Test con il runner integrato di Node, typecheck TypeScript e lint Biome già configurati, più la CI GitHub.
 - **Dettagli:**
-  - Nome app `warera-charts` (globale su Reddit: se al primo upload risulta occupato, va cambiato in `devvit.json`).
+  - Nome app **`warera-classifiche`** (scelto il 2026-12-10 al primo upload, al posto di `warera-charts`). È in italiano come il subreddit, coincide con il flair `classifiche` e va bene anche per classifiche future oltre ai danni. Il nome **non si può cambiare** ed è visibile: è l'account autore dei post (u/warera-classifiche) e lo slug della pagina dell'app. Il repo GitHub resta `warera-charts`.
+  - La descrizione dell'app (README.md nella root) dichiara che è un'app della community **non affiliata a WarEra**.
   - Per ora **solo server**: il post (`post` in `devvit.json`, `src/client`) arriva con la Fase 3.
   - Il client API e le regole di snapshot sono il porting in TypeScript della logica già verificata in `preview/generate_preview.py`, con test sull'API simulata.
   - Menu moderatore *"WarEra: test snapshot classifica"*: esegue uno snapshot senza salvare né pubblicare e mostra un toast. Serve a verificare dal subreddit di test che il dominio `api2.warera.io` funzioni.

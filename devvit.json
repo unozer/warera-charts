@@ -1,6 +1,6 @@
 {
   "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
-  "name": "warera-charts",
+  "name": "warera-classifiche",
   "server": {},
   "permissions": {
     "http": {
@@ -23,5 +23,8 @@
   "scripts": {
     "dev": "npm run watch",
     "build": "npm run build"
+  },
+  "dev": {
+    "subreddit": "warera_classifich_dev"
   }
 }

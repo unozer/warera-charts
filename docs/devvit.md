@@ -15,6 +15,11 @@ Fonte: documentazione ufficiale nel repo [`reddit/devvit-docs`](https://github.c
 - Uscire dal playtest (Ctrl+C) **non** disinstalla la versione di test dal subreddit di test.
 - Su r/WarEraITA l'app arriva solo con un'installazione esplicita (`devvit install WarEraITA`) dopo `devvit upload`.
 
+## La nostra app
+- **App:** `warera-classifiche` (account u/unozer). Pagina: <https://developers.reddit.com/apps/warera-classifiche>.
+- **Subreddit di test (privato):** <https://www.reddit.com/r/warera_classifich_dev>, impostato in `devvit.json` → `dev.subreddit`.
+- **Primo upload:** 2026-12-10, versione `0.0.1`. La richiesta del dominio `api2.warera.io` è partita con questo upload. Lo stato della revisione è nelle Developer Settings: <https://developers.reddit.com/apps/warera-classifiche/developer-settings>.
+
 ## HTTP fetch verso `api2.warera.io`
 - Va dichiarato in `devvit.json`:
   ```json

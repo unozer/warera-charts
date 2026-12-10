@@ -1,6 +1,6 @@
 {
   "private": true,
-  "name": "warera-charts",
+  "name": "warera-classifiche",
   "version": "0.0.0",
   "type": "module",
   "scripts": {
@@ -27,5 +27,6 @@
   },
   "engines": {
     "node": ">=24.0.0"
-  }
+  },
+  "license": "BSD-3-Clause"
 }

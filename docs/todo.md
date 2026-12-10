@@ -12,7 +12,8 @@
 - [x] Implementare il client server-side per `api2.warera.io/trpc/` (`src/server/warera.ts`): pausa su `ratelimit-remaining`/`ratelimit-reset`, retry su 429/5xx/rete, voci batch fallite ritentate e snapshot annullato se restano mancanti, batch in parallelo (4).
 - [x] Snapshot e regole di validità (`src/server/snapshot.ts`: `takeSnapshot`, `rejectReason`) con test.
 - [x] Menu moderatore *"WarEra: test snapshot classifica"* (solo toast + log, non salva e non pubblica).
-- [ ] *(Utente)* `npm run login` e poi `npm run upload`: registra l'app, crea il subreddit privato di test e **avvia la revisione del dominio** `api2.warera.io`.
+- [x] `npm run login` (u/unozer), account sviluppatore completato, `npm run upload`: app `warera-classifiche` v0.0.1 registrata, subreddit di test `r/warera_classifich_dev` creato, revisione del dominio `api2.warera.io` avviata (2026-12-10).
+- [x] `README.md` nella root come descrizione dell'app (al primo upload mancava: verrà usato dal prossimo upload).
 - [ ] Dopo l'approvazione del dominio: `npm run playtest`, poi dal subreddit di test usare il menu *"WarEra: test snapshot classifica"*.
 - [ ] Aggiornare Node a 24.18 (`.nvmrc`, consigliato dal template; ora c'è 24.13, che passa comunque tutti i test).
 - [x] Verificare nella documentazione Devvit come funzionano playtest, HTTP fetch e immagini (vedi `docs/devvit.md`): il playtest avviene in un subreddit privato separato; `api2.warera.io` richiede una revisione Reddit di 1–2 giorni lavorativi.
