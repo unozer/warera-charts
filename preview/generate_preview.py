@@ -158,8 +158,6 @@ def main() -> None:
 
     week_range_str = format_week_range(datetime.now(timezone.utc))
     nations_html = " · ".join(f'{c["flag"]} {c["name"]}' for c in COUNTRIES)
-    logo_svg = (out_dir / "warera-logo.svg").read_text(encoding="utf-8")
-    logo_svg = logo_svg[logo_svg.find("<svg") :].replace('fill="#000000"', 'fill="currentColor"').replace("<svg ", '<svg class="brand-logo" ', 1)
     html = f"""<!DOCTYPE html>
 <html lang="it">
 <head>
@@ -225,9 +223,14 @@ def main() -> None:
       text-transform: uppercase;
     }}
     .brand-logo {{
-      width: 30px;
-      height: 30px;
-      display: block;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      object-fit: contain;
+      background: #080E0F;
+      border: 1px solid rgba(220, 93, 95, 0.55);
+      box-shadow: 0 0 12px rgba(220, 93, 95, 0.22);
+      padding: 2px;
       flex-shrink: 0;
     }}
     .title {{
@@ -389,7 +392,7 @@ def main() -> None:
   <div class="card">
     <div class="header">
       <div class="brand">
-        {logo_svg}
+        <img class="brand-logo" src="https://warera.io/android-chrome-192x192.png?v=3" alt="WarEra Logo" />
         <span>WARERA</span>
       </div>
       <div class="title">TOP 10 - DANNO SETTIMANALE</div>
