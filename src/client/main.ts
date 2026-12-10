@@ -79,7 +79,7 @@ function row(p: RankedPlayer, index: number): HTMLElement {
     flag(p.countryCode, p.countryFlag),
     el('span', 'country-code', p.countryCode.toUpperCase()),
   )
-  info.append(el('span', 'username', p.username), tag)
+  info.append(el('span', 'username', p.username, {title: p.username}), tag)
   left.append(info)
 
   const right = el('div', 'row-right')
@@ -109,6 +109,39 @@ function render(snapshot: Snapshot): void {
   list.replaceChildren(...snapshot.top10.map(row))
 }
 
+/** Riduzione massima del font per i nomi lunghi, poi ellissi. */
+const MIN_NAME_SCALE = 0.7
+
+/**
+ * Nomi lunghi: riduce il font del singolo nome finché entra (fino al 70%),
+ * oltre resta l'ellissi e il nome completo è nel tooltip. Gli altri nomi
+ * mantengono la dimensione normale.
+ */
+function fitUsernames(): void {
+  for (const node of document.querySelectorAll<HTMLElement>('.username')) {
+    node.style.fontSize = ''
+    const base = Number.parseFloat(getComputedStyle(node).fontSize)
+    let size = base
+    while (
+      node.scrollWidth > node.clientWidth &&
+      size > base * MIN_NAME_SCALE
+    ) {
+      size = Math.max(base * MIN_NAME_SCALE, size - 0.5)
+      node.style.fontSize = `${size}px`
+    }
+  }
+}
+
+let fitScheduled = false
+function scheduleFit(): void {
+  if (fitScheduled) return
+  fitScheduled = true
+  requestAnimationFrame(() => {
+    fitScheduled = false
+    fitUsernames()
+  })
+}
+
 function showStatus(text: string): void {
   document.getElementById('list')?.replaceChildren(el('div', 'status', text))
 }
@@ -127,6 +160,10 @@ async function init(): Promise<void> {
       return
     }
     render(((await rsp.json()) as LeaderboardRsp).snapshot)
+    scheduleFit()
+    // Ricalcola quando il post cambia dimensione o i font finiscono di caricarsi.
+    window.addEventListener('resize', scheduleFit)
+    void document.fonts.ready.then(scheduleFit)
   } catch (err) {
     console.error(err)
     showStatus('Errore di caricamento.')
