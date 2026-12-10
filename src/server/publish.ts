@@ -1,4 +1,4 @@
-import {reddit, redis} from '@devvit/web/server'
+import {media, reddit, redis} from '@devvit/web/server'
 import {
   formatDamage,
   formatWeekRange,
@@ -14,6 +14,8 @@ export const Keys = {
   published: (week: string): string => `published:${week}`,
   /** Snapshot mostrato da un post (copia immutabile letta dal client). */
   post: (postId: string): string => `post:${postId}`,
+  /** URL Reddit di un avatar già ricaricato con media.upload (cache). */
+  avatar: (avatarUrl: string): string => `avatar:${avatarUrl}`,
 } as const
 
 const FLAIR_TEXT = 'classifiche'
@@ -69,6 +71,32 @@ async function findFlairId(subredditName: string): Promise<string | undefined> {
   }
 }
 
+/**
+ * La webview del post blocca le immagini esterne (verificato in playtest il
+ * 2026-12-10): gli avatar della Top 10 vengono ricaricati su Reddit con
+ * media.upload e sostituiti con l'URL Reddit. Gli URL degli avatar WarEra
+ * cambiano quando il giocatore cambia immagine, quindi la cache per URL resta valida.
+ * Se un upload fallisce l'avatar resta vuoto e la card mostra l'iniziale.
+ */
+export async function hostAvatars(snapshot: Snapshot): Promise<Snapshot> {
+  const top10 = await Promise.all(
+    snapshot.top10.map(async p => {
+      if (!p.avatarUrl.startsWith('https://')) return {...p, avatarUrl: ''}
+      const cached = await redis.get(Keys.avatar(p.avatarUrl))
+      if (cached) return {...p, avatarUrl: cached}
+      try {
+        const asset = await media.upload({url: p.avatarUrl, type: 'image'})
+        await redis.set(Keys.avatar(p.avatarUrl), asset.mediaUrl)
+        return {...p, avatarUrl: asset.mediaUrl}
+      } catch (err) {
+        console.warn(`avatar di ${p.username} non caricato: ${err}`)
+        return {...p, avatarUrl: ''}
+      }
+    }),
+  )
+  return {...snapshot, top10}
+}
+
 export type PublishOptions = {
   subredditName: string
   /** Aggiunge "[TEST]" al titolo e non segna la settimana come pubblicata. */
@@ -104,7 +132,10 @@ export async function publishSnapshot(
     textFallback: {text: textFallback(snapshot)},
     ...(flairId ? {flairId} : {}),
   })
-  await redis.set(Keys.post(post.id), JSON.stringify(snapshot))
+  await redis.set(
+    Keys.post(post.id),
+    JSON.stringify(await hostAvatars(snapshot)),
+  )
   if (!opts.test) await redis.set(Keys.published(snapshot.week), post.id)
   console.log(`pubblicato ${post.id} "${title}"`)
   return {postId: post.id, url: post.url}

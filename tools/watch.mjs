@@ -3,7 +3,8 @@
 import {spawn} from 'node:child_process'
 
 const children = ['build:client', 'build:server'].map(script =>
-  spawn('npm', ['run', script, '--', '--watch=forever'], {
+  // Comando unico (nessun argomento da concatenare): evita l'avviso DEP0190 di Node.
+  spawn(`npm run ${script} -- --watch=forever`, {
     shell: true,
     stdio: 'inherit',
   }),

@@ -18,11 +18,19 @@
       --we-text: #eaf2f2;
       --we-muted: #8fa5a8;
       --we-mono: 'Cascadia Mono', Consolas, Monaco, 'Courier New', monospace;
+      /* Tutto scala con l'altezza del post: la card non scrolla mai. */
+      --gap: clamp(2px, 0.6vh, 6px);
+      --avatar: clamp(18px, 3.8vh, 30px);
+      --text: clamp(12px, 2.1vh, 14px);
     }
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+    }
+    html,
+    body {
+      height: 100%;
     }
     body {
       font-family:
@@ -32,13 +40,15 @@
       color: var(--we-text);
       display: flex;
       justify-content: center;
-      align-items: flex-start;
-      padding: 12px 8px;
-      min-height: 100vh;
+      padding: clamp(4px, 1vh, 10px);
+      overflow: hidden;
     }
     .card {
       width: 100%;
       max-width: 680px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
       background-color: var(--we-surface);
       background-image:
         linear-gradient(rgba(45, 212, 191, 0.03) 1px, transparent 1px),
@@ -47,32 +57,33 @@
       border: 1px solid var(--we-border);
       border-top: 3px solid var(--we-red);
       border-radius: 8px;
-      padding: 18px 16px 20px;
+      padding: clamp(6px, 1.6vh, 16px) clamp(8px, 2.5vw, 16px);
       box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
     }
     .header {
+      flex: none;
       text-align: center;
-      margin-bottom: 14px;
-      padding-bottom: 12px;
+      margin-bottom: clamp(4px, 1.2vh, 12px);
+      padding-bottom: clamp(4px, 1.2vh, 12px);
       border-bottom: 1px solid var(--we-border);
     }
     .brand {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       font-family: var(--we-mono);
-      font-size: 19px;
-      letter-spacing: 4px;
+      font-size: clamp(12px, 2.4vh, 19px);
+      letter-spacing: 3px;
       color: var(--we-red);
       font-weight: 800;
-      margin-bottom: 6px;
+      margin-bottom: clamp(2px, 0.6vh, 6px);
       text-transform: uppercase;
     }
     .brand-logo {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
+      width: clamp(20px, 4.2vh, 34px);
+      height: clamp(20px, 4.2vh, 34px);
+      border-radius: 6px;
       object-fit: contain;
       background: #080e0f;
       border: 1px solid rgba(220, 93, 95, 0.55);
@@ -82,59 +93,57 @@
     }
     .title {
       font-family: var(--we-mono);
-      font-size: 19px;
+      font-size: clamp(12px, 2.5vh, 19px);
       font-weight: 800;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.4px;
       color: #ffffff;
-      margin-bottom: 10px;
+      margin-bottom: clamp(3px, 0.9vh, 10px);
       text-transform: uppercase;
+      white-space: nowrap;
     }
     .meta {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      color: var(--we-muted);
+      gap: clamp(2px, 0.7vh, 8px);
     }
     .badge {
       background: rgba(13, 21, 22, 0.75);
       border: 1px solid var(--we-border);
-      padding: 4px 10px;
+      padding: 2px 8px;
       border-radius: 4px;
       color: var(--we-text);
       font-weight: 600;
-      font-size: 12px;
-      letter-spacing: 0.2px;
+      font-size: clamp(9.5px, 1.6vh, 12px);
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .week-range {
       font-family: var(--we-mono);
-      font-size: 16px;
+      font-size: clamp(12px, 2.3vh, 16px);
       font-weight: 700;
       color: #dce6e7;
       letter-spacing: 0.5px;
     }
     .list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-rows: repeat(10, minmax(0, 1fr));
+      gap: var(--gap);
     }
     .row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 8px 12px;
+      min-height: 0;
+      padding: 0 clamp(6px, 2vw, 12px);
       border-radius: 6px;
       background: rgba(13, 21, 22, 0.65);
       border: 1px solid var(--we-border);
       border-left: 3px solid transparent;
-      transition:
-        background 0.15s ease,
-        border-color 0.15s ease;
-    }
-    .row:hover {
-      background: var(--we-surface-hover);
-      border-color: #324e52;
     }
     .row.rank-1 {
       background: linear-gradient(
@@ -166,26 +175,26 @@
     .row-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: clamp(5px, 1.5vw, 10px);
       min-width: 0;
     }
     .pos {
       font-family: var(--we-mono);
-      width: 26px;
+      width: clamp(18px, 4vw, 26px);
       text-align: center;
       font-weight: 700;
-      font-size: 13px;
+      font-size: clamp(11px, 1.9vh, 13px);
       color: var(--we-muted);
       flex-shrink: 0;
     }
     .rank-1 .pos,
     .rank-2 .pos,
     .rank-3 .pos {
-      font-size: 17px;
+      font-size: clamp(13px, 2.4vh, 17px);
     }
     .avatar {
-      width: 30px;
-      height: 30px;
+      width: var(--avatar);
+      height: var(--avatar);
       border-radius: 50%;
       object-fit: cover;
       border: 1px solid var(--we-border);
@@ -198,18 +207,18 @@
       justify-content: center;
       font-family: var(--we-mono);
       font-weight: 700;
-      font-size: 13px;
+      font-size: calc(var(--avatar) * 0.45);
       color: var(--we-text);
     }
     .player-info {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: clamp(4px, 1.2vw, 8px);
       min-width: 0;
     }
     .username {
       font-weight: 600;
-      font-size: 14px;
+      font-size: var(--text);
       color: #ffffff;
       white-space: nowrap;
       overflow: hidden;
@@ -217,25 +226,26 @@
     }
     .country-tag {
       font-family: var(--we-mono);
-      font-size: 10.5px;
+      font-size: clamp(9px, 1.5vh, 10.5px);
       color: var(--we-muted);
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 1px 6px;
+      padding: 1px 5px;
       border-radius: 4px;
       flex-shrink: 0;
+      white-space: nowrap;
     }
     .row-right {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
-      margin-left: 12px;
+      margin-left: 8px;
     }
     .score {
       font-family: var(--we-mono);
       font-weight: 700;
-      font-size: 14px;
+      font-size: var(--text);
       color: var(--we-gold);
       font-variant-numeric: tabular-nums;
     }
@@ -245,17 +255,23 @@
       color: var(--we-red);
     }
     .flame-icon {
-      width: 16px;
-      height: 16px;
+      width: clamp(12px, 2.2vh, 16px);
+      height: clamp(12px, 2.2vh, 16px);
       display: block;
     }
-
     .status {
+      grid-row: 1 / -1;
+      align-self: center;
       text-align: center;
       color: var(--we-muted);
       font-family: var(--we-mono);
       font-size: 13px;
-      padding: 24px 0;
+    }
+    /* Telefoni stretti: solo la bandiera, più spazio al nome. */
+    @media (max-width: 440px) {
+      .country-code {
+        display: none;
+      }
     }
     </style>
   </head>

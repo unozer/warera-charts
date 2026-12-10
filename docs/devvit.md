@@ -35,7 +35,8 @@ Fonte: documentazione ufficiale nel repo [`reddit/devvit-docs`](https://github.c
 - Il client non può fare fetch esterni. Per le immagini la strada documentata è:
   - **logo:** incluso negli asset statici del client;
   - **avatar:** `media.upload({ url, type: 'image' })` lato server, che li ricarica su Reddit e restituisce un `mediaUrl` ospitato da Reddit. Si fa durante lo snapshot, solo per i 10 della Top 10.
-- Se `<img src="https://media.warera.io/...">` funzioni direttamente nella webview non è documentato: va verificato nel playtest. Se funziona, `media.upload` diventa facoltativo.
+- **Verificato in playtest (2026-12-10):** `<img src="https://media.warera.io/...">` nella webview **non viene caricato**. Gli avatar vanno ricaricati con `media.upload` (fatto in `hostAvatars`, `src/server/publish.ts`).
+- Il playtest ricarica l'app a ogni modifica dei file. Lanciare in parallelo un'altra build (es. `npm run build:client`) può creare due upload della stessa versione e far fermare il playtest con *"This AppVersion already exists"*: in quel caso basta rilanciare `npm run playtest`.
 
 ## Sicurezza delle route `/api/`
 - Gli endpoint `/api/` **non sono privati**: chiunque carichi l'app può chiamarli. Le azioni manuali (snapshot e pubblicazione di test dal menu moderatore) devono controllare lato server che l'utente sia moderatore, altrimenti l'app viene rifiutata in review.

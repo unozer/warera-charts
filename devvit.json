@@ -16,7 +16,8 @@
       "enable": true,
       "domains": ["api2.warera.io"]
     },
-    "redis": true
+    "redis": true,
+    "media": true
   },
   "menu": {
     "items": [

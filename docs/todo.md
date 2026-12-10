@@ -27,7 +27,9 @@
 - [x] Validare/rifinire il layout HTML/CSS insieme all'utente (tema WarEra `#0D1516`, logo ufficiale, avatar tondi, icona fiamma SVG, settimana estesa).
 - [x] Correzioni allo script di anteprima (2026-12-10): errori batch non più ignorati, rate limit letto dagli header, formato danni identico al gioco, settimana/anno ISO dallo snapshot, escape HTML, output UTF-8 su Windows.
 - [x] Portare la card in Devvit Web (`public/index.html` + `src/client/main.ts`), con dati da `GET /api/leaderboard` e testo di riserva Markdown per old.reddit.
-- [ ] Verificare nel playtest come appare la card (altezza `tall` nel feed, avatar esterni caricati o sostituiti dall'iniziale) e decidere se serve una vista compatta/espansa.
+- [x] Primo playtest della card: le immagini esterne sono bloccate e su mobile serviva lo scroll.
+- [x] Avatar ricaricati con `media.upload` (con cache) e card ridisegnata per entrare intera nel post, senza scroll.
+- [ ] Ricontrollare nel playtest su mobile e desktop (post di prova nuovo, perché il primo ha gli avatar non ricaricati).
 
 ## Fase 4: Automazione & Test
 - [x] Cron di snapshot (gira ogni 5 min, agisce domenica alle 23:50 e 23:55 UTC) con salvataggio su Redis e regole di validità (`decisioni.md` §2).
