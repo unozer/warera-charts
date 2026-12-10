@@ -1,0 +1,36 @@
+# Note su Reddit Devvit
+
+Fonte: documentazione ufficiale nel repo [`reddit/devvit-docs`](https://github.com/reddit/devvit-docs), letta il **2026-12-10**
+(`docs/guides/tools/playtest.md`, `docs/capabilities/server/http-fetch.mdx`, `docs/capabilities/server/media-uploads.mdx`).
+
+## Playtest: ambiente separato da r/WarEraITA
+- `devvit upload` crea automaticamente un **subreddit di playtest** (creato da `u/devvit-dev-bot`) che:
+  - è **privato**;
+  - ha noi come moderatori;
+  - ha l'app già installata;
+  - consente l'accesso agli admin Reddit.
+- `devvit playtest` installa l'app su quel subreddit; le modifiche al codice si aggiornano in tempo reale e i log arrivano nel terminale.
+- Si può usare un altro subreddit (`devvit playtest <sub>`, `DEVVIT_SUBREDDIT` o `dev.subreddit` in `devvit.json`), ma **tutti i subreddit di playtest devono avere meno di 200 iscritti**. Quindi il playtest **non tocca r/WarEraITA**, che in ogni caso non va usato per i test.
+- I post creati in playtest sono post Reddit reali, ma solo nel subreddit privato di test.
+- Uscire dal playtest (Ctrl+C) **non** disinstalla la versione di test dal subreddit di test.
+- Su r/WarEraITA l'app arriva solo con un'installazione esplicita (`devvit install WarEraITA`) dopo `devvit upload`.
+
+## HTTP fetch verso `api2.warera.io`
+- Va dichiarato in `devvit.json`:
+  ```json
+  "permissions": { "http": { "enable": true, "domains": ["api2.warera.io"] } }
+  ```
+  Solo hostname esatto: niente wildcard, protocollo o path.
+- `api2.warera.io` **non** è nella allowlist globale. La richiesta del dominio viene **inviata in revisione al primo playtest/upload**. La revisione richiede di solito **1–2 giorni lavorativi**, e gli admin possono anche rifiutarla. **Conviene avviarla il prima possibile.**
+- Il fetch esterno funziona **solo lato server**: il client (webview) può chiamare soltanto le route `/api/` della nostra app.
+- Limiti: solo `https`, **timeout di 30 s per richiesta**. Una singola chiamata batch WarEra dura pochi secondi, quindi va bene.
+- Un'app che usa `fetch` deve avere **Termini e condizioni** e una **Privacy Policy** collegati nei dettagli dell'app.
+
+## Immagini (logo e avatar)
+- Il client non può fare fetch esterni. Per le immagini la strada documentata è:
+  - **logo:** incluso negli asset statici del client;
+  - **avatar:** `media.upload({ url, type: 'image' })` lato server, che li ricarica su Reddit e restituisce un `mediaUrl` ospitato da Reddit. Si fa durante lo snapshot, solo per i 10 della Top 10.
+- Se `<img src="https://media.warera.io/...">` funzioni direttamente nella webview non è documentato: va verificato nel playtest. Se funziona, `media.upload` diventa facoltativo.
+
+## Sicurezza delle route `/api/`
+- Gli endpoint `/api/` **non sono privati**: chiunque carichi l'app può chiamarli. Le azioni manuali (snapshot e pubblicazione di test dal menu moderatore) devono controllare lato server che l'utente sia moderatore, altrimenti l'app viene rifiutata in review.

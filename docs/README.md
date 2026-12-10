@@ -19,4 +19,5 @@ Sistema automatico per pubblicare ogni lunedì su [r/WarEraITA](https://www.redd
 
 - [api-warera.md](./api-warera.md) — Endpoint WarEra, rate limit, `countryId` Italia e strategia tRPC batching.
 - [decisioni.md](./decisioni.md) — Registro delle decisioni tecniche e di prodotto.
+- [devvit.md](./devvit.md) — Playtest, HTTP fetch, immagini e vincoli della piattaforma Devvit.
 - [todo.md](./todo.md) — Stato avanzamento e attività da svolgere.

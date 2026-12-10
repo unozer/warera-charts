@@ -10,7 +10,11 @@
 - [ ] Inizializzare il progetto Devvit (`npm create devvit` / struttura `devvit.json`, `src/server`, `src/client`).
 - [ ] Configurare i permessi in `devvit.json` (accesso API Reddit, chiamate HTTP verso `api2.warera.io`, Redis, Scheduler).
 - [ ] Implementare il client server-side per interrogare `api2.warera.io/trpc/`: pausa su `ratelimit-remaining`/`ratelimit-reset`, retry su 429/5xx, voci batch fallite ritentate e snapshot annullato se restano mancanti (logica di riferimento in `preview/generate_preview.py`).
-- [ ] Verificare con un `devvit playtest` minimo, **prima** del resto: (a) se il dominio `api2.warera.io` per le chiamate HTTP richiede approvazione Reddit; (b) se il post può caricare immagini esterne (`warera.io`, `media.warera.io`) o se logo e avatar vanno inclusi nell'app o caricati con `media.upload`.
+- [x] Verificare nella documentazione Devvit come funzionano playtest, HTTP fetch e immagini (vedi `docs/devvit.md`): il playtest avviene in un subreddit privato separato; `api2.warera.io` richiede una revisione Reddit di 1–2 giorni lavorativi.
+- [ ] **Subito:** primo `devvit upload` / `devvit playtest` minimo con `permissions.http.domains: ["api2.warera.io"]`, per far partire la revisione del dominio.
+- [ ] Nel playtest, verificare se la webview carica direttamente gli avatar da `media.warera.io`; altrimenti caricarli con `media.upload` durante lo snapshot. Il logo va negli asset del client.
+- [ ] Preparare Termini e condizioni e Privacy Policy (obbligatori per le app che usano `fetch`) e collegarli nei dettagli dell'app.
+- [ ] Proteggere le route `/api/` delle azioni manuali con un controllo moderatore lato server.
 
 ## Fase 3: Grafica Custom Post (HTML/CSS)
 - [x] Creare script di anteprima locale (`preview/generate_preview.py`) con dati reali di oggi (`preview/classifica.html`, `preview/data.json`).
