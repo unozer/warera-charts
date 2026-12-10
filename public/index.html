@@ -40,7 +40,6 @@
       color: var(--we-text);
       display: flex;
       justify-content: center;
-      padding: clamp(4px, 1vh, 10px);
       overflow: hidden;
     }
     .card {
@@ -224,16 +223,30 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+    .flag {
+      display: inline-block;
+      height: 0.9em;
+      width: auto;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      border-radius: 2px;
+      vertical-align: -0.1em;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
+    }
     .country-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
       font-family: var(--we-mono);
       font-size: clamp(9px, 1.5vh, 10.5px);
       color: var(--we-muted);
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 1px 5px;
+      padding: 2px 5px;
       border-radius: 4px;
       flex-shrink: 0;
       white-space: nowrap;
+      line-height: 1;
     }
     .row-right {
       display: flex;

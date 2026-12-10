@@ -56,6 +56,17 @@ function flameIcon(): SVGSVGElement {
   return svg
 }
 
+const FLAG_CODES = new Set(COUNTRIES.map(c => c.code))
+
+/**
+ * Bandiera come immagine inclusa nell'app (public/flags/): Windows non ha le
+ * emoji delle bandiere e mostrerebbe le lettere. Nazione sconosciuta: emoji.
+ */
+function flag(code: string, emoji: string): HTMLElement {
+  if (!FLAG_CODES.has(code)) return el('span', 'flag-emoji', emoji)
+  return el('img', 'flag', undefined, {src: `flags/${code}.svg`, alt: ''})
+}
+
 function row(p: RankedPlayer, index: number): HTMLElement {
   const rank = index + 1
   const node = el('div', `row ${rank <= 3 ? `rank-${rank}` : 'rank-other'}`)
@@ -63,10 +74,11 @@ function row(p: RankedPlayer, index: number): HTMLElement {
   const left = el('div', 'row-left')
   left.append(el('span', 'pos', MEDALS[index] ?? String(rank)), avatar(p))
   const info = el('div', 'player-info')
-  const tag = el('span', 'country-tag', `${p.countryFlag} `, {
-    title: p.countryName,
-  })
-  tag.append(el('span', 'country-code', p.countryCode.toUpperCase()))
+  const tag = el('span', 'country-tag', undefined, {title: p.countryName})
+  tag.append(
+    flag(p.countryCode, p.countryFlag),
+    el('span', 'country-code', p.countryCode.toUpperCase()),
+  )
   info.append(el('span', 'username', p.username), tag)
   left.append(info)
 
@@ -86,7 +98,13 @@ function render(snapshot: Snapshot): void {
   const weekRange = document.getElementById('week-range')
   const list = document.getElementById('list')
   if (!nations || !weekRange || !list) return
-  nations.textContent = COUNTRIES.map(c => `${c.flag} ${c.name}`).join(' · ')
+  nations.replaceChildren(
+    ...COUNTRIES.flatMap((c, i) => [
+      ...(i > 0 ? [document.createTextNode(' · ')] : []),
+      flag(c.code, c.flag),
+      document.createTextNode(` ${c.name}`),
+    ]),
+  )
   weekRange.textContent = formatWeekRange(new Date(snapshot.capturedAt))
   list.replaceChildren(...snapshot.top10.map(row))
 }

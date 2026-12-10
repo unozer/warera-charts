@@ -2,7 +2,14 @@
   "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
   "css": {"formatter": {"enabled": true, "quoteStyle": "single"}},
   "files": {
-    "includes": ["**", "!dist", "!public/*.js*", "!preview", "!docs"]
+    "includes": [
+      "**",
+      "!dist",
+      "!public/*.js*",
+      "!public/flags",
+      "!preview",
+      "!docs"
+    ]
   },
   "formatter": {
     "bracketSpacing": false,

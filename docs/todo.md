@@ -29,7 +29,8 @@
 - [x] Portare la card in Devvit Web (`public/index.html` + `src/client/main.ts`), con dati da `GET /api/leaderboard` e testo di riserva Markdown per old.reddit.
 - [x] Primo playtest della card: le immagini esterne sono bloccate e su mobile serviva lo scroll.
 - [x] Avatar ricaricati con `media.upload` (con cache) e card ridisegnata per entrare intera nel post, senza scroll.
-- [ ] Ricontrollare nel playtest su mobile e desktop (post di prova nuovo, perché il primo ha gli avatar non ricaricati).
+- [x] Secondo playtest (2026-12-10): su PC avatar ok, ma bandiere mostrate come lettere e margine intorno alla card. Corretti con bandiere SVG incluse e senza margine.
+- [ ] Verificare gli avatar su smartphone nel post di prova nuovo (`t3_1yhqeyc`): nello screenshot da mobile c'erano le iniziali, forse perché era il primo post.
 
 ## Fase 4: Automazione & Test
 - [x] Cron di snapshot (gira ogni 5 min, agisce domenica alle 23:50 e 23:55 UTC) con salvataggio su Redis e regole di validità (`decisioni.md` §2).
