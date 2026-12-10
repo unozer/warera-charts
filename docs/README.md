@@ -44,4 +44,6 @@ docs/                  Documentazione
 - [api-warera.md](./api-warera.md) — Endpoint WarEra, rate limit, `countryId` Italia e strategia tRPC batching.
 - [decisioni.md](./decisioni.md) — Registro delle decisioni tecniche e di prodotto.
 - [devvit.md](./devvit.md) — Playtest, HTTP fetch, immagini e vincoli della piattaforma Devvit.
+- [pagina-app.md](./pagina-app.md) — Pubblicazione su Reddit: campi della pagina dell'app, pagine wiki, logo.
+- [legal/termini.md](./legal/termini.md) e [legal/privacy.md](./legal/privacy.md) — Termini e Privacy Policy (IT + EN) da pubblicare nel wiki.
 - [todo.md](./todo.md) — Stato avanzamento e attività da svolgere.

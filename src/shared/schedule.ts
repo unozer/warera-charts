@@ -15,6 +15,11 @@ export function isSnapshotTime(now: Date): boolean {
   )
 }
 
+/** Ultimo snapshot utile della settimana (23:55 UTC): se fallisce si avvisa. */
+export function isLastSnapshotRun(now: Date): boolean {
+  return isSnapshotTime(now) && now.getUTCMinutes() >= 55
+}
+
 /** Giorno della settimana e ora a Roma (gestisce ora legale e solare). */
 export function romeTime(now: Date): {weekday: string; hour: number} {
   const parts = new Intl.DateTimeFormat('en-GB', {

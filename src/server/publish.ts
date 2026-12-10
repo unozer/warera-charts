@@ -20,6 +20,10 @@ export const Keys = {
 
 const FLAIR_TEXT = 'classifiche'
 
+/** Scadenza dei dati non legati a un post (Devvit Rules: conservare al massimo ~30 giorni). */
+const RETENTION_MS = 30 * 86_400_000
+const expiresIn30Days = (): Date => new Date(Date.now() + RETENTION_MS)
+
 export async function loadSnapshot(
   week: string,
 ): Promise<Snapshot | undefined> {
@@ -28,7 +32,9 @@ export async function loadSnapshot(
 }
 
 export async function saveSnapshot(snapshot: Snapshot): Promise<void> {
-  await redis.set(Keys.snapshot(snapshot.week), JSON.stringify(snapshot))
+  await redis.set(Keys.snapshot(snapshot.week), JSON.stringify(snapshot), {
+    expiration: expiresIn30Days(),
+  })
 }
 
 export async function loadPostSnapshot(
@@ -36,6 +42,15 @@ export async function loadPostSnapshot(
 ): Promise<Snapshot | undefined> {
   const raw = await redis.get(Keys.post(postId))
   return raw ? (JSON.parse(raw) as Snapshot) : undefined
+}
+
+/**
+ * Post eliminato o rimosso: cancella la copia della classifica mostrata dal post
+ * (Devvit Rules, "Post/Comment Deletions"). L'ID in `published:<settimana>` è un
+ * metadato e resta, così la settimana non viene ripubblicata.
+ */
+export async function deletePostData(postId: string): Promise<void> {
+  await redis.del(Keys.post(postId))
 }
 
 /** Escape dei caratteri Markdown nei nomi scelti dai giocatori. */
@@ -86,7 +101,9 @@ export async function hostAvatars(snapshot: Snapshot): Promise<Snapshot> {
       if (cached) return {...p, avatarUrl: cached}
       try {
         const asset = await media.upload({url: p.avatarUrl, type: 'image'})
-        await redis.set(Keys.avatar(p.avatarUrl), asset.mediaUrl)
+        await redis.set(Keys.avatar(p.avatarUrl), asset.mediaUrl, {
+          expiration: expiresIn30Days(),
+        })
         return {...p, avatarUrl: asset.mediaUrl}
       } catch (err) {
         console.warn(`avatar di ${p.username} non caricato: ${err}`)

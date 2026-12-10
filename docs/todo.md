@@ -19,7 +19,11 @@
 - [x] Verificare nella documentazione Devvit come funzionano playtest, HTTP fetch e immagini (vedi `docs/devvit.md`): il playtest avviene in un subreddit privato separato; `api2.warera.io` richiede una revisione Reddit di 1–2 giorni lavorativi.
 - [ ] **Subito:** primo `devvit upload` / `devvit playtest` minimo con `permissions.http.domains: ["api2.warera.io"]`, per far partire la revisione del dominio.
 - [ ] Nel playtest, verificare se la webview carica direttamente gli avatar da `media.warera.io`; altrimenti caricarli con `media.upload` durante lo snapshot. Il logo va negli asset del client.
-- [ ] Preparare Termini e condizioni e Privacy Policy (obbligatori per le app che usano `fetch`) e collegarli nei dettagli dell'app.
+- [x] Testi di Termini e Privacy Policy in italiano e inglese (`docs/legal/`).
+- [ ] *(Insieme)* Creare le pagine wiki `warera-classifiche/termini` e `warera-classifiche/privacy` su r/WarEraITA e riservarne la modifica ai mod.
+- [ ] *(Insieme)* Compilare la pagina dell'app (descrizione breve, link a Termini e Privacy, icona): vedi `docs/pagina-app.md`.
+- [ ] **Decidere sul logo WarEra:** permesso scritto dagli sviluppatori oppure emblema nostro (Devvit Rules).
+- [ ] Verificare dal telefono gli avatar del post di prova `t3_1yhqeyc`.
 - [ ] Proteggere le route `/api/` delle azioni manuali con un controllo moderatore lato server.
 
 ## Fase 3: Grafica Custom Post (HTML/CSS)
@@ -35,8 +39,14 @@
 ## Fase 4: Automazione & Test
 - [x] Cron di snapshot (gira ogni 5 min, agisce domenica alle 23:50 e 23:55 UTC) con salvataggio su Redis e regole di validità (`decisioni.md` §2).
 - [x] Cron di pubblicazione (gira ogni ora, agisce lunedì alle 06 `Europe/Rome`) con `reddit.submitCustomPost`, titolo `Classifica danni settimana X - YYYY`, flair `classifiche`, testo di riserva e controllo contro i doppi post. Sticky non attivo.
-- [ ] Segnalare ai mod (modmail) quando lo snapshot o la pubblicazione falliscono; ora finisce solo nei log.
+- [x] Avvisi di errore via messaggio privato **solo a un utente** (impostazione `alertUser`, default u/unozer), più il menu *"test avviso"*.
+- [x] Trigger `onPostDelete` e scadenza a 30 giorni per snapshot e cache degli avatar (Devvit Rules).
 - [ ] *(Opzionale futuro)* Sentire gli altri mod per eventuale sticky automatico su slot 2.
+
+## Idee future (da valutare)
+- [ ] **Variazione rispetto alla settimana precedente:** ▲/▼ di posizioni, "NEW" per chi entra in Top 10. Gli snapshot settimanali ci sono già (scadono dopo 30 giorni).
+- [ ] **Altre classifiche** dai campi di `getUserLite.rankings`: danno totale, ricchezza, livello, bounty, guadagni da mercenario, ecc. Un post per classifica oppure una card a schede.
+- [ ] **Distacco dal primo** e/o **danno totale della community** nella card.
 - [x] Menu moderatore: *"test snapshot classifica"* (dati reali, non salva) e *"pubblica classifica di prova"* (dati di esempio, post `[TEST]`).
 - [ ] Dopo l'approvazione del dominio: aggiungere un comando *"snapshot + pubblica ora"* con dati reali, per provare tutto il flusso.
 - [ ] Testare con `devvit playtest` e poi rilasciare con `devvit upload`.

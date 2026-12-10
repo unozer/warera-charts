@@ -1,6 +1,11 @@
 import assert from 'node:assert/strict'
 import {test} from 'node:test'
-import {isPublishTime, isSnapshotTime, previousWeekKey} from './schedule.ts'
+import {
+  isLastSnapshotRun,
+  isPublishTime,
+  isSnapshotTime,
+  previousWeekKey,
+} from './schedule.ts'
 
 test('snapshot solo domenica tra 23:50 e 23:59 UTC', () => {
   const yes = ['2026-12-13T23:50:00Z', '2026-12-13T23:55:00Z']
@@ -30,4 +35,10 @@ test('pubblicazione lunedì alle 06 di Roma, con ora solare e legale', () => {
 test('il lunedì si pubblica la settimana appena chiusa', () => {
   assert.equal(previousWeekKey(new Date('2026-12-14T05:00:00Z')), '2026-W50')
   assert.equal(previousWeekKey(new Date('2027-01-04T05:00:00Z')), '2026-W53')
+})
+
+test("l'avviso di snapshot mancante parte solo all'ultimo tentativo (23:55)", () => {
+  assert.equal(isLastSnapshotRun(new Date('2026-12-13T23:50:00Z')), false)
+  assert.equal(isLastSnapshotRun(new Date('2026-12-13T23:55:00Z')), true)
+  assert.equal(isLastSnapshotRun(new Date('2026-12-12T23:55:00Z')), false)
 })

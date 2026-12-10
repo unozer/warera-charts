@@ -70,10 +70,24 @@ In questo file vengono tracciate le scelte tecniche e operative prese durante lo
   - **Bandiere come immagini** (`public/flags/*.svg`, da flagcdn.com, pubblico dominio): Windows non ha le emoji delle bandiere e mostrava le lettere (`SI`, `IT`). Le emoji restano solo nel testo di riserva Markdown e per nazioni sconosciute.
   - **Nessun margine** tra il riquadro del post e la card: la card riempie tutta la webview.
   - **Avatar più grandi** (2026-12-10): `clamp(22px, 4.6vh, 36px)`, prima `clamp(18px, 3.8vh, 30px)`.
+  - **Layout approvato dall'utente** il 2026-12-10 ("il layout è perfetto").
   - **Username lunghi:** il font del singolo nome si riduce finché il nome entra, fino al **70%** della dimensione normale (`fitUsernames` in `src/client/main.ts`, ricalcolato al ridimensionamento). Oltre resta l'ellissi, con il nome completo nel tooltip. I nomi corti restano alla dimensione normale. Verificato con nomi di 20–30 caratteri anche a 360 px di larghezza.
   - Menu moderatore *"WarEra: pubblica classifica di prova"*: pubblica un post `[TEST]` con i dati di esempio (`src/server/sample.ts`, dati reali del 2026-12-10). Non chiama WarEra e non segna la settimana come pubblicata.
   - Gli script `clean` e `watch` sono in Node (`tools/`), perché su Windows `sh` e `rm` non sono nel PATH di npm.
 - **Motivazione:** finché Reddit non approva `api2.warera.io`, card, titolo, flair e pubblicazione si possono provare nel subreddit di test con dati di esempio.
+
+### 9. Avvisi di errore solo a un utente (2026-12-10)
+- **Decisione:** se lo snapshot della domenica o la pubblicazione del lunedì falliscono, l'app manda un **messaggio privato a un solo utente**, non a tutti i mod e non in modmail. L'utente è un'impostazione dell'app (`alertUser`, default `unozer`), modificabile dalla pagina dell'installazione senza toccare il codice.
+- **Quando parte l'avviso:**
+  - snapshot: solo all'ultimo tentativo (23:55 UTC) e solo se la settimana è rimasta senza snapshot valido;
+  - pubblicazione: se manca lo snapshot della settimana o se `submitCustomPost` fallisce.
+- Menu moderatore *"WarEra: test avviso"* per verificare che i messaggi arrivino.
+
+### 10. Conformità alle Devvit Rules (2026-12-10)
+- **Termini e Privacy Policy** propri, obbligatori per l'HTTP fetch, in italiano e inglese (`docs/legal/`). Verranno pubblicati come **pagine wiki di r/WarEraITA** (`warera-classifiche/termini` e `warera-classifiche/privacy`), perché il repo è privato.
+- **Cancellazione dei dati:** trigger `onPostDelete` → cancella `post:<postId>`. Snapshot e cache avatar scadono dopo **30 giorni** (`expiration` di Redis), come raccomandato.
+- **README per la revisione:** panoramica per non sviluppatori, configurazione e comandi, in italiano e inglese.
+- **Logo WarEra:** le regole vietano loghi e marchi di terzi senza permesso scritto. **Decisione in sospeso**: chiedere il permesso agli sviluppatori di WarEra oppure sostituire il logo con un emblema nostro (`docs/pagina-app.md`).
 
 ### 6. Layout Card e Formato Post Reddit
 - **Decisione:**

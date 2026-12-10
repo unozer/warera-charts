@@ -1,3 +1,4 @@
+import {once} from 'node:events'
 import type {IncomingMessage, ServerResponse} from 'node:http'
 import {context} from '@devvit/web/server'
 import type {
@@ -6,13 +7,16 @@ import type {
   UiResponse,
 } from '@devvit/web/shared'
 import {ApiEndpoint, type ErrorRsp, type LeaderboardRsp} from '../shared/api.ts'
-import {formatDamage} from '../shared/leaderboard.ts'
+import {formatDamage, weekKey} from '../shared/leaderboard.ts'
 import {
+  isLastSnapshotRun,
   isPublishTime,
   isSnapshotTime,
   previousWeekKey,
 } from '../shared/schedule.ts'
+import {sendAlert} from './alert.ts'
 import {
+  deletePostData,
   loadPostSnapshot,
   loadSnapshot,
   publishSnapshot,
@@ -28,6 +32,8 @@ import {rejectReason, takeSnapshot} from './snapshot.ts'
 const Endpoint = {
   MenuTestSnapshot: 'internal/menu/test-snapshot',
   MenuPublishSample: 'internal/menu/publish-sample',
+  MenuTestAlert: 'internal/menu/test-alert',
+  TriggerPostDelete: 'internal/triggers/post-delete',
   CronSnapshot: 'internal/cron/snapshot',
   CronPublish: 'internal/cron/publish',
 } as const
@@ -60,6 +66,10 @@ async function route(
     rsp = await routeMenuTestSnapshot()
   else if (endpoint === Endpoint.MenuPublishSample && isPost)
     rsp = await routeMenuPublishSample()
+  else if (endpoint === Endpoint.MenuTestAlert && isPost)
+    rsp = await routeMenuTestAlert()
+  else if (endpoint === Endpoint.TriggerPostDelete && isPost)
+    rsp = await routePostDelete(reqMsg)
   else if (endpoint === Endpoint.CronSnapshot && isPost)
     rsp = await routeCronSnapshot()
   else if (endpoint === Endpoint.CronPublish && isPost)
@@ -117,17 +127,31 @@ async function routeMenuPublishSample(): Promise<UiResponse> {
 async function routeCronSnapshot(): Promise<TriggerResponse> {
   const now = new Date()
   if (!isSnapshotTime(now)) return {}
-  const snapshot = await takeSnapshot({}, () => now)
-  const previous = await loadSnapshot(snapshot.week)
-  const reason = rejectReason(snapshot, new Date(), previous)
-  if (reason) {
-    console.warn(`snapshot ${snapshot.week} scartato: ${reason}`)
-    return {}
+  const week = weekKey(now)
+  let problem: string | undefined
+  try {
+    const snapshot = await takeSnapshot({}, () => now)
+    const previous = await loadSnapshot(snapshot.week)
+    problem = rejectReason(snapshot, new Date(), previous)
+    if (problem) console.warn(`snapshot ${week} scartato: ${problem}`)
+    else {
+      await saveSnapshot(snapshot)
+      console.log(
+        `snapshot ${week} salvato: ${snapshot.usersScanned} giocatori, totale ${snapshot.totalDamage}`,
+      )
+    }
+  } catch (err) {
+    problem = err instanceof Error ? err.message : String(err)
+    console.error(`snapshot ${week} fallito: ${problem}`)
   }
-  await saveSnapshot(snapshot)
-  console.log(
-    `snapshot ${snapshot.week} salvato: ${snapshot.usersScanned} giocatori, totale ${snapshot.totalDamage}`,
-  )
+  // Avvisa solo all'ultimo tentativo (23:55) e solo se la settimana è rimasta senza snapshot.
+  if (problem && isLastSnapshotRun(now) && !(await loadSnapshot(week)))
+    await sendAlert(
+      `Snapshot ${week} non salvato`,
+      `Nessuno snapshot valido per la settimana ${week}: lunedì la classifica non verrà pubblicata.
+
+Ultimo errore: ${problem}`,
+    )
   return {}
 }
 
@@ -138,11 +162,51 @@ async function routeCronPublish(): Promise<TriggerResponse> {
   const week = previousWeekKey(now)
   const snapshot = await loadSnapshot(week)
   if (!snapshot) {
-    console.error(`nessuno snapshot per ${week}: pubblicazione saltata`)
+    await sendAlert(
+      `Classifica ${week} non pubblicata`,
+      `Manca lo snapshot della settimana ${week} in r/${context.subredditName}: il post di oggi non è stato pubblicato.`,
+    )
     return {}
   }
-  await publishSnapshot(snapshot, {subredditName: context.subredditName})
+  try {
+    await publishSnapshot(snapshot, {subredditName: context.subredditName})
+  } catch (err) {
+    await sendAlert(
+      `Classifica ${week} non pubblicata`,
+      `Errore durante la pubblicazione in r/${context.subredditName}: ${err instanceof Error ? err.message : err}`,
+    )
+  }
   return {}
+}
+
+/** Menu moderatore: invia un avviso di prova all'utente impostato in `alertUser`. */
+async function routeMenuTestAlert(): Promise<UiResponse> {
+  await sendAlert(
+    'Avviso di prova',
+    `Avviso di prova inviato da r/${context.subredditName}. Se lo ricevi, gli avvisi di errore funzionano.`,
+  )
+  return {
+    showToast: 'Avviso di prova inviato (se il destinatario è impostato)',
+  }
+}
+
+/** Trigger: post eliminato o rimosso → cancella i dati della classifica collegati. */
+async function routePostDelete(
+  reqMsg: IncomingMessage,
+): Promise<TriggerResponse> {
+  const {postId} = await readJson<{postId?: string}>(reqMsg)
+  if (postId) {
+    await deletePostData(postId)
+    console.log(`dati del post ${postId} eliminati`)
+  }
+  return {}
+}
+
+async function readJson<T>(reqMsg: IncomingMessage): Promise<T> {
+  const chunks: Uint8Array[] = []
+  reqMsg.on('data', chunk => chunks.push(chunk))
+  await once(reqMsg, 'end')
+  return JSON.parse(`${Buffer.concat(chunks)}`)
 }
 
 function writeJson<T extends PartialJsonValue>(

@@ -34,8 +34,18 @@
         "forUserType": "moderator",
         "location": "subreddit",
         "endpoint": "/internal/menu/publish-sample"
+      },
+      {
+        "label": "WarEra: test avviso",
+        "description": "Invia un messaggio privato di prova all'utente che riceve gli avvisi di errore (impostazione dell'app).",
+        "forUserType": "moderator",
+        "location": "subreddit",
+        "endpoint": "/internal/menu/test-alert"
       }
     ]
+  },
+  "triggers": {
+    "onPostDelete": "/internal/triggers/post-delete"
   },
   "scheduler": {
     "tasks": {
@@ -46,6 +56,17 @@
       "publish": {
         "endpoint": "/internal/cron/publish",
         "cron": "0 * * * *"
+      }
+    }
+  },
+  "settings": {
+    "subreddit": {
+      "alertUser": {
+        "type": "string",
+        "label": "Utente Reddit da avvisare in caso di errori",
+        "helpText": "Riceve un messaggio privato se lo snapshot della domenica o la pubblicazione del lunedì falliscono. Solo questo utente, non tutti i mod. Vuoto = nessun avviso.",
+        "placeholder": "unozer",
+        "defaultValue": "unozer"
       }
     }
   },
