@@ -147,7 +147,11 @@ def main() -> None:
               </div>
               <div class="row-right">
                 <span class="score">{p["damageFormatted"]}</span>
-                <span class="unit" title="{p["damage"]:,} dmg">💥</span>
+                <span class="unit" title="{p["damage"]:,} dmg">
+                  <svg class="flame-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M13.8 2.2C10.1 4.1 8.4 7.3 9.2 10.6c-.8-.9-1.1-2-.9-3.1C6.1 9.1 5 11.7 5.5 14.6c.4 2.4 2 4.3 4.2 5.2-1-.9-1.5-2.1-1.3-3.5.2-1.4 1.1-2.5 2.4-3.1-.3 1.2.1 2.4 1 3.1.9.7 2 .8 3 .3-.4 1.2-1.3 2.1-2.5 2.6 2.9.6 5.8-.9 6.9-3.7.8-2.1.4-4.5-1-6.3-.3 1.2-1.1 2.1-2.2 2.5.4-1.8-.2-3.7-1.6-4.9-.5 1.3-1.4 2.3-2.6 2.8.2-2.8 1-5.4 2-7.4Z"/>
+                  </svg>
+                </span>
               </div>
             </div>"""
         )
@@ -368,7 +372,14 @@ def main() -> None:
       font-variant-numeric: tabular-nums;
     }}
     .unit {{
-      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      color: var(--we-red);
+    }}
+    .flame-icon {{
+      width: 16px;
+      height: 16px;
+      display: block;
     }}
   </style>
 </head>
