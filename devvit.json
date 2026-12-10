@@ -1,6 +1,15 @@
 {
   "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
   "name": "warera-classifiche",
+  "post": {
+    "dir": "public",
+    "entrypoints": {
+      "default": {
+        "entry": "index.html",
+        "height": "tall"
+      }
+    }
+  },
   "server": {},
   "permissions": {
     "http": {
@@ -17,8 +26,27 @@
         "forUserType": "moderator",
         "location": "subreddit",
         "endpoint": "/internal/menu/test-snapshot"
+      },
+      {
+        "label": "WarEra: pubblica classifica di prova",
+        "description": "Pubblica un post [TEST] con dati di esempio (nessuna chiamata a WarEra). Usare solo nel subreddit di test.",
+        "forUserType": "moderator",
+        "location": "subreddit",
+        "endpoint": "/internal/menu/publish-sample"
       }
     ]
+  },
+  "scheduler": {
+    "tasks": {
+      "snapshot": {
+        "endpoint": "/internal/cron/snapshot",
+        "cron": "*/5 * * * *"
+      },
+      "publish": {
+        "endpoint": "/internal/cron/publish",
+        "cron": "0 * * * *"
+      }
+    }
   },
   "scripts": {
     "dev": "npm run watch",

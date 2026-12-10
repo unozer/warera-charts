@@ -26,11 +26,14 @@
 - [x] Creare script di anteprima locale (`preview/generate_preview.py`) con dati reali di oggi (`preview/classifica.html`, `preview/data.json`).
 - [x] Validare/rifinire il layout HTML/CSS insieme all'utente (tema WarEra `#0D1516`, logo ufficiale, avatar tondi, icona fiamma SVG, settimana estesa).
 - [x] Correzioni allo script di anteprima (2026-12-10): errori batch non più ignorati, rate limit letto dagli header, formato danni identico al gioco, settimana/anno ISO dallo snapshot, escape HTML, output UTF-8 su Windows.
-- [ ] Adattare il template HTML/CSS per Devvit Web (`src/client/index.html`) gestendo vista compatta ed espansa.
+- [x] Portare la card in Devvit Web (`public/index.html` + `src/client/main.ts`), con dati da `GET /api/leaderboard` e testo di riserva Markdown per old.reddit.
+- [ ] Verificare nel playtest come appare la card (altezza `tall` nel feed, avatar esterni caricati o sostituiti dall'iniziale) e decidere se serve una vista compatta/espansa.
 
 ## Fase 4: Automazione & Test
-- [ ] Implementare il cron di snapshot (`50 23 * * 0` e `55 23 * * 0` UTC) con salvataggio idempotente su Redis e le regole di validità di `decisioni.md` §2 (prima di 00:00 UTC, nessun utente mancante, danno totale non in calo).
-- [ ] Implementare il cron di pubblicazione (`0 4,5 * * 1` UTC → `06:00 Europe/Rome`) con `reddit.submitCustomPost`, titolo `Classifica danni settimana X - YYYY` e flair `classifiche` (senza sticky automatico per ora).
+- [x] Cron di snapshot (gira ogni 5 min, agisce domenica alle 23:50 e 23:55 UTC) con salvataggio su Redis e regole di validità (`decisioni.md` §2).
+- [x] Cron di pubblicazione (gira ogni ora, agisce lunedì alle 06 `Europe/Rome`) con `reddit.submitCustomPost`, titolo `Classifica danni settimana X - YYYY`, flair `classifiche`, testo di riserva e controllo contro i doppi post. Sticky non attivo.
+- [ ] Segnalare ai mod (modmail) quando lo snapshot o la pubblicazione falliscono; ora finisce solo nei log.
 - [ ] *(Opzionale futuro)* Sentire gli altri mod per eventuale sticky automatico su slot 2.
-- [ ] Aggiungere un comando manuale da menu moderatore per testare snapshot e pubblicazione in qualsiasi momento (su subreddit di test o `r/WarEraITA`).
+- [x] Menu moderatore: *"test snapshot classifica"* (dati reali, non salva) e *"pubblica classifica di prova"* (dati di esempio, post `[TEST]`).
+- [ ] Dopo l'approvazione del dominio: aggiungere un comando *"snapshot + pubblica ora"* con dati reali, per provare tutto il flusso.
 - [ ] Testare con `devvit playtest` e poi rilasciare con `devvit upload`.

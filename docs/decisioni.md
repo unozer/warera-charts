@@ -23,6 +23,14 @@ In questo file vengono tracciate le scelte tecniche e operative prese durante lo
   2. tutti gli utenti sono stati scaricati (solo `NOT_FOUND` è scartabile, vedi `api-warera.md`);
   3. se esiste già uno snapshot della stessa settimana, il **danno totale** del nuovo è ≥ di quello vecchio (nella settimana il danno può solo crescere).
 - **Chiave dello snapshot:** ogni snapshot salva `capturedAt` (UTC) e la settimana ISO (`anno-settimana`). La pubblicazione del lunedì legge lo snapshot della settimana **precedente**; se manca, non pubblica e lo segnala ai mod.
+- **Implementazione dei cron** (2026-12-10). La documentazione Devvit non indica il fuso orario dei cron, quindi i cron partono più spesso e il codice decide quando agire (`src/shared/schedule.ts`):
+  - `snapshot` gira ogni 5 minuti (`*/5 * * * *`) e agisce solo **domenica tra le 23:50 e le 23:59 UTC**, cioè alle 23:50 e alle 23:55;
+  - `publish` gira ogni ora (`0 * * * *`) e agisce solo **lunedì alle 06 di `Europe/Rome`**, con ora legale e solare gestite da `Intl`.
+  - Il risultato è lo stesso dei cron originali, ma non dipende dal fuso dello scheduler.
+- **Chiavi Redis:**
+  - `snapshot:<settimana>`: ultimo snapshot valido;
+  - `published:<settimana>`: ID del post pubblicato, per non pubblicare due volte;
+  - `post:<postId>`: copia dello snapshot mostrato da quel post.
 
 ### 3. Documentazione di progetto
 - **Decisione:** Mantenere tutta la documentazione, le decisioni e la lista delle attività in file Markdown nella cartella `docs/`.
@@ -51,6 +59,16 @@ In questo file vengono tracciate le scelte tecniche e operative prese durante lo
   - Per ora **solo server**: il post (`post` in `devvit.json`, `src/client`) arriva con la Fase 3.
   - Il client API e le regole di snapshot sono il porting in TypeScript della logica già verificata in `preview/generate_preview.py`, con test sull'API simulata.
   - Menu moderatore *"WarEra: test snapshot classifica"*: esegue uno snapshot senza salvare né pubblicare e mostra un toast. Serve a verificare dal subreddit di test che il dominio `api2.warera.io` funzioni.
+
+### 8. Rendering del post e test senza API (2026-12-10)
+- **Decisione:**
+  - La card è la pagina `public/index.html`, con lo stesso CSS della preview approvata, più `src/client/main.ts`. Il client chiede a `GET /api/leaderboard` lo snapshot del post corrente e costruisce l'HTML con `textContent`, quindi senza HTML iniettabile.
+  - I dati del post stanno in Redis (`post:<postId>`), non in `postData`, che è limitato a 2 KB: la Top 10 con gli URL degli avatar non ci sta.
+  - Ogni post ha un **testo di riserva** in Markdown (tabella Top 10) per old.reddit e per i client senza webview.
+  - Gli avatar si caricano direttamente da `media.warera.io`. Se la webview li blocca, compare l'iniziale del nome. Il logo è incluso nell'app (`public/logo.png`).
+  - Menu moderatore *"WarEra: pubblica classifica di prova"*: pubblica un post `[TEST]` con i dati di esempio (`src/server/sample.ts`, dati reali del 2026-12-10). Non chiama WarEra e non segna la settimana come pubblicata.
+  - Gli script `clean` e `watch` sono in Node (`tools/`), perché su Windows `sh` e `rm` non sono nel PATH di npm.
+- **Motivazione:** finché Reddit non approva `api2.warera.io`, card, titolo, flair e pubblicazione si possono provare nel subreddit di test con dati di esempio.
 
 ### 6. Layout Card e Formato Post Reddit
 - **Decisione:**
