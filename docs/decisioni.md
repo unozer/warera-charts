@@ -1,0 +1,36 @@
+# Registro delle Decisioni
+
+In questo file vengono tracciate le scelte tecniche e operative prese durante lo sviluppo del progetto.
+
+---
+
+## 2026-12-10
+
+### 1. Piattaforma di pubblicazione: Reddit Devvit (Custom Post)
+- **Decisione:** Usare **Reddit Devvit** (*Devvit Web*) invece di uno script Python esterno (`PRAW`).
+- **Motivazione:**
+  - Non richiede server esterni, VPS o deploy su Cloudflare.
+  - Non è bloccato dalla *Responsible Builder Policy* (che richiede approvazione manuale per nuove app OAuth `prefs/apps`).
+  - Permette di renderizzare grafiche HTML/CSS direttamente nel post (come `war-era-tier-list` su `r/Serbia_WarEra`) senza dover generare e caricare immagini `.png`.
+
+### 2. Gestione del reset settimanale e orari (Domenica 24:00 UTC / Lunedì 06:00 IT)
+- **Decisione:**
+  1. **Doppio Snapshot di sicurezza:** Domenica alle **23:50 UTC** (`50 23 * * 0`) e alle **23:55 UTC** (`55 23 * * 0`) — legge i dati da WarEra e li salva in **Redis** di Devvit. Lo snapshot delle 23:55 sovrascrive quello delle 23:50 solo se va a buon fine.
+  2. **Pubblicazione:** Lunedì alle **06:00 ora italiana (`Europe/Rome`)** tutto l'anno — cron su `0 4,5 * * 1` (04:00 e 05:00 UTC) con controllo nel codice dell'ora `Europe/Rome == 6` (per gestire automaticamente ora solare UTC+1 e ora legale UTC+2) e flag di idempotenza su Redis.
+- **Motivazione:** Le classifiche settimanali di WarEra si azzerano la domenica alle 24:00 UTC; il doppio snapshot protegge da eventuali timeout momentanei dell'API o ritardi dello scheduler poco prima del reset.
+
+### 3. Documentazione di progetto
+- **Decisione:** Mantenere tutta la documentazione, le decisioni e la lista delle attività in file Markdown nella cartella `docs/`.
+
+### 4. Strategia API WarEra senza API Token
+- **Decisione:** Usare `user.getUsersByCountry` (`limit: 100`) seguito da `user.getUserLite` in **tRPC batch** (25–50 utenti per richiesta) senza API token.
+- **Motivazione:**
+  - `ranking.getRanking` restituisce solo la Top 100 globale ignorando il filtro paese.
+  - Il batching riduce il tutto a ~13–20 richieste HTTP totali per tutte e 4 le nazioni, restando ampiamente sotto il rate limit di **100 richieste / 60 secondi** di `api2.warera.io`.
+  - Non serve esporre nessun `apiToken` personale nell'app.
+
+### 5. Perimetro della classifica: Italia + Nazioni Proxy e Metrica iniziale
+- **Decisione:**
+  - **Metrica iniziale:** Classifica **Top 10** dei **danni settimanali dei player** (`rankings.weeklyUserDamages.value`).
+  - **Nazioni incluse:** **Italia** (`it`) + le 3 nazioni proxy italiane: **Slovenia** (`si`), **Liechtenstein** (`li`), **Mongolia** (`mn`).
+- **Motivazione:** Le 3 nazioni proxy ospitano giocatori italiani che devono comparire nella classifica della community `r/WarEraITA`. In grafica/tabella possiamo mostrare la bandiera della nazione di appartenenza (o un badge) accanto a ciascun player.

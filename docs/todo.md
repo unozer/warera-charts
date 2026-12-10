@@ -1,0 +1,23 @@
+# Todo & Roadmap
+
+## Fase 1: Analisi API WarEra e Requisiti
+- [x] Verificare gli endpoint di `https://api2.warera.io/trpc/` per ottenere i dati settimanali (documentato in `docs/api-warera.md`: `user.getUsersByCountry` + batch `user.getUserLite`, ~13–20 chiamate totali, senza API token).
+- [x] Definire metrica e perimetro: **Top 10 Damage settimanale** (`weeklyUserDamages`) aggregando **Italia + Slovenia + Liechtenstein + Mongolia**.
+- [x] Confermare orari: doppio snapshot domenica **23:50 UTC** e **23:55 UTC**, pubblicazione lunedì alle **06:00 `Europe/Rome`**.
+- [x] Verificare i prerequisiti locali per Devvit (`node v24.14.0` e `npm 11.16.0` già installati).
+
+## Fase 2: Setup Progetto Devvit
+- [ ] Inizializzare il progetto Devvit (`npm create devvit` / struttura `devvit.json`, `src/server`, `src/client`).
+- [ ] Configurare i permessi in `devvit.json` (accesso API Reddit, chiamate HTTP verso `api2.warera.io`, Redis, Scheduler).
+- [ ] Implementare il client server-side per interrogare `api2.warera.io/trpc/` (e gestire eventuale cache/rate limit o fallback).
+
+## Fase 3: Grafica Custom Post (HTML/CSS)
+- [x] Creare script di anteprima locale (`preview/generate_preview.py`) con dati reali di oggi (`preview/classifica.html`, `preview/data.json`).
+- [ ] Validare/rifinire il layout HTML/CSS insieme all'utente (colori, bandierine, formato numeri).
+- [ ] Adattare il template HTML/CSS per Devvit Web (`src/client/index.html`) gestendo vista compatta ed espansa.
+
+## Fase 4: Automazione & Test
+- [ ] Implementare il cron di snapshot (`55 23 * * 0` UTC) con salvataggio idempotente su Redis.
+- [ ] Implementare il cron di pubblicazione (`0 7 * * 1` UTC) con `reddit.submitCustomPost` (e eventuale flair/sticky).
+- [ ] Aggiungere un comando manuale da menu moderatore per testare snapshot e pubblicazione in qualsiasi momento (su subreddit di test o `r/WarEraITA`).
+- [ ] Testare con `devvit playtest` e poi rilasciare con `devvit upload`.

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preview Classifica WarEraITA</title>
+  <style>
+    :root {
+      --we-bg: #0D1516;
+      --we-surface: #121E20;
+      --we-surface-hover: #18272A;
+      --we-border: #24383B;
+      --we-red: #DC5D5F;
+      --we-teal: #2DD4BF;
+      --we-gold: #F5C451;
+      --we-silver: #CBD5E1;
+      --we-bronze: #D98A4E;
+      --we-text: #EAF2F2;
+      --we-muted: #8FA5A8;
+      --we-mono: "Cascadia Mono", Consolas, Monaco, "Courier New", monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--we-bg);
+      color: var(--we-text);
+      display: flex;
+      justify-content: center;
+      padding: 24px 12px;
+      min-height: 100vh;
+    }
+    .card {
+      width: 100%;
+      max-width: 720px;
+      background-color: var(--we-surface);
+      background-image:
+        linear-gradient(rgba(45, 212, 191, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(45, 212, 191, 0.03) 1px, transparent 1px);
+      background-size: 24px 24px;
+      border: 1px solid var(--we-border);
+      border-top: 3px solid var(--we-red);
+      border-radius: 8px;
+      padding: 22px 20px 20px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--we-border);
+    }
+    .brand {
+      font-family: var(--we-mono);
+      font-size: 13px;
+      letter-spacing: 3.5px;
+      color: var(--we-red);
+      font-weight: 700;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+    .title {
+      font-family: var(--we-mono);
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: #FFFFFF;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+    .meta {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--we-muted);
+    }
+    .badge {
+      background: rgba(13, 21, 22, 0.75);
+      border: 1px solid var(--we-border);
+      padding: 5px 12px;
+      border-radius: 4px;
+      color: var(--we-text);
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.2px;
+    }
+    .week-range {
+      font-family: var(--we-mono);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #B6C7C9;
+      letter-spacing: 0.4px;
+    }
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: 6px;
+      background: rgba(13, 21, 22, 0.65);
+      border: 1px solid var(--we-border);
+      border-left: 3px solid transparent;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .row:hover {
+      background: var(--we-surface-hover);
+      border-color: #324E52;
+    }
+    .row.rank-1 {
+      background: linear-gradient(90deg, rgba(245, 196, 81, 0.13), rgba(13, 21, 22, 0.72));
+      border-color: rgba(245, 196, 81, 0.35);
+      border-left: 3px solid var(--we-gold);
+    }
+    .row.rank-2 {
+      background: linear-gradient(90deg, rgba(203, 213, 225, 0.10), rgba(13, 21, 22, 0.72));
+      border-color: rgba(203, 213, 225, 0.28);
+      border-left: 3px solid var(--we-silver);
+    }
+    .row.rank-3 {
+      background: linear-gradient(90deg, rgba(217, 138, 78, 0.11), rgba(13, 21, 22, 0.72));
+      border-color: rgba(217, 138, 78, 0.30);
+      border-left: 3px solid var(--we-bronze);
+    }
+    .row-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .pos {
+      font-family: var(--we-mono);
+      width: 30px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--we-muted);
+      flex-shrink: 0;
+    }
+    .rank-1 .pos, .rank-2 .pos, .rank-3 .pos {
+      font-size: 20px;
+    }
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--we-border);
+      flex-shrink: 0;
+      background: var(--we-bg);
+    }
+    .avatar-fallback {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--we-mono);
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--we-text);
+    }
+    .player-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .username {
+      font-weight: 600;
+      font-size: 16px;
+      color: #FFFFFF;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .country-tag {
+      font-family: var(--we-mono);
+      font-size: 12px;
+      color: var(--we-muted);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 2px 7px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .row-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      margin-left: 12px;
+    }
+    .score {
+      font-family: var(--we-mono);
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--we-gold);
+      font-variant-numeric: tabular-nums;
+    }
+    .unit {
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <div class="brand">⚔️ WARERA ⚔️</div>
+      <div class="title">TOP 10 - DANNO SETTIMANALE</div>
+      <div class="meta">
+        <span class="badge">🇮🇹 Italia · 🇸🇮 Slovenia · 🇱🇮 Liechtenstein · 🇲🇳 Mongolia</span>
+        <span class="week-range">07 - 13 Dicembre 2026</span>
+      </div>
+    </div>
+    <div class="list">
+      
+            <div class="row rank-1">
+              <div class="row-left">
+                <span class="pos">🥇</span>
+                <img class="avatar" src="https://media.warera.io/avatars/6969525d94c35f7bd58c7e5b-1768583246366-1jop18ev.jpg" alt="Ventilatore" />
+                <div class="player-info">
+                  <span class="username">Ventilatore</span>
+                  <span class="country-tag" title="Slovenia">🇸🇮 SI</span>
+                </div>
+              </div>
+              <div class="row-right">
+                <span class="score">31.3M</span>
+                <span class="unit" title="31,319,080 dmg">💥</span>
+              </div>
+            </div>
+            <div class="row rank-2">
+              <div class="row-left">
+                <span class="pos">🥈</span>
+                <img class="avatar" src="https://media.warera.io/avatars/69ae88ea84786b5c772ef9a7-1796239744765-q7v2djov.png" alt="Tayi" />
+                <div class="player-info">
+                  <span class="username">Tayi</span>
+                  <span class="country-tag" title="Slovenia">🇸🇮 SI</span>
+                </div>
+              </div>
+              <div class="row-right">
+                <span class="score">26.2M</span>
+                <span class="unit" title="26,202,662 dmg">💥</span>
+              </div>
+            </div>
+            <div class="row rank-3">
+              <div class="row-left">
+                <span class="pos">🥉</span>
+                <img class="avatar" src="https://media.warera.io/avatars/69df77a40e1f8588dc6a8081-1785320790870-9p7uayk0.webp" alt="Rongo" />
+                <div class="player-info">
+                  <span class="username">Rongo</span>
+                  <span class="country-tag" title="Italia">🇮🇹 IT</span>
+                </div>
+              </div>
+              <div class="row-right">
+                <span class="score">23.7M</span>
+                <span class="unit" title="23,688,984 dmg">💥</span>
+              </div>
+            </div>
+            <div class="row rank-other">
+              <div class="row-left">
+                <span class="pos">4</span>
+                <img class="avatar" src="https://media.warera.io/avatars/69771149bb31638073c34dc3-1771018091112-vgod2g3g.png" alt="Chaos_imo" />
+                <div class="player-info">
+                  <span class="username">Chaos_imo</span>
+                  <span class="country-tag" title="Slovenia">🇸🇮 SI</span>
+                </div>
+              </div>
+              <div class="row-right">
+                <span class="score">22.7M</span>
+                <span class="unit" title="22,696,167 dmg">💥</span>
+              </div>
+            </div>
+            <div class="row rank-other">
+              <div class="row-left">
+                <span class="pos">5</span>
+                <img class="avatar" src="https://media.warera.io/avatars/69ce6f3724a65424203d7013-1796121645191-srknvss9.png" alt="Palmiro_Togliatti" />
+                <div class="player-info">
+                  <span class="username">Palmiro_Togliatti</span>
+                  <span class="country-tag" title="Slovenia">🇸🇮 SI</span>
+                </div>
+              </div>
+              <div class="row-right">
+                <span class="score">20.7M</span>
+                <span class="unit" title="20,660,492 dmg">💥</span>
+              </div>
+            </div>
+            <div class="row rank-other">
+              <div class="row-left">
+                <span class="pos">6</span>
+                <img class="avatar" src="https://media.warera.io/avatars/69d3bf008137730fe4345d1e-1788185120664-wnkccmgv.png" alt="Gio_32_Warrior" />
+                <div class="player-info">
+                  <span class="username">Gio_32_Warrior</span>
+                  <span class="country-tag" title="Slovenia">🇸🇮 SI</span>
+                </div>
+              </div>
+              <div class="row-right">
+                <span class="score">20.0M</span>
+                <span class="unit" title="19,955,427 dmg">💥</span>
+              </div>
+            </div>
+            <div class="row rank-other">
+              <div class="row-left">
+                <span class="pos">7</span>
+                <img class="avatar" src="https://media.warera.io/avatars/69da83234336cd270a198f29-1776753762234-z24psck2.jpg" alt="xiosolox" />
+                <div class="player-info">
+                  <span class="username">xiosolox</span>
+                  <span class="country-tag" title="Liechtenstein">🇱🇮 LI</span>
+                </div>
+              </div>
+              <div class="row-right">
+                <span class="score">19.9M</span>
+                <span class="unit" title="19,850,425 dmg">💥</span>
+              </div>
+            </div>
+            <div class="row rank-other">
+              <div class="row-left">
+                <span class="pos">8</span>
+                <img class="avatar" src="https://media.warera.io/avatars/696951ebf8fa9f2c178a3a5c-1768583451971-xn5n3mt6.png" alt="Wells" />
+                <div class="player-info">
+                  <span class="username">Wells</span>
+                  <span class="country-tag" title="Slovenia">🇸🇮 SI</span>
+                </div>
+              </div>
+              <div class="row-right">
+                <span class="score">19.8M</span>
+                <span class="unit" title="19,788,624 dmg">💥</span>
+              </div>
+            </div>
+            <div class="row rank-other">
+              <div class="row-left">
+                <span class="pos">9</span>
+                <img class="avatar" src="https://media.warera.io/avatars/696fe534461406ffbefd11c0-1796583379340-v3zalnnz.png" alt="LordGattoRosso" />
+                <div class="player-info">
+                  <span class="username">LordGattoRosso</span>
+                  <span class="country-tag" title="Italia">🇮🇹 IT</span>
+                </div>
+              </div>
+              <div class="row-right">
+                <span class="score">19.7M</span>
+                <span class="unit" title="19,721,298 dmg">💥</span>
+              </div>
+            </div>
+            <div class="row rank-other">
+              <div class="row-left">
+                <span class="pos">10</span>
+                <img class="avatar" src="https://media.warera.io/avatars/6a181d88174bfac0e839d39f-1792841663544-r8ajjims.png" alt="CoccoBill" />
+                <div class="player-info">
+                  <span class="username">CoccoBill</span>
+                  <span class="country-tag" title="Slovenia">🇸🇮 SI</span>
+                </div>
+              </div>
+              <div class="row-right">
+                <span class="score">19.4M</span>
+                <span class="unit" title="19,370,461 dmg">💥</span>
+              </div>
+            </div>
+    </div>
+  </div>
+</body>
+</html>
