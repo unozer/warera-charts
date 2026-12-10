@@ -15,8 +15,8 @@ Pagina: <https://developers.reddit.com/apps/warera-classifiche> → impostazioni
 
 | Campo | Contenuto |
 | :--- | :--- |
-| Descrizione breve | `Classifica settimanale Top 10 dei danni WarEra per r/WarEraITA (Italia + Slovenia, Liechtenstein, Mongolia). App della community, non ufficiale.` |
-| Descrizione / About | Presa dal `README.md` nella root, già pronto e in due lingue. Si aggiorna a ogni `devvit upload`/`publish`. |
+| Descrizione breve | `Weekly Top 10 WarEra damage leaderboard for r/WarEraITA (Italy + Slovenia, Liechtenstein, Mongolia). Unofficial community app.` |
+| Descrizione / About | Presa dal `README.md` nella root, già pronto, in inglese. Si aggiorna a ogni `devvit upload`/`publish`. |
 | Terms and Conditions | `https://www.reddit.com/r/WarEraITA/wiki/warera-classifiche/termini` |
 | Privacy Policy | `https://www.reddit.com/r/WarEraITA/wiki/warera-classifiche/privacy` |
 | Icona | Da decidere: un'icona nostra, **non** il logo WarEra (vedi sotto). |

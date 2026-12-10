@@ -77,7 +77,7 @@ In questo file vengono tracciate le scelte tecniche e operative prese durante lo
 - **Motivazione:** finché Reddit non approva `api2.warera.io`, card, titolo, flair e pubblicazione si possono provare nel subreddit di test con dati di esempio.
 
 ### 9. Avvisi di errore solo a un utente (2026-12-10)
-- **Decisione:** se lo snapshot della domenica o la pubblicazione del lunedì falliscono, l'app manda un **messaggio privato a un solo utente**, non a tutti i mod e non in modmail. L'utente è un'impostazione dell'app (`alertUser`, default `unozer`), modificabile dalla pagina dell'installazione senza toccare il codice.
+- **Decisione:** se lo snapshot della domenica o la pubblicazione del lunedì falliscono, l'app manda un **messaggio privato a un solo utente**, non a tutti i mod e non in modmail. L'utente è un'impostazione dell'app (`alertUser`, default `unozer`), modificabile dalla pagina dell'installazione senza toccare il codice. Confermato dall'utente: gli avvisi vanno solo a lui.
 - **Quando parte l'avviso:**
   - snapshot: solo all'ultimo tentativo (23:55 UTC) e solo se la settimana è rimasta senza snapshot valido;
   - pubblicazione: se manca lo snapshot della settimana o se `submitCustomPost` fallisce.
@@ -86,7 +86,8 @@ In questo file vengono tracciate le scelte tecniche e operative prese durante lo
 ### 10. Conformità alle Devvit Rules (2026-12-10)
 - **Termini e Privacy Policy** propri, obbligatori per l'HTTP fetch, in italiano e inglese (`docs/legal/`). Verranno pubblicati come **pagine wiki di r/WarEraITA** (`warera-classifiche/termini` e `warera-classifiche/privacy`), perché il repo è privato.
 - **Cancellazione dei dati:** trigger `onPostDelete` → cancella `post:<postId>`. Snapshot e cache avatar scadono dopo **30 giorni** (`expiration` di Redis), come raccomandato.
-- **README per la revisione:** panoramica per non sviluppatori, configurazione e comandi, in italiano e inglese.
+- **README per la revisione:** panoramica per non sviluppatori, configurazione e comandi, **solo in inglese** (richiesta dell'utente: la pagina dell'app è per i revisori Reddit e per l'App Directory). Card e titoli dei post restano in italiano; i documenti in `docs/` restano in italiano.
+- **Dove stanno Termini e Privacy:** la pagina dell'app chiede due **URL pubblici**. L'app non ha pagine web proprie fuori dai post e il repo è privato, quindi la scelta è il **wiki di r/WarEraITA**: pubblico, gratuito, modificabile solo dai mod, vicino alla community. Alternative possibili: Gist pubblico, GitHub Pages o un repo pubblico separato.
 - **Logo WarEra:** le regole vietano loghi e marchi di terzi senza permesso scritto. **Decisione in sospeso**: chiedere il permesso agli sviluppatori di WarEra oppure sostituire il logo con un emblema nostro (`docs/pagina-app.md`).
 
 ### 6. Layout Card e Formato Post Reddit
