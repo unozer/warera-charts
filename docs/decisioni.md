@@ -34,3 +34,10 @@ In questo file vengono tracciate le scelte tecniche e operative prese durante lo
   - **Metrica iniziale:** Classifica **Top 10** dei **danni settimanali dei player** (`rankings.weeklyUserDamages.value`).
   - **Nazioni incluse:** **Italia** (`it`) + le 3 nazioni proxy italiane: **Slovenia** (`si`), **Liechtenstein** (`li`), **Mongolia** (`mn`).
 - **Motivazione:** Le 3 nazioni proxy ospitano giocatori italiani che devono comparire nella classifica della community `r/WarEraITA`. In grafica/tabella possiamo mostrare la bandiera della nazione di appartenenza (o un badge) accanto a ciascun player.
+
+### 6. Layout Card e Formato Post Reddit
+- **Decisione:**
+  - **Stile grafico:** Palette ufficiale WarEra (`#0D1516` / `#121E20`, font `Cascadia Mono`, accenti `#DC5D5F` e `#F5C451`), logo ufficiale con riquadro scuro, avatar tondi, icona fiamma SVG per il danno, lista nazioni per esteso e range settimana in italiano (es. `07 - 13 Dicembre 2026`).
+  - **Titolo post:** `Classifica danni settimana <X> - <ANNO>` (dove `<X>` è il numero della settimana ISO nell'anno).
+  - **Post Flair:** `classifiche` (risolto automaticamente dai template del subreddit).
+  - **Sticky:** **Disabilitato per ora** (su `r/WarEraITA` ci sono già 2 post pinnati; da verificare con gli altri mod se attivare in seguito la sostituzione automatica dello slot 2).

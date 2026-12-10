@@ -13,11 +13,12 @@
 
 ## Fase 3: Grafica Custom Post (HTML/CSS)
 - [x] Creare script di anteprima locale (`preview/generate_preview.py`) con dati reali di oggi (`preview/classifica.html`, `preview/data.json`).
-- [ ] Validare/rifinire il layout HTML/CSS insieme all'utente (colori, bandierine, formato numeri).
+- [x] Validare/rifinire il layout HTML/CSS insieme all'utente (tema WarEra `#0D1516`, logo ufficiale, avatar tondi, icona fiamma SVG, settimana estesa).
 - [ ] Adattare il template HTML/CSS per Devvit Web (`src/client/index.html`) gestendo vista compatta ed espansa.
 
 ## Fase 4: Automazione & Test
-- [ ] Implementare il cron di snapshot (`55 23 * * 0` UTC) con salvataggio idempotente su Redis.
-- [ ] Implementare il cron di pubblicazione (`0 7 * * 1` UTC) con `reddit.submitCustomPost` (e eventuale flair/sticky).
+- [ ] Implementare il cron di snapshot (`50 23 * * 0` e `55 23 * * 0` UTC) con salvataggio idempotente su Redis.
+- [ ] Implementare il cron di pubblicazione (`0 4,5 * * 1` UTC → `06:00 Europe/Rome`) con `reddit.submitCustomPost`, titolo `Classifica danni settimana X - YYYY` e flair `classifiche` (senza sticky automatico per ora).
+- [ ] *(Opzionale futuro)* Sentire gli altri mod per eventuale sticky automatico su slot 2.
 - [ ] Aggiungere un comando manuale da menu moderatore per testare snapshot e pubblicazione in qualsiasi momento (su subreddit di test o `r/WarEraITA`).
 - [ ] Testare con `devvit playtest` e poi rilasciare con `devvit upload`.
