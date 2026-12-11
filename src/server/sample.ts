@@ -6,6 +6,7 @@ import type {Snapshot} from '../shared/leaderboard.ts'
  * `totalDamage` non è noto (la preview salva solo la Top 10) e vale 0.
  */
 export const SAMPLE_SNAPSHOT: Snapshot = {
+  kind: 'players',
   capturedAt: '2026-12-10T18:02:26.564Z',
   week: '2026-W50',
   usersScanned: 309,
@@ -120,6 +121,127 @@ export const SAMPLE_SNAPSHOT: Snapshot = {
       countryFlag: '🇮🇹',
       damage: 22494882,
       rankDelta: -2,
+    },
+  ],
+}
+
+/** Snapshot di esempio per le Unità Militari (dati reali del 2026-12-11). */
+export const SAMPLE_MU_SNAPSHOT: Snapshot = {
+  kind: 'mu',
+  capturedAt: '2026-12-11T14:25:00.000Z',
+  week: '2026-W50',
+  usersScanned: 20,
+  totalDamage: 2076195206,
+  top10: [
+    {
+      id: '69d0089dabdcd354687f45cc',
+      username: 'Julian Alps Guard',
+      avatarUrl:
+        'https://media.warera.io/avatars/mu/mu-69d0089dabdcd354687f45cc-1775245942701-aslqveqi.png',
+      countryCode: 'si',
+      countryName: 'Slovenia',
+      countryFlag: '🇸🇮',
+      damage: 418718429,
+      rankDelta: 0,
+    },
+    {
+      id: '6a4d72b6fe0f8ff3bec566e7',
+      username: 'PRAETORIANS',
+      avatarUrl:
+        'https://media.warera.io/avatars/mu/mu-6a4d72b6fe0f8ff3bec566e7-1787160892952-k23km25m.png',
+      countryCode: 'it',
+      countryName: 'Italia',
+      countryFlag: '🇮🇹',
+      damage: 378519351,
+      rankDelta: 2,
+    },
+    {
+      id: '69e7b760f9474bb158eb2952',
+      username: 'Astartes',
+      avatarUrl:
+        'https://media.warera.io/avatars/mu/mu-69e7b760f9474bb158eb2952-1787693111121-97al7bj8.png',
+      countryCode: 'it',
+      countryName: 'Italia',
+      countryFlag: '🇮🇹',
+      damage: 285803487,
+      rankDelta: -1,
+    },
+    {
+      id: '6a63a8d30eec697c8d40bfcf',
+      username: 'Brigata Okami',
+      avatarUrl:
+        'https://media.warera.io/avatars/mu/mu-6a63a8d30eec697c8d40bfcf-1785084327973-9e25e9jf.png',
+      countryCode: 'it',
+      countryName: 'Italia',
+      countryFlag: '🇮🇹',
+      damage: 166104817,
+      rankDelta: 'new',
+    },
+    {
+      id: '69f9bcd3b245fa3c49bb338f',
+      username: 'Legio Gemini',
+      avatarUrl:
+        'https://media.warera.io/avatars/mu/mu-69f9bcd3b245fa3c49bb338f-1777974698919-86q2beg5.png',
+      countryCode: 'it',
+      countryName: 'Italia',
+      countryFlag: '🇮🇹',
+      damage: 147967801,
+      rankDelta: 3,
+    },
+    {
+      id: '69de83ed0e1f8588dc487d4b',
+      username: 'Legio VI Arditi',
+      avatarUrl:
+        'https://media.warera.io/avatars/mu/mu-69de83ed0e1f8588dc487d4b-1785004107031-t34wkhu1.png',
+      countryCode: 'it',
+      countryName: 'Italia',
+      countryFlag: '🇮🇹',
+      damage: 134761927,
+      rankDelta: -2,
+    },
+    {
+      id: '6a00f61892e353276d7c6f34',
+      username: 'Legione dei Randagi',
+      avatarUrl:
+        'https://media.warera.io/avatars/mu/mu-6a00f61892e353276d7c6f34-1792878402625-8hsy8wex.jpg',
+      countryCode: 'it',
+      countryName: 'Italia',
+      countryFlag: '🇮🇹',
+      damage: 123843259,
+      rankDelta: 0,
+    },
+    {
+      id: '6886502bdb293829ac2d83ff',
+      username: 'Legio I Minervia',
+      avatarUrl:
+        'https://media.warera.io/avatars/mu/mu-6886502bdb293829ac2d83ff-1783961626043-wpqizpn8.png',
+      countryCode: 'it',
+      countryName: 'Italia',
+      countryFlag: '🇮🇹',
+      damage: 80204239,
+      rankDelta: 1,
+    },
+    {
+      id: '69e1e02e8515e0b071741bf6',
+      username: 'The Pink Yaks',
+      avatarUrl:
+        'https://media.warera.io/avatars/mu/mu-69e1e02e8515e0b071741bf6-1776519909896-dmddqx00.png',
+      countryCode: 'mn',
+      countryName: 'Mongolia',
+      countryFlag: '🇲🇳',
+      damage: 59085608,
+      rankDelta: 'new',
+    },
+    {
+      id: '69bb39bbd079dc7ca5d47276',
+      username: 'Legio VI Ferrata',
+      avatarUrl:
+        'https://media.warera.io/avatars/mu/mu-69bb39bbd079dc7ca5d47276-1783925365955-a9pfi2cg.png',
+      countryCode: 'it',
+      countryName: 'Italia',
+      countryFlag: '🇮🇹',
+      damage: 41590722,
+      rankDelta: -1,
     },
   ],
 }

@@ -42,13 +42,17 @@ export type RankedPlayer = {
   rankDelta?: RankDelta
 }
 
+export type LeaderboardKind = 'players' | 'mu'
+
 export type Snapshot = {
+  /** Tipo di classifica (assente nei post precedenti → `'players'`). */
+  kind?: LeaderboardKind
   /** Inizio dello snapshot, ISO 8601 UTC. */
   capturedAt: string
   /** Settimana ISO di gioco, es. `2026-W50`. */
   week: string
   usersScanned: number
-  /** Somma dei danni settimanali di tutti i giocatori letti. */
+  /** Somma dei danni settimanali di tutti i giocatori/UM letti. */
   totalDamage: number
   top10: RankedPlayer[]
 }
@@ -135,9 +139,21 @@ export function weekKey(date: Date): string {
 }
 
 /** Titolo del post, calcolato dalla data dello snapshot (non da quella di pubblicazione). */
-export function postTitle(snapshotDate: Date): string {
+export function postTitle(
+  snapshotDate: Date,
+  kind: LeaderboardKind = 'players',
+): string {
   const {year, week} = isoWeek(snapshotDate)
-  return `Classifica danni settimana ${week} - ${year}`
+  return kind === 'mu'
+    ? `Classifica danni UM settimana ${week} - ${year}`
+    : `Classifica danni settimana ${week} - ${year}`
+}
+
+/** Titolo nella card del post. */
+export function cardTitle(kind: LeaderboardKind = 'players'): string {
+  return kind === 'mu'
+    ? 'TOP 10 - DANNO SETTIMANALE UM'
+    : 'TOP 10 - DANNO SETTIMANALE'
 }
 
 const MONTHS_IT = [

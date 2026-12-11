@@ -44,8 +44,9 @@
 
 ## Idee future (da valutare)
 - [x] **Variazione rispetto alla settimana precedente:** `▲2` (verde), `▼1` (rosso), `=` (bianco), `N` (oro) al posto della fiamma, omessa se manca lo snapshot precedente (implementata in `v0.0.6`).
+- [x] **Classifica danni settimanale Unità Militari (UM):** secondo post settimanale (`Classifica danni UM settimana <X> - <ANNO>`) per le UM di IT/SI/LI/MN (`v0.0.7`).
 - [ ] **Altre classifiche** dai campi di `getUserLite.rankings`: danno totale, ricchezza, livello, bounty, guadagni da mercenario, ecc. Un post per classifica oppure una card a schede.
 - [ ] **Distacco dal primo** e/o **danno totale della community** nella card.
-- [x] Menu moderatore: *"test snapshot classifica"* (dati reali, non salva) e *"pubblica classifica di prova"* (dati di esempio, post `[TEST]`).
+- [x] Menu moderatore: *"test snapshot classifica"*, *"pubblica classifica di prova"* e *"pubblica classifica UM di prova"* (dati di esempio, post `[TEST]`).
 - [ ] Dopo l'approvazione del dominio: aggiungere un comando *"snapshot + pubblica ora"* con dati reali, per provare tutto il flusso.
 - [ ] Dopo l'approvazione del dominio `api2.warera.io`: testare *"WarEra: test snapshot classifica"* su `r/warera_classifich_dev`, poi inviare in revisione con `npx devvit publish`.

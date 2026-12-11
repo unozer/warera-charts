@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {test} from 'node:test'
 import {textFallback} from './publish.ts'
-import {SAMPLE_SNAPSHOT} from './sample.ts'
+import {SAMPLE_MU_SNAPSHOT, SAMPLE_SNAPSHOT} from './sample.ts'
 
 test('textFallback: tabella Markdown con variazione quando presente e 4 colonne senza snapshot precedente', () => {
   const [first, ...rest] = SAMPLE_SNAPSHOT.top10
@@ -32,4 +32,9 @@ test('textFallback: tabella Markdown con variazione quando presente e 4 colonne 
   const textNoDelta = textFallback(snapNoDelta)
   assert.match(textNoDelta, /\| # \| Giocatore \| Nazione \| Danno \|$/m)
   assert.match(textNoDelta, /\| 1 \| Ventilatore \| 🇸🇮 SI \| 32\.47M \|$/m)
+
+  const muText = textFallback(SAMPLE_MU_SNAPSHOT)
+  assert.match(muText, /\*\*Top 10 danno settimanale UM\*\*/)
+  assert.match(muText, /\| # \| Unità Militare \| Nazione \| Danno \| Δ \|/)
+  assert.match(muText, /\| 1 \| Julian Alps Guard \| 🇸🇮 SI \| 418\.72M \| = \|/)
 })

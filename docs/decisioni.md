@@ -100,3 +100,8 @@ In questo file vengono tracciate le scelte tecniche e operative prese durante lo
   - **Sicurezza:** username e URL avatar sono scelti dai giocatori; nel template vanno sempre con escape (o `textContent`), e gli avatar solo se `https://`.
   - **Post Flair:** `classifiche` (risolto automaticamente dai template del subreddit).
   - **Sticky:** **Disabilitato per ora** (su `r/WarEraITA` ci sono già 2 post pinnati; da verificare con gli altri mod se attivare in seguito la sostituzione automatica dello slot 2).
+
+### 11. Secondo post settimanale: Unità Militari (UM) (2026-12-11, `v0.0.7`)
+- **Decisione:** pubblicare ogni lunedì un secondo post con la classifica **Top 10 danni settimanali delle Unità Militari (UM)** (`Classifica danni UM settimana <X> - <ANNO>`, titolo card `TOP 10 - DANNO SETTIMANALE UM`).
+- **Perimetro e raccolta:** dai `mu` dei giocatori già scaricati in `takeSnapshots` si interroga `mu.getById` in batch (~1–2 richieste HTTP in più, stesso dominio `api2.warera.io`). Restano incluse solo le UM con `country` in **Italia, Slovenia, Liechtenstein o Mongolia** e con `damage > 0` (fino a 10 righe; se sono meno di 10, la card mostra solo quelle presenti).
+- **Redis e pubblicazione:** chiavi separate (`snapshot:mu:<settimana>`, `published:mu:<settimana>`) e idempotenza indipendente per i due post, ciascuno con la propria variazione settimanale (`▲`/`▼`/`=`/`N`) e fallback Markdown. Menu moderatore aggiuntivo *"WarEra: pubblica classifica UM di prova"*.

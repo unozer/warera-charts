@@ -58,3 +58,9 @@ Esempi: `1234 → 1.23k`, `999995 → 1M`, `31319080 → 31.32M`, `1234567890 �
   - `weeklyUserDamages`: `{ value, rank, tier }` ← **Danno settimanale** (si resetta domenica 24:00 UTC)
   - `userDamages`: `{ value, rank, tier }` (Danno totale)
   - `userWealth`, `userLevel`, `userReferrals`, `userTerrain`, `userCasesOpened`, `userBounty`, `userMercenaryEarnings`, `userSkinsOwned`, `userMilestoneTiers`, `userMissionsClaimed`
+
+## Unità Militari (`mu.getById` in batch)
+- Dai giocatori scaricati con `user.getUserLite` si raccolgono gli ID `mu` unici (al 2026-12-11 ~24 UM in totale, di cui ~20 nel perimetro IT/SI/LI/MN e 4 estere da escludere).
+- **Richiesta batch:** `GET /trpc/mu.getById,mu.getById,...?batch=1&input={"0":{"muId":"..."},...}` (~1–2 richieste extra in tutto).
+- **Campi usati:** `_id`, `name`, `country`, `avatarUrl`, `rankings.muWeeklyDamages.value`.
+- **Formato errore `NOT_FOUND`:** identico a `user.getUserLite` (HTTP `404` con `error.data.code === "NOT_FOUND"`, scartabile).

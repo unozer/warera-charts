@@ -1,6 +1,7 @@
 import {ApiEndpoint, type LeaderboardRsp} from '../shared/api.ts'
 import {
   COUNTRIES,
+  cardTitle,
   formatDamage,
   formatRankDelta,
   formatWeekRange,
@@ -97,10 +98,12 @@ function row(p: RankedPlayer, index: number): HTMLElement {
 }
 
 function render(snapshot: Snapshot): void {
+  const title = document.getElementById('title')
   const nations = document.getElementById('nations')
   const weekRange = document.getElementById('week-range')
   const list = document.getElementById('list')
   if (!nations || !weekRange || !list) return
+  if (title) title.textContent = cardTitle(snapshot.kind)
   nations.replaceChildren(
     ...COUNTRIES.flatMap((c, i) => [
       ...(i > 0 ? [document.createTextNode(' · ')] : []),
@@ -109,6 +112,7 @@ function render(snapshot: Snapshot): void {
     ]),
   )
   weekRange.textContent = formatWeekRange(new Date(snapshot.capturedAt))
+  list.style.setProperty('--rows', String(Math.max(1, snapshot.top10.length)))
   list.replaceChildren(...snapshot.top10.map(row))
 }
 

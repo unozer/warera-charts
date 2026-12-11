@@ -1,13 +1,13 @@
 # WarEra Classifiche
 
-Community app for **r/WarEraITA**. Every Monday morning it posts the weekly **Top 10 damage leaderboard** of WarEra players from Italy and the "proxy" countries used by Italian players (Slovenia, Liechtenstein, Mongolia).
+Community app for **r/WarEraITA**. Every Monday morning it posts the weekly **Top 10 damage leaderboards** (players and Military Units) for Italy and the "proxy" countries used by Italian players (Slovenia, Liechtenstein, Mongolia).
 
 > Unofficial, community-made app. Not affiliated with or endorsed by WarEra or its developers.
 
 ## What it does
 
-- **Sunday night** (23:50 and 23:55 UTC, shortly before the game resets its weekly leaderboards) it reads the weekly damage of the players of the four countries from WarEra's public API and stores the Top 10.
-- **Monday at 06:00 (Italian time)** it publishes a post with the leaderboard: a card showing rank, avatar, name, country, damage, and week-over-week rank change (`▲`/`▼`/`=`/`N`, shown once a previous week exists) of each player. The post title is in Italian: `Classifica danni settimana <N> - <YEAR>` ("Damage leaderboard week N"). If the subreddit has a post flair named `classifiche`, it is applied.
+- **Sunday night** (23:50 and 23:55 UTC, shortly before the game resets its weekly leaderboards) it reads the weekly damage of the players and Military Units (UM) of the four countries from WarEra's public API and stores both Top 10s.
+- **Monday at 06:00 (Italian time)** it publishes two posts: one for players (`Classifica danni settimana <N> - <YEAR>`) and one for Military Units (`Classifica danni UM settimana <N> - <YEAR>`). Each card shows rank, avatar, name, country, damage, and week-over-week rank change (`▲`/`▼`/`=`/`N`, shown once a previous week exists). If the subreddit has a post flair named `classifiche`, it is applied.
 - For old.reddit and clients without interactive posts, the post also contains a text table with the same leaderboard.
 - Each week is published only once, even if the scheduled job runs several times.
 - If something fails (snapshot not saved or post not published), the app sends a notification to the subreddit's **Modmail** (*Notifications* section), configurable in the app settings.
@@ -38,8 +38,9 @@ From the subreddit menu (moderators only):
 
 | Command | What it does |
 | :--- | :--- |
-| **WarEra: test snapshot classifica** | Reads WarEra data now and shows a toast with the number of players and the #1. Saves and publishes nothing. |
-| **WarEra: pubblica classifica di prova** | Publishes a `[TEST]` post with sample data, without calling WarEra. Meant for a test subreddit. |
+| **WarEra: test snapshot classifica** | Reads WarEra data now and shows a toast with the #1 player and #1 Military Unit. Saves and publishes nothing. |
+| **WarEra: pubblica classifica di prova** | Publishes a `[TEST]` players post with sample data, without calling WarEra. Meant for a test subreddit. |
+| **WarEra: pubblica classifica UM di prova** | Publishes a `[TEST]` Military Units post with sample data, without calling WarEra. Meant for a test subreddit. |
 | **WarEra: test avviso** | Sends a test notification to the subreddit's Modmail (*Notifications* section). |
 
 ## Terms and privacy

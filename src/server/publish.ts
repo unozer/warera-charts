@@ -3,6 +3,7 @@ import {
   formatDamage,
   formatRankDelta,
   formatWeekRange,
+  type LeaderboardKind,
   postTitle,
   type Snapshot,
   withRankDeltas,
@@ -10,10 +11,12 @@ import {
 
 /** Chiavi Redis (lo spazio è per installazione, cioè per subreddit). */
 export const Keys = {
-  /** Ultimo snapshot valido di una settimana, es. `snapshot:2026-W50`. */
-  snapshot: (week: string): string => `snapshot:${week}`,
+  /** Ultimo snapshot valido di una settimana, es. `snapshot:2026-W50` o `snapshot:mu:2026-W50`. */
+  snapshot: (week: string, kind: LeaderboardKind = 'players'): string =>
+    kind === 'mu' ? `snapshot:mu:${week}` : `snapshot:${week}`,
   /** ID del post già pubblicato per una settimana (idempotenza). */
-  published: (week: string): string => `published:${week}`,
+  published: (week: string, kind: LeaderboardKind = 'players'): string =>
+    kind === 'mu' ? `published:mu:${week}` : `published:${week}`,
   /** Snapshot mostrato da un post (copia immutabile letta dal client). */
   post: (postId: string): string => `post:${postId}`,
   /** URL Reddit di un avatar già ricaricato con media.upload (cache). */
@@ -28,15 +31,21 @@ const expiresIn30Days = (): Date => new Date(Date.now() + RETENTION_MS)
 
 export async function loadSnapshot(
   week: string,
+  kind: LeaderboardKind = 'players',
 ): Promise<Snapshot | undefined> {
-  const raw = await redis.get(Keys.snapshot(week))
+  const raw = await redis.get(Keys.snapshot(week, kind))
   return raw ? (JSON.parse(raw) as Snapshot) : undefined
 }
 
 export async function saveSnapshot(snapshot: Snapshot): Promise<void> {
-  await redis.set(Keys.snapshot(snapshot.week), JSON.stringify(snapshot), {
-    expiration: expiresIn30Days(),
-  })
+  const kind = snapshot.kind ?? 'players'
+  await redis.set(
+    Keys.snapshot(snapshot.week, kind),
+    JSON.stringify(snapshot),
+    {
+      expiration: expiresIn30Days(),
+    },
+  )
 }
 
 export async function loadPostSnapshot(
@@ -63,6 +72,7 @@ function escapeMarkdown(text: string): string {
 /** Versione testuale (Markdown) per old.reddit e per i client senza webview. */
 export function textFallback(snapshot: Snapshot): string {
   const date = new Date(snapshot.capturedAt)
+  const kind = snapshot.kind ?? 'players'
   const hasDelta = snapshot.top10.some(p => p.rankDelta !== undefined)
   const rows = snapshot.top10.map((p, i) => {
     const base = `| ${i + 1} | ${escapeMarkdown(p.username)} | ${p.countryFlag} ${p.countryCode.toUpperCase()} | ${formatDamage(p.damage)} |`
@@ -70,12 +80,17 @@ export function textFallback(snapshot: Snapshot): string {
     const delta = p.rankDelta !== undefined ? formatRankDelta(p.rankDelta) : ''
     return `${base} ${delta} |`
   })
+  const subjectCol = kind === 'mu' ? 'Unità Militare' : 'Giocatore'
+  const heading =
+    kind === 'mu'
+      ? '**Top 10 danno settimanale UM**'
+      : '**Top 10 danno settimanale**'
   return [
-    `**Top 10 danno settimanale** · ${formatWeekRange(date)}`,
+    `${heading} · ${formatWeekRange(date)}`,
     '',
     hasDelta
-      ? '| # | Giocatore | Nazione | Danno | Δ |'
-      : '| # | Giocatore | Nazione | Danno |',
+      ? `| # | ${subjectCol} | Nazione | Danno | Δ |`
+      : `| # | ${subjectCol} | Nazione | Danno |`,
     hasDelta ? '|:-:|:--|:-:|--:|:-:|' : '|:-:|:--|:-:|--:|',
     ...rows,
     '',
@@ -137,10 +152,13 @@ export async function publishSnapshot(
   snapshot: Snapshot,
   opts: PublishOptions,
 ): Promise<{postId: string; url: string} | undefined> {
+  const kind = snapshot.kind ?? 'players'
   if (!opts.test) {
-    const already = await redis.get(Keys.published(snapshot.week))
+    const already = await redis.get(Keys.published(snapshot.week, kind))
     if (already) {
-      console.log(`settimana ${snapshot.week} già pubblicata (${already})`)
+      console.log(
+        `settimana ${snapshot.week} (${kind}) già pubblicata (${already})`,
+      )
       return
     }
   }
@@ -148,7 +166,7 @@ export async function publishSnapshot(
   const enriched = opts.previousSnapshot
     ? withRankDeltas(snapshot, opts.previousSnapshot)
     : snapshot
-  const title = `${opts.test ? '[TEST] ' : ''}${postTitle(new Date(enriched.capturedAt))}`
+  const title = `${opts.test ? '[TEST] ' : ''}${postTitle(new Date(enriched.capturedAt), kind)}`
   const flairId = await findFlairId(opts.subredditName)
   if (!flairId)
     console.warn(`flair "${FLAIR_TEXT}" non trovato in r/${opts.subredditName}`)
@@ -158,12 +176,12 @@ export async function publishSnapshot(
     subredditName: opts.subredditName,
     title,
     entry: 'default',
-    postData: {week: enriched.week},
+    postData: {week: enriched.week, kind},
     textFallback: {text: textFallback(enriched)},
     ...(flairId ? {flairId} : {}),
   })
   await redis.set(Keys.post(post.id), JSON.stringify(hosted))
-  if (!opts.test) await redis.set(Keys.published(enriched.week), post.id)
+  if (!opts.test) await redis.set(Keys.published(enriched.week, kind), post.id)
   console.log(`pubblicato ${post.id} "${title}"`)
   return {postId: post.id, url: post.url}
 }

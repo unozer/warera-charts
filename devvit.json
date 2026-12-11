@@ -40,6 +40,13 @@
         "endpoint": "/internal/menu/publish-sample"
       },
       {
+        "label": "WarEra: pubblica classifica UM di prova",
+        "description": "Pubblica un post [TEST] delle Unità Militari con dati di esempio (nessuna chiamata a WarEra). Usare solo nel subreddit di test.",
+        "forUserType": "moderator",
+        "location": "subreddit",
+        "endpoint": "/internal/menu/publish-sample-mu"
+      },
+      {
         "label": "WarEra: test avviso",
         "description": "Invia una notifica di prova nella sezione Notifications della Modmail del subreddit.",
         "forUserType": "moderator",

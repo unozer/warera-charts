@@ -127,7 +127,7 @@
       flex: 1;
       min-height: 0;
       display: grid;
-      grid-template-rows: repeat(10, minmax(0, 1fr));
+      grid-template-rows: repeat(var(--rows, 10), minmax(0, 1fr));
       gap: var(--gap);
     }
     .row {
@@ -322,7 +322,7 @@
           </svg>
           <span>WARERA</span>
         </div>
-        <div class="title">TOP 10 - DANNO SETTIMANALE</div>
+        <div class="title" id="title">TOP 10 - DANNO SETTIMANALE</div>
         <div class="meta">
           <span class="badge" id="nations"></span>
           <span class="week-range" id="week-range"></span>

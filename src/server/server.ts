@@ -7,7 +7,12 @@ import type {
   UiResponse,
 } from '@devvit/web/shared'
 import {ApiEndpoint, type ErrorRsp, type LeaderboardRsp} from '../shared/api.ts'
-import {formatDamage, weekKey} from '../shared/leaderboard.ts'
+import {
+  formatDamage,
+  type LeaderboardKind,
+  type Snapshot,
+  weekKey,
+} from '../shared/leaderboard.ts'
 import {
   isLastSnapshotRun,
   isPublishTime,
@@ -22,8 +27,8 @@ import {
   publishSnapshot,
   saveSnapshot,
 } from './publish.ts'
-import {SAMPLE_SNAPSHOT} from './sample.ts'
-import {rejectReason, takeSnapshot} from './snapshot.ts'
+import {SAMPLE_MU_SNAPSHOT, SAMPLE_SNAPSHOT} from './sample.ts'
+import {rejectReason, takeSnapshots} from './snapshot.ts'
 
 /**
  * Endpoint interni chiamati da Reddit (menu, scheduler): iniziano con /internal/.
@@ -32,6 +37,7 @@ import {rejectReason, takeSnapshot} from './snapshot.ts'
 const Endpoint = {
   MenuTestSnapshot: 'internal/menu/test-snapshot',
   MenuPublishSample: 'internal/menu/publish-sample',
+  MenuPublishSampleMu: 'internal/menu/publish-sample-mu',
   MenuTestAlert: 'internal/menu/test-alert',
   TriggerPostDelete: 'internal/triggers/post-delete',
   CronSnapshot: 'internal/cron/snapshot',
@@ -65,7 +71,9 @@ async function route(
   else if (endpoint === Endpoint.MenuTestSnapshot && isPost)
     rsp = await routeMenuTestSnapshot()
   else if (endpoint === Endpoint.MenuPublishSample && isPost)
-    rsp = await routeMenuPublishSample()
+    rsp = await routeMenuPublishSample(SAMPLE_SNAPSHOT)
+  else if (endpoint === Endpoint.MenuPublishSampleMu && isPost)
+    rsp = await routeMenuPublishSample(SAMPLE_MU_SNAPSHOT)
   else if (endpoint === Endpoint.MenuTestAlert && isPost)
     rsp = await routeMenuTestAlert()
   else if (endpoint === Endpoint.TriggerPostDelete && isPost)
@@ -91,15 +99,18 @@ async function routeLeaderboard(): Promise<LeaderboardRsp | ErrorRsp> {
 /** Menu moderatore: esegue uno snapshot senza salvarlo e mostra l'esito. */
 async function routeMenuTestSnapshot(): Promise<UiResponse> {
   try {
-    const snap = await takeSnapshot()
-    console.log(`snapshot di test: ${JSON.stringify(snap)}`)
-    const first = snap.top10[0]
-    const top = first
-      ? `1° ${first.username} ${formatDamage(first.damage)}`
-      : 'nessun giocatore'
+    const snaps = await takeSnapshots()
+    console.log(`snapshot di test: ${JSON.stringify(snaps)}`)
+    const p1 = snaps.players.top10[0]
+    const m1 = snaps.mu.top10[0]
+    const pTop = p1 ? `${p1.username} ${formatDamage(p1.damage)}` : '-'
+    const mTop = m1 ? `${m1.username} ${formatDamage(m1.damage)}` : '-'
     return {
       showToast: {
-        text: `Snapshot ${snap.week} OK: ${snap.usersScanned} giocatori, ${top}`,
+        text: `Snapshot ${snaps.players.week} OK: 1° ${pTop} · UM 1° ${mTop}`.slice(
+          0,
+          200,
+        ),
         appearance: 'success',
       },
     }
@@ -111,9 +122,9 @@ async function routeMenuTestSnapshot(): Promise<UiResponse> {
 }
 
 /** Menu moderatore: pubblica un post [TEST] con i dati di esempio (nessuna chiamata a WarEra). */
-async function routeMenuPublishSample(): Promise<UiResponse> {
+async function routeMenuPublishSample(snapshot: Snapshot): Promise<UiResponse> {
   try {
-    const published = await publishSnapshot(SAMPLE_SNAPSHOT, {
+    const published = await publishSnapshot(snapshot, {
       subredditName: context.subredditName,
       test: true,
     })
@@ -129,64 +140,99 @@ async function routeMenuPublishSample(): Promise<UiResponse> {
   }
 }
 
+const LEADERBOARD_KINDS: readonly LeaderboardKind[] = ['players', 'mu']
+
+async function trySaveSnapshot(
+  snapshot: Snapshot,
+  finishedAt: Date,
+): Promise<string | undefined> {
+  const kind = snapshot.kind ?? 'players'
+  const previous = await loadSnapshot(snapshot.week, kind)
+  const problem = rejectReason(snapshot, finishedAt, previous)
+  if (problem) {
+    console.warn(`snapshot ${snapshot.week} (${kind}) scartato: ${problem}`)
+    return `${kind}: ${problem}`
+  }
+  await saveSnapshot(snapshot)
+  console.log(
+    `snapshot ${snapshot.week} (${kind}) salvato: ${snapshot.usersScanned} voci, totale ${snapshot.totalDamage}`,
+  )
+  return
+}
+
 /** Cron: snapshot della domenica sera, salvato solo se rispetta le regole di validità. */
 async function routeCronSnapshot(): Promise<TriggerResponse> {
   const now = new Date()
   if (!isSnapshotTime(now)) return {}
   const week = weekKey(now)
-  let problem: string | undefined
+  const problems: string[] = []
   try {
-    const snapshot = await takeSnapshot({}, () => now)
-    const previous = await loadSnapshot(snapshot.week)
-    problem = rejectReason(snapshot, new Date(), previous)
-    if (problem) console.warn(`snapshot ${week} scartato: ${problem}`)
-    else {
-      await saveSnapshot(snapshot)
-      console.log(
-        `snapshot ${week} salvato: ${snapshot.usersScanned} giocatori, totale ${snapshot.totalDamage}`,
-      )
+    const {players, mu} = await takeSnapshots({}, () => now)
+    const finishedAt = new Date()
+    for (const snap of [players, mu]) {
+      const p = await trySaveSnapshot(snap, finishedAt)
+      if (p) problems.push(p)
     }
   } catch (err) {
-    problem = err instanceof Error ? err.message : String(err)
-    console.error(`snapshot ${week} fallito: ${problem}`)
+    const msg = err instanceof Error ? err.message : String(err)
+    console.error(`snapshot ${week} fallito: ${msg}`)
+    problems.push(msg)
   }
-  // Avvisa solo all'ultimo tentativo (23:55) e solo se la settimana è rimasta senza snapshot.
-  if (problem && isLastSnapshotRun(now) && !(await loadSnapshot(week)))
-    await sendAlert(
-      `Snapshot ${week} non salvato`,
-      `Nessuno snapshot valido per la settimana ${week}: lunedì la classifica non verrà pubblicata.
+  // Avvisa solo all'ultimo tentativo (23:55) se almeno una classifica è rimasta senza snapshot.
+  if (problems.length > 0 && isLastSnapshotRun(now)) {
+    const missing: LeaderboardKind[] = []
+    for (const kind of LEADERBOARD_KINDS) {
+      if (!(await loadSnapshot(week, kind))) missing.push(kind)
+    }
+    if (missing.length > 0) {
+      await sendAlert(
+        `Snapshot ${week} non salvato`,
+        `Manca uno snapshot valido per ${missing.join(', ')} nella settimana ${week}: lunedì la relativa classifica non verrà pubblicata.
 
-Ultimo errore: ${problem}`,
-    )
+Ultimo errore: ${problems.join(' | ')}`,
+      )
+    }
+  }
   return {}
 }
 
-/** Cron: pubblicazione del lunedì alle 06 (Europe/Rome) della settimana appena chiusa. */
+/** Cron: pubblicazione del lunedì alle 06 (Europe/Rome) delle classifiche della settimana chiusa. */
 async function routeCronPublish(): Promise<TriggerResponse> {
   const now = new Date()
   if (!isPublishTime(now)) return {}
   const week = previousWeekKey(now)
-  const snapshot = await loadSnapshot(week)
-  if (!snapshot) {
-    await sendAlert(
-      `Classifica ${week} non pubblicata`,
-      `Manca lo snapshot della settimana ${week} in r/${context.subredditName}: il post di oggi non è stato pubblicato.`,
-    )
-    return {}
-  }
-  try {
-    const previousSnapshot = await loadSnapshot(
-      previousWeekKey(new Date(snapshot.capturedAt)),
-    )
-    await publishSnapshot(snapshot, {
-      subredditName: context.subredditName,
-      previousSnapshot,
-    })
-  } catch (err) {
-    await sendAlert(
-      `Classifica ${week} non pubblicata`,
-      `Errore durante la pubblicazione in r/${context.subredditName}: ${err instanceof Error ? err.message : err}`,
-    )
+  for (const kind of LEADERBOARD_KINDS) {
+    const label = kind === 'mu' ? 'Classifica UM' : 'Classifica'
+    const snapshot = await loadSnapshot(week, kind)
+    if (!snapshot) {
+      await sendAlert(
+        `${label} ${week} non pubblicata`,
+        `Manca lo snapshot (${kind}) della settimana ${week} in r/${context.subredditName}: il post di oggi non è stato pubblicato.`,
+      )
+      continue
+    }
+    if (snapshot.top10.length === 0) {
+      await sendAlert(
+        `${label} ${week} non pubblicata`,
+        `Lo snapshot (${kind}) della settimana ${week} in r/${context.subredditName} non ha voci con danno > 0: il post non è stato pubblicato.`,
+      )
+      continue
+    }
+    try {
+      const previousSnapshot = await loadSnapshot(
+        previousWeekKey(new Date(snapshot.capturedAt)),
+        kind,
+      )
+      await publishSnapshot(snapshot, {
+        subredditName: context.subredditName,
+        previousSnapshot,
+      })
+    } catch (err) {
+      await sendAlert(
+        `${label} ${week} non pubblicata`,
+        `Errore durante la pubblicazione (${kind}) in r/${context.subredditName}: ${err instanceof Error ? err.message : err}`,
+      )
+    }
   }
   return {}
 }

@@ -11,11 +11,20 @@ export type WarEraUser = {
   username?: string
   country?: string
   avatarUrl?: string | null
+  mu?: string | null
   rankings?: {weeklyUserDamages?: {value?: number | null}}
 }
 
-type BatchItem = {
-  result?: {data?: WarEraUser | null}
+export type WarEraMu = {
+  _id: string
+  name?: string
+  country?: string
+  avatarUrl?: string | null
+  rankings?: {muWeeklyDamages?: {value?: number | null}}
+}
+
+type BatchItem<T> = {
+  result?: {data?: T | null}
   error?: {message?: string; data?: {code?: string}}
 }
 
@@ -137,14 +146,16 @@ export async function fetchCountryUserIds(
   return ids
 }
 
-type BatchOutcome = {users: WarEraUser[]; notFound: string[]; failed: string[]}
+type BatchOutcome<T> = {items: T[]; notFound: string[]; failed: string[]}
 
-async function fetchBatch(
+async function fetchBatch<T>(
   chunk: readonly string[],
+  procedure: string,
+  idKey: string,
   opts: ResolvedOptions,
-): Promise<BatchOutcome> {
-  const procs = chunk.map(() => 'user.getUserLite').join(',')
-  const input = Object.fromEntries(chunk.map((userId, i) => [i, {userId}]))
+): Promise<BatchOutcome<T>> {
+  const procs = chunk.map(() => procedure).join(',')
+  const input = Object.fromEntries(chunk.map((id, i) => [i, {[idKey]: id}]))
   const url = `${BASE_URL}/${procs}?batch=1&input=${encodeURIComponent(JSON.stringify(input))}`
 
   let rsp: unknown
@@ -152,7 +163,7 @@ async function fetchBatch(
     rsp = await apiGet(url, opts)
   } catch (err) {
     if (err instanceof TransientApiError)
-      return {users: [], notFound: [], failed: [...chunk]}
+      return {items: [], notFound: [], failed: [...chunk]}
     throw err
   }
   if (!Array.isArray(rsp) || rsp.length !== chunk.length)
@@ -160,36 +171,40 @@ async function fetchBatch(
       `Risposta batch inattesa: ${Array.isArray(rsp) ? rsp.length : typeof rsp} voci per ${chunk.length} id`,
     )
 
-  const out: BatchOutcome = {users: [], notFound: [], failed: []}
-  chunk.forEach((userId, i) => {
-    const item = rsp[i] as BatchItem
-    const user = item.result?.data
-    if (user) out.users.push(user)
-    else if (item.error?.data?.code === 'NOT_FOUND') out.notFound.push(userId)
-    else out.failed.push(userId)
+  const out: BatchOutcome<T> = {items: [], notFound: [], failed: []}
+  chunk.forEach((id, i) => {
+    const item = rsp[i] as BatchItem<T>
+    const data = item.result?.data
+    if (data) out.items.push(data)
+    else if (item.error?.data?.code === 'NOT_FOUND') out.notFound.push(id)
+    else out.failed.push(id)
   })
   return out
 }
 
 /**
- * Dettagli di tutti gli utenti (`user.getUserLite` in batch). Le voci fallite
- * vengono ritentate; se restano mancanti si lancia un errore, perché una
- * classifica incompleta sembrerebbe valida ma sarebbe sbagliata. Solo gli
- * utenti NOT_FOUND (account eliminati) vengono scartati.
+ * Scarica entità in batch tRPC (`user.getUserLite`, `mu.getById`). Le voci
+ * fallite vengono ritentate; se restano mancanti si lancia un errore, perché
+ * una classifica incompleta sembrerebbe valida ma sarebbe sbagliata. Solo
+ * gli ID NOT_FOUND (eliminati) vengono scartati.
  */
-export async function fetchUsers(
-  userIds: readonly string[],
+async function fetchBatchByIds<T>(
+  ids: readonly string[],
+  procedure: string,
+  idKey: string,
+  label: string,
   clientOpts: ClientOptions = {},
-): Promise<WarEraUser[]> {
+): Promise<T[]> {
+  if (ids.length === 0) return []
   const opts = resolve(clientOpts)
-  const users: WarEraUser[] = []
+  const items: T[] = []
   const notFound: string[] = []
-  let pending = [...userIds]
+  let pending = [...ids]
 
   for (let round = 1; pending.length > 0; round++) {
     if (round > opts.maxAttempts)
       throw Error(
-        `${pending.length} utenti non scaricati dopo ${opts.maxAttempts} giri: snapshot annullato`,
+        `${pending.length} ${label} non scaricati dopo ${opts.maxAttempts} giri: snapshot annullato`,
       )
     if (round > 1) await opts.sleep(2 ** round * 1000)
 
@@ -203,8 +218,8 @@ export async function fetchUsers(
       while (next < chunks.length) {
         const chunk = chunks[next++]
         if (!chunk) break
-        const out = await fetchBatch(chunk, opts)
-        users.push(...out.users)
+        const out = await fetchBatch<T>(chunk, procedure, idKey, opts)
+        items.push(...out.items)
         notFound.push(...out.notFound)
         failed.push(...out.failed)
       }
@@ -214,16 +229,44 @@ export async function fetchUsers(
     )
 
     if (failed.length > 0)
-      opts.log(`${failed.length} utenti falliti, ritento (giro ${round})`)
+      opts.log(`${failed.length} ${label} falliti, ritento (giro ${round})`)
     pending = failed
   }
 
   if (notFound.length > 0)
-    opts.log(`${notFound.length} utenti non trovati (ignorati): ${notFound}`)
-  const expected = userIds.length - notFound.length
-  if (users.length !== expected)
+    opts.log(`${notFound.length} ${label} non trovati (ignorati): ${notFound}`)
+  const expected = ids.length - notFound.length
+  if (items.length !== expected)
     throw Error(
-      `Scaricati ${users.length} utenti su ${expected} attesi: snapshot annullato`,
+      `Scaricati ${items.length} ${label} su ${expected} attesi: snapshot annullato`,
     )
-  return users
+  return items
+}
+
+/** Dettagli di tutti gli utenti (`user.getUserLite` in batch). */
+export async function fetchUsers(
+  userIds: readonly string[],
+  clientOpts: ClientOptions = {},
+): Promise<WarEraUser[]> {
+  return fetchBatchByIds<WarEraUser>(
+    userIds,
+    'user.getUserLite',
+    'userId',
+    'utenti',
+    clientOpts,
+  )
+}
+
+/** Dettagli delle Unità Militari (`mu.getById` in batch). */
+export async function fetchMus(
+  muIds: readonly string[],
+  clientOpts: ClientOptions = {},
+): Promise<WarEraMu[]> {
+  return fetchBatchByIds<WarEraMu>(
+    muIds,
+    'mu.getById',
+    'muId',
+    'UM',
+    clientOpts,
+  )
 }

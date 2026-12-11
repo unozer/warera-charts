@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import {test} from 'node:test'
 import {
+  cardTitle,
   formatDamage,
   formatRankDelta,
   formatWeekRange,
@@ -67,8 +68,15 @@ test('settimana e titolo dalla data dello snapshot (UTC, anno ISO)', () => {
   for (const [iso, title, range] of cases) {
     const d = new Date(iso)
     assert.equal(postTitle(d), title, iso)
+    assert.equal(
+      postTitle(d, 'mu'),
+      title.replace('Classifica danni', 'Classifica danni UM'),
+      `${iso} mu`,
+    )
     assert.equal(formatWeekRange(d), range, iso)
   }
+  assert.equal(cardTitle('players'), 'TOP 10 - DANNO SETTIMANALE')
+  assert.equal(cardTitle('mu'), 'TOP 10 - DANNO SETTIMANALE UM')
 })
 
 test('il reset di domenica 24:00 UTC cambia settimana, anche se a Roma è già lunedì', () => {
