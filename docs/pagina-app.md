@@ -19,7 +19,7 @@ Pagina: <https://developers.reddit.com/apps/warera-classifiche> → impostazioni
 | Descrizione / About | Presa dal `README.md` nella root, già pronto, in inglese. Si aggiorna a ogni `devvit upload`/`publish`. |
 | Terms and Conditions | `https://unozer.github.io/warera-charts/termini/` |
 | Privacy Policy | `https://unozer.github.io/warera-charts/privacy/` |
-| Icona | Il nostro mappamondo (lo stesso della card), **non** il logo WarEra. |
+| Icona | `assets/icon.png` (1024×1024 PNG, mappamondo rosso su sfondo `#121e20` con griglia teal, collegata in `devvit.json` → `marketingAssets.icon`). |
 
 ## Pubblicazione su GitHub Pages
 

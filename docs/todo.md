@@ -21,9 +21,9 @@
 - [ ] Nel playtest, verificare se la webview carica direttamente gli avatar da `media.warera.io`; altrimenti caricarli con `media.upload` durante lo snapshot. Il logo va negli asset del client.
 - [x] Testi di Termini e Privacy Policy in italiano e inglese (`docs/legal/`), e sito statico in `site/` pushato sul branch `gh-pages` per GitHub Pages.
 - [x] Repo `unozer/warera-charts` reso pubblico e GitHub Pages attivato (`gh-pages` / `/(root)`): `https://unozer.github.io/warera-charts/termini/` e `.../privacy/`.
-- [ ] *(Insieme)* Compilare la pagina dell'app (descrizione breve, link a Termini e Privacy, icona): vedi `docs/pagina-app.md`.
+- [x] Compilare la pagina dell'app (descrizione breve, link a Termini e Privacy su GitHub Pages salvati sul Developer Portal; icona applicata al prossimo `npm run upload`).
 - [x] Logo WarEra sostituito da un emblema nostro (mappamondo SVG, Devvit Rules).
-- [ ] Icona dell'app per la pagina nell'App Directory, con lo stesso mappamondo.
+- [x] Icona dell'app per la pagina nell'App Directory, con lo stesso mappamondo (`assets/icon.png`, `marketingAssets.icon` in `devvit.json`).
 - [ ] Verificare dal telefono gli avatar del post di prova `t3_1yhqeyc`.
 - [ ] Proteggere le route `/api/` delle azioni manuali con un controllo moderatore lato server.
 

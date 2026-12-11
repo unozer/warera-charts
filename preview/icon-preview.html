@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anteprima Logo &amp; Icona — WarEra Classifiche</title>
+    <style>
+      :root {
+        --we-bg: #0d1516;
+        --we-surface: #121e20;
+        --we-border: #24383b;
+        --we-red: #dc5d5f;
+        --we-teal: #2dd4bf;
+        --we-text: #eaf2f2;
+        --we-muted: #8fa5a8;
+        --we-mono: 'Cascadia Mono', Consolas, Monaco, 'Courier New', monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial,
+          sans-serif;
+        background: var(--we-bg);
+        color: var(--we-text);
+        padding: 28px 18px 48px;
+        line-height: 1.5;
+      }
+
+      .wrap {
+        max-width: 780px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .section-title {
+        font-family: var(--we-mono);
+        font-size: 13px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: var(--we-teal);
+        margin-bottom: 10px;
+      }
+
+      .note {
+        font-size: 13px;
+        color: var(--we-muted);
+        margin-bottom: 14px;
+      }
+
+      /* 1. Exact post header preview from public/index.html */
+      .post-card {
+        width: 100%;
+        max-width: 680px;
+        background-color: var(--we-surface);
+        background-image:
+          linear-gradient(rgba(45, 212, 191, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(45, 212, 191, 0.03) 1px, transparent 1px);
+        background-size: 24px 24px;
+        border: 1px solid var(--we-border);
+        border-top: 3px solid var(--we-red);
+        border-radius: 8px;
+        padding: 18px 16px;
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+      }
+
+      .header {
+        text-align: center;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-family: var(--we-mono);
+        font-size: 19px;
+        letter-spacing: 3px;
+        color: var(--we-red);
+        font-weight: 800;
+        margin-bottom: 6px;
+        text-transform: uppercase;
+      }
+
+      .brand-logo {
+        width: 34px;
+        height: 34px;
+        flex-shrink: 0;
+        color: inherit;
+        filter: drop-shadow(0 0 6px rgba(220, 93, 95, 0.35));
+      }
+
+      .title {
+        font-family: var(--we-mono);
+        font-size: 19px;
+        font-weight: 800;
+        letter-spacing: 0.4px;
+        color: #ffffff;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+      }
+
+      .badge {
+        display: inline-block;
+        background: rgba(13, 21, 22, 0.75);
+        border: 1px solid var(--we-border);
+        padding: 2px 10px;
+        border-radius: 4px;
+        color: var(--we-text);
+        font-weight: 600;
+        font-size: 12px;
+      }
+
+      /* 2. Icon preview grid */
+      .panel {
+        background: var(--we-surface);
+        border: 1px solid var(--we-border);
+        border-radius: 8px;
+        padding: 20px;
+      }
+
+      .sizes {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        gap: 24px;
+      }
+
+      .sample {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .sample span {
+        font-family: var(--we-mono);
+        font-size: 11px;
+        color: var(--we-muted);
+      }
+
+      .icon-img {
+        display: block;
+        border: 1px solid var(--we-border);
+      }
+
+      .s-220 {
+        width: 220px;
+        height: 220px;
+      }
+
+      .s-128 {
+        width: 128px;
+        height: 128px;
+        border-radius: 22px;
+      }
+
+      .s-64 {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+      }
+
+      .s-36 {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+      }
+
+      /* 3. Optional variant: globe + WARERA inside the icon */
+      .combo-tile {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background-color: #121e20;
+        background-image:
+          radial-gradient(
+            circle at center,
+            rgba(18, 30, 32, 0.25) 35%,
+            rgba(13, 21, 22, 0.85) 100%
+          ),
+          linear-gradient(rgba(45, 212, 191, 0.045) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(45, 212, 191, 0.045) 1px, transparent 1px);
+        background-size: 100% 100%, 14px 14px, 14px 14px;
+        border: 1px solid var(--we-border);
+        color: var(--we-red);
+      }
+
+      .combo-tile svg {
+        filter: drop-shadow(0 0 8px rgba(220, 93, 95, 0.42));
+      }
+
+      .combo-label {
+        font-family: var(--we-mono);
+        font-weight: 800;
+        letter-spacing: 2px;
+        color: var(--we-red);
+        line-height: 1;
+      }
+
+      .combo-220 svg {
+        width: 108px;
+        height: 108px;
+        margin-bottom: 12px;
+      }
+      .combo-220 .combo-label {
+        font-size: 24px;
+      }
+
+      .combo-128 {
+        border-radius: 22px;
+      }
+      .combo-128 svg {
+        width: 62px;
+        height: 62px;
+        margin-bottom: 7px;
+      }
+      .combo-128 .combo-label {
+        font-size: 14px;
+        letter-spacing: 1.5px;
+      }
+
+      .combo-64 {
+        border-radius: 50%;
+      }
+      .combo-64 svg {
+        width: 30px;
+        height: 30px;
+        margin-bottom: 3px;
+      }
+      .combo-64 .combo-label {
+        font-size: 7px;
+        letter-spacing: 0.6px;
+      }
+
+      .combo-36 {
+        border-radius: 50%;
+      }
+      .combo-36 svg {
+        width: 17px;
+        height: 17px;
+        margin-bottom: 2px;
+      }
+      .combo-36 .combo-label {
+        font-size: 4px;
+        letter-spacing: 0.3px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <section>
+        <div class="section-title">1 · Header del post (logo + WARERA sullo sfondo del post)</div>
+        <p class="note">
+          Questo è esattamente come appare nella card di <code>public/index.html</code>.
+        </p>
+        <div class="post-card">
+          <div class="header">
+            <div class="brand">
+              <svg class="brand-logo" viewBox="0 0 24 24" aria-hidden="true">
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="10"
+                  fill="currentColor"
+                  fill-opacity="0.18"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                />
+                <ellipse
+                  cx="12"
+                  cy="12"
+                  rx="4.3"
+                  ry="10"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.3"
+                />
+                <path
+                  d="M12 2v20M2 12h20M3.4 7h17.2M3.4 17h17.2"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.3"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <span>WARERA</span>
+            </div>
+            <div class="title">TOP 10 - DANNO SETTIMANALE</div>
+            <span class="badge">🇮🇹 Italia · 🇸🇮 Slovenia · 🇱🇮 Liechtenstein · 🇲🇳 Mongolia</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-title">2 · Icona App Directory generata (assets/icon.png · solo mappamondo)</div>
+        <p class="note">
+          File reale 1024×1024 PNG. Qui sotto la vedi a dimensione intera e con i ritagli usati da Reddit.
+        </p>
+        <div class="sizes">
+          <div class="sample">
+            <img class="icon-img s-220" src="../assets/icon.png" alt="Icona quadrata 220px">
+            <span>220px · Quadrata</span>
+          </div>
+          <div class="sample">
+            <img class="icon-img s-128" src="../assets/icon.png" alt="Icona App Directory 128px">
+            <span>128px · App Directory</span>
+          </div>
+          <div class="sample">
+            <img class="icon-img s-64" src="../assets/icon.png" alt="Icona circolare 64px">
+            <span>64px · Cerchio</span>
+          </div>
+          <div class="sample">
+            <img class="icon-img s-36" src="../assets/icon.png" alt="Icona avatar 36px">
+            <span>36px · u/warera-classifiche</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-title">3 · Confronto opzionale (mappamondo + scritta WARERA dentro l'icona)</div>
+        <p class="note">
+          Se preferisci la scritta anche nell'icona dell'App Directory, ecco come risulterebbe alle stesse dimensioni (nota che a 36px la scritta diventa quasi illeggibile).
+        </p>
+        <div class="sizes">
+          <div class="sample">
+            <div class="combo-tile s-220 combo-220">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.6" />
+                <ellipse cx="12" cy="12" rx="4.3" ry="10" fill="none" stroke="currentColor" stroke-width="1.3" />
+                <path d="M12 2v20M2 12h20M3.4 7h17.2M3.4 17h17.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+              </svg>
+              <div class="combo-label">WARERA</div>
+            </div>
+            <span>220px · Quadrata</span>
+          </div>
+          <div class="sample">
+            <div class="combo-tile s-128 combo-128">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.6" />
+                <ellipse cx="12" cy="12" rx="4.3" ry="10" fill="none" stroke="currentColor" stroke-width="1.3" />
+                <path d="M12 2v20M2 12h20M3.4 7h17.2M3.4 17h17.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+              </svg>
+              <div class="combo-label">WARERA</div>
+            </div>
+            <span>128px · App Directory</span>
+          </div>
+          <div class="sample">
+            <div class="combo-tile s-64 combo-64">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.6" />
+                <ellipse cx="12" cy="12" rx="4.3" ry="10" fill="none" stroke="currentColor" stroke-width="1.3" />
+                <path d="M12 2v20M2 12h20M3.4 7h17.2M3.4 17h17.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+              </svg>
+              <div class="combo-label">WARERA</div>
+            </div>
+            <span>64px · Cerchio</span>
+          </div>
+          <div class="sample">
+            <div class="combo-tile s-36 combo-36">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.6" />
+                <ellipse cx="12" cy="12" rx="4.3" ry="10" fill="none" stroke="currentColor" stroke-width="1.3" />
+                <path d="M12 2v20M2 12h20M3.4 7h17.2M3.4 17h17.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+              </svg>
+              <div class="combo-label">WARERA</div>
+            </div>
+            <span>36px · u/warera-classifiche</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
