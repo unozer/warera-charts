@@ -18,7 +18,7 @@ Fonte: documentazione ufficiale nel repo [`reddit/devvit-docs`](https://github.c
 ## La nostra app
 - **App:** `warera-classifiche` (account u/unozer). Pagina: <https://developers.reddit.com/apps/warera-classifiche>.
 - **Subreddit di test (privato):** <https://www.reddit.com/r/warera_classifich_dev>, impostato in `devvit.json` → `dev.subreddit`.
-- **Primo upload:** 2026-12-10, versione `0.0.1`. La richiesta del dominio `api2.warera.io` è partita con questo upload. Lo stato della revisione è nelle Developer Settings: <https://developers.reddit.com/apps/warera-classifiche/developer-settings>.
+- **Versione attuale:** `0.0.4` caricata e installata su `r/warera_classifich_dev` (con icona mappamondo `assets/icon.png`, `sourceIgnores` per escludere `preview/` e `site/` dal pacchetto sorgente, e avvisi di errore via Modmail Notifications). Stato di `api2.warera.io`: `Pending` (richiesta avviata con la `0.0.1` del 2026-12-10) in <https://developers.reddit.com/apps/warera-classifiche/developer-settings>.
 
 ## HTTP fetch verso `api2.warera.io`
 - Va dichiarato in `devvit.json`:
@@ -39,4 +39,5 @@ Fonte: documentazione ufficiale nel repo [`reddit/devvit-docs`](https://github.c
 - Il playtest ricarica l'app a ogni modifica dei file. Lanciare in parallelo un'altra build (es. `npm run build:client`) può creare due upload della stessa versione e far fermare il playtest con *"This AppVersion already exists"*: in quel caso basta rilanciare `npm run playtest`.
 
 ## Sicurezza delle route `/api/`
-- Gli endpoint `/api/` **non sono privati**: chiunque carichi l'app può chiamarli. Le azioni manuali (snapshot e pubblicazione di test dal menu moderatore) devono controllare lato server che l'utente sia moderatore, altrimenti l'app viene rifiutata in review.
+- Gli endpoint `/api/` **non sono privati**: chiunque carichi l'app può chiamarli.
+- **Verificato:** l'unica route pubblica sotto `/api/` è `GET /api/leaderboard` in sola lettura; tutte le azioni manuali, cron e trigger stanno sotto `/internal/`, e le voci di menu moderatore hanno `"forUserType": "moderator"` in `devvit.json`.

@@ -13,19 +13,17 @@
 - [x] Snapshot e regole di validità (`src/server/snapshot.ts`: `takeSnapshot`, `rejectReason`) con test.
 - [x] Menu moderatore *"WarEra: test snapshot classifica"* (solo toast + log, non salva e non pubblica).
 - [x] `npm run login` (u/unozer), account sviluppatore completato, `npm run upload`: app `warera-classifiche` v0.0.1 registrata, subreddit di test `r/warera_classifich_dev` creato, revisione del dominio `api2.warera.io` avviata (2026-12-10).
-- [x] `README.md` nella root come descrizione dell'app (al primo upload mancava: verrà usato dal prossimo upload).
-- [ ] Dopo l'approvazione del dominio: `npm run playtest`, poi dal subreddit di test usare il menu *"WarEra: test snapshot classifica"*.
-- [ ] Aggiornare Node a 24.18 (`.nvmrc`, consigliato dal template; ora c'è 24.13, che passa comunque tutti i test).
+- [x] `README.md` nella root come descrizione dell'app (live su Developer Portal dalla `v0.0.2`, aggiornato alla `v0.0.4` con avvisi in Modmail).
+- [ ] Dopo l'approvazione del dominio `api2.warera.io`: dal subreddit di test `r/warera_classifich_dev` provare il menu *"WarEra: test snapshot classifica"*.
+- [ ] Aggiornare Node a 24.18 (`.nvmrc`, consigliato dal template; ora in locale c'è 24.14.0, che passa comunque tutti i test).
 - [x] Verificare nella documentazione Devvit come funzionano playtest, HTTP fetch e immagini (vedi `docs/devvit.md`): il playtest avviene in un subreddit privato separato; `api2.warera.io` richiede una revisione Reddit di 1–2 giorni lavorativi.
-- [ ] **Subito:** primo `devvit upload` / `devvit playtest` minimo con `permissions.http.domains: ["api2.warera.io"]`, per far partire la revisione del dominio.
-- [ ] Nel playtest, verificare se la webview carica direttamente gli avatar da `media.warera.io`; altrimenti caricarli con `media.upload` durante lo snapshot. Il logo va negli asset del client.
 - [x] Testi di Termini e Privacy Policy in italiano e inglese (`docs/legal/`), e sito statico in `site/` pushato sul branch `gh-pages` per GitHub Pages.
 - [x] Repo `unozer/warera-charts` reso pubblico e GitHub Pages attivato (`gh-pages` / `/(root)`): `https://unozer.github.io/warera-charts/termini/` e `.../privacy/`.
-- [x] Compilare la pagina dell'app (descrizione breve, link a Termini e Privacy su GitHub Pages salvati sul Developer Portal; icona applicata al prossimo `npm run upload`).
+- [x] Compilare la pagina dell'app (descrizione breve, link a Termini e Privacy su GitHub Pages salvati sul Developer Portal; icona `assets/icon.png` caricata dalla `v0.0.2`).
 - [x] Logo WarEra sostituito da un emblema nostro (mappamondo SVG, Devvit Rules).
 - [x] Icona dell'app per la pagina nell'App Directory, con lo stesso mappamondo (`assets/icon.png`, `marketingAssets.icon` in `devvit.json`).
-- [ ] Verificare dal telefono gli avatar del post di prova `t3_1yhqeyc`.
-- [ ] Proteggere le route `/api/` delle azioni manuali con un controllo moderatore lato server.
+- [x] Verifica sicurezza route `/api/`: `GET /api/leaderboard` è in sola lettura; menu, cron e trigger usano `/internal/` (`forUserType: moderator` in `devvit.json`).
+- [x] Rifiniture pre-review (`v0.0.3` / `v0.0.4`): `sourceIgnores` (`preview/**`, `site/**`), `hostAvatars` eseguito prima di `submitCustomPost`, `try/catch` sui menu di test, installazione verificata su `r/warera_classifich_dev`.
 
 ## Fase 3: Grafica Custom Post (HTML/CSS)
 - [x] Creare script di anteprima locale (`preview/generate_preview.py`) con dati reali di oggi (`preview/classifica.html`, `preview/data.json`).
@@ -40,7 +38,7 @@
 ## Fase 4: Automazione & Test
 - [x] Cron di snapshot (gira ogni 5 min, agisce domenica alle 23:50 e 23:55 UTC) con salvataggio su Redis e regole di validità (`decisioni.md` §2).
 - [x] Cron di pubblicazione (gira ogni ora, agisce lunedì alle 06 `Europe/Rome`) con `reddit.submitCustomPost`, titolo `Classifica danni settimana X - YYYY`, flair `classifiche`, testo di riserva e controllo contro i doppi post. Sticky non attivo.
-- [x] Avvisi di errore via messaggio privato **solo a un utente** (impostazione `alertUser`, default u/unozer), più il menu *"test avviso"*.
+- [x] Avvisi di errore nella sezione **Notifications della Modmail** (`reddit.modMail.createModNotification`, impostazione `alertsEnabled` attiva di default) + menu *"WarEra: test avviso"*, verificati dal vivo su `r/warera_classifich_dev` (`v0.0.4`). *(Nota: `sendPrivateMessage` falliva con `NOT_WHITELISTED_BY_USER_MESSAGE` dopo la dismissione dei PM legacy Reddit.)*
 - [x] Trigger `onPostDelete` e scadenza a 30 giorni per snapshot e cache degli avatar (Devvit Rules).
 - [ ] *(Opzionale futuro)* Sentire gli altri mod per eventuale sticky automatico su slot 2.
 
@@ -50,4 +48,4 @@
 - [ ] **Distacco dal primo** e/o **danno totale della community** nella card.
 - [x] Menu moderatore: *"test snapshot classifica"* (dati reali, non salva) e *"pubblica classifica di prova"* (dati di esempio, post `[TEST]`).
 - [ ] Dopo l'approvazione del dominio: aggiungere un comando *"snapshot + pubblica ora"* con dati reali, per provare tutto il flusso.
-- [ ] Testare con `devvit playtest` e poi rilasciare con `devvit upload`.
+- [ ] Dopo l'approvazione del dominio `api2.warera.io`: testare *"WarEra: test snapshot classifica"* su `r/warera_classifich_dev`, poi inviare in revisione con `npx devvit publish`.

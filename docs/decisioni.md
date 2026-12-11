@@ -56,7 +56,7 @@ In questo file vengono tracciate le scelte tecniche e operative prese durante lo
 - **Dettagli:**
   - Nome app **`warera-classifiche`** (scelto il 2026-12-10 al primo upload, al posto di `warera-charts`). È in italiano come il subreddit, coincide con il flair `classifiche` e va bene anche per classifiche future oltre ai danni. Il nome **non si può cambiare** ed è visibile: è l'account autore dei post (u/warera-classifiche) e lo slug della pagina dell'app. Il repo GitHub resta `warera-charts`.
   - La descrizione dell'app (README.md nella root) dichiara che è un'app della community **non affiliata a WarEra**.
-  - Per ora **solo server**: il post (`post` in `devvit.json`, `src/client`) arriva con la Fase 3.
+  - Per ora **solo server** *(completato in §8)*: il post (`post` in `devvit.json`, `src/client`) arriva con la Fase 3.
   - Il client API e le regole di snapshot sono il porting in TypeScript della logica già verificata in `preview/generate_preview.py`, con test sull'API simulata.
   - Menu moderatore *"WarEra: test snapshot classifica"*: esegue uno snapshot senza salvare né pubblicare e mostra un toast. Serve a verificare dal subreddit di test che il dominio `api2.warera.io` funzioni.
 
@@ -76,12 +76,13 @@ In questo file vengono tracciate le scelte tecniche e operative prese durante lo
   - Gli script `clean` e `watch` sono in Node (`tools/`), perché su Windows `sh` e `rm` non sono nel PATH di npm.
 - **Motivazione:** finché Reddit non approva `api2.warera.io`, card, titolo, flair e pubblicazione si possono provare nel subreddit di test con dati di esempio.
 
-### 9. Avvisi di errore solo a un utente (2026-12-10)
-- **Decisione:** se lo snapshot della domenica o la pubblicazione del lunedì falliscono, l'app manda un **messaggio privato a un solo utente**, non a tutti i mod e non in modmail. L'utente è un'impostazione dell'app (`alertUser`, default `unozer`), modificabile dalla pagina dell'installazione senza toccare il codice. Confermato dall'utente: gli avvisi vanno solo a lui.
+### 9. Avvisi di errore in Modmail Notifications (2026-12-10, aggiornato 2026-12-11)
+- **Decisione:** se lo snapshot della domenica o la pubblicazione del lunedì falliscono, l'app invia una notifica nella sezione **Notifications della Modmail** del subreddit (`reddit.modMail.createModNotification`), controllata dal toggle `alertsEnabled` (default `true`).
+- **Perché è cambiata rispetto all'idea iniziale (`2026-12-11`):** inizialmente era stato scelto `reddit.sendPrivateMessage` verso un singolo utente (`alertUser`), ma Reddit ha dismesso i PM legacy (e rimosso la whitelist utenti attendibili da `old.reddit.com/prefs/blocked/`), quindi `sendPrivateMessage` da app falliva con `NOT_WHITELISTED_BY_USER_MESSAGE` anche con le richieste di chat impostate su *Tutti*. `createModNotification` è stato verificato dal vivo su `r/warera_classifich_dev` (`v0.0.4`).
 - **Quando parte l'avviso:**
   - snapshot: solo all'ultimo tentativo (23:55 UTC) e solo se la settimana è rimasta senza snapshot valido;
   - pubblicazione: se manca lo snapshot della settimana o se `submitCustomPost` fallisce.
-- Menu moderatore *"WarEra: test avviso"* per verificare che i messaggi arrivino.
+- Menu moderatore *"WarEra: test avviso"* per verificare la consegna nella Modmail.
 
 ### 10. Conformità alle Devvit Rules (2026-12-10, aggiornato 2026-12-11)
 - **Termini e Privacy Policy** propri, obbligatori per l'HTTP fetch, in italiano e inglese (`docs/legal/`).
