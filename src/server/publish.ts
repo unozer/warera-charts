@@ -1,9 +1,11 @@
 import {media, reddit, redis} from '@devvit/web/server'
 import {
   formatDamage,
+  formatRankDelta,
   formatWeekRange,
   postTitle,
   type Snapshot,
+  withRankDeltas,
 } from '../shared/leaderboard.ts'
 
 /** Chiavi Redis (lo spazio è per installazione, cioè per subreddit). */
@@ -61,15 +63,20 @@ function escapeMarkdown(text: string): string {
 /** Versione testuale (Markdown) per old.reddit e per i client senza webview. */
 export function textFallback(snapshot: Snapshot): string {
   const date = new Date(snapshot.capturedAt)
-  const rows = snapshot.top10.map(
-    (p, i) =>
-      `| ${i + 1} | ${escapeMarkdown(p.username)} | ${p.countryFlag} ${p.countryCode.toUpperCase()} | ${formatDamage(p.damage)} |`,
-  )
+  const hasDelta = snapshot.top10.some(p => p.rankDelta !== undefined)
+  const rows = snapshot.top10.map((p, i) => {
+    const base = `| ${i + 1} | ${escapeMarkdown(p.username)} | ${p.countryFlag} ${p.countryCode.toUpperCase()} | ${formatDamage(p.damage)} |`
+    if (!hasDelta) return base
+    const delta = p.rankDelta !== undefined ? formatRankDelta(p.rankDelta) : ''
+    return `${base} ${delta} |`
+  })
   return [
     `**Top 10 danno settimanale** · ${formatWeekRange(date)}`,
     '',
-    '| # | Giocatore | Nazione | Danno |',
-    '|:-:|:--|:-:|--:|',
+    hasDelta
+      ? '| # | Giocatore | Nazione | Danno | Δ |'
+      : '| # | Giocatore | Nazione | Danno |',
+    hasDelta ? '|:-:|:--|:-:|--:|:-:|' : '|:-:|:--|:-:|--:|',
     ...rows,
     '',
     '^(Italia · Slovenia · Liechtenstein · Mongolia — dati da WarEra)',
@@ -118,6 +125,8 @@ export type PublishOptions = {
   subredditName: string
   /** Aggiunge "[TEST]" al titolo e non segna la settimana come pubblicata. */
   test?: boolean
+  /** Snapshot della settimana precedente, per calcolare `rankDelta`. */
+  previousSnapshot?: Snapshot
 }
 
 /**
@@ -136,22 +145,25 @@ export async function publishSnapshot(
     }
   }
 
-  const title = `${opts.test ? '[TEST] ' : ''}${postTitle(new Date(snapshot.capturedAt))}`
+  const enriched = opts.previousSnapshot
+    ? withRankDeltas(snapshot, opts.previousSnapshot)
+    : snapshot
+  const title = `${opts.test ? '[TEST] ' : ''}${postTitle(new Date(enriched.capturedAt))}`
   const flairId = await findFlairId(opts.subredditName)
   if (!flairId)
     console.warn(`flair "${FLAIR_TEXT}" non trovato in r/${opts.subredditName}`)
 
-  const hosted = await hostAvatars(snapshot)
+  const hosted = await hostAvatars(enriched)
   const post = await reddit.submitCustomPost({
     subredditName: opts.subredditName,
     title,
     entry: 'default',
-    postData: {week: snapshot.week},
-    textFallback: {text: textFallback(snapshot)},
+    postData: {week: enriched.week},
+    textFallback: {text: textFallback(enriched)},
     ...(flairId ? {flairId} : {}),
   })
   await redis.set(Keys.post(post.id), JSON.stringify(hosted))
-  if (!opts.test) await redis.set(Keys.published(snapshot.week), post.id)
+  if (!opts.test) await redis.set(Keys.published(enriched.week), post.id)
   console.log(`pubblicato ${post.id} "${title}"`)
   return {postId: post.id, url: post.url}
 }

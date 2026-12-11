@@ -175,7 +175,13 @@ async function routeCronPublish(): Promise<TriggerResponse> {
     return {}
   }
   try {
-    await publishSnapshot(snapshot, {subredditName: context.subredditName})
+    const previousSnapshot = await loadSnapshot(
+      previousWeekKey(new Date(snapshot.capturedAt)),
+    )
+    await publishSnapshot(snapshot, {
+      subredditName: context.subredditName,
+      previousSnapshot,
+    })
   } catch (err) {
     await sendAlert(
       `Classifica ${week} non pubblicata`,

@@ -2,10 +2,14 @@ import assert from 'node:assert/strict'
 import {test} from 'node:test'
 import {
   formatDamage,
+  formatRankDelta,
   formatWeekRange,
   isoWeek,
   postTitle,
+  type RankedPlayer,
+  type Snapshot,
   weekKey,
+  withRankDeltas,
 } from './leaderboard.ts'
 
 test('formatDamage come il frontend WarEra', () => {
@@ -74,4 +78,66 @@ test('il reset di domenica 24:00 UTC cambia settimana, anche se a Roma è già l
     year: 2026,
     week: 53,
   })
+})
+
+function makePlayer(
+  id: string,
+  username: string,
+  damage: number,
+): RankedPlayer {
+  return {
+    id,
+    username,
+    avatarUrl: '',
+    countryCode: 'it',
+    countryName: 'Italia',
+    countryFlag: '🇮🇹',
+    damage,
+  }
+}
+
+test('formatRankDelta: salita, discesa, stabile e nuovo', () => {
+  assert.equal(formatRankDelta('new'), 'N')
+  assert.equal(formatRankDelta(0), '=')
+  assert.equal(formatRankDelta(2), '▲2')
+  assert.equal(formatRankDelta(-3), '▼3')
+})
+
+test('withRankDeltas: calcola variazioni per id e omette la colonna senza settimana precedente', () => {
+  const current: Snapshot = {
+    capturedAt: '2026-12-20T23:55:00Z',
+    week: '2026-W51',
+    usersScanned: 100,
+    totalDamage: 1000,
+    top10: [
+      makePlayer('a', 'Alpha', 400),
+      makePlayer('c', 'CharlieRenamed', 300),
+      makePlayer('b', 'Bravo', 200),
+      makePlayer('d', 'DeltaNew', 100),
+    ],
+  }
+  const previous: Snapshot = {
+    capturedAt: '2026-12-13T23:55:00Z',
+    week: '2026-W50',
+    usersScanned: 90,
+    totalDamage: 900,
+    top10: [
+      makePlayer('a', 'Alpha', 350),
+      makePlayer('b', 'Bravo', 250),
+      makePlayer('x', 'Other', 200),
+      makePlayer('c', 'Charlie', 100),
+    ],
+  }
+
+  const noPrev = withRankDeltas(current)
+  assert.deepEqual(
+    noPrev.top10.map(p => p.rankDelta),
+    [undefined, undefined, undefined, undefined],
+  )
+
+  const withPrev = withRankDeltas(current, previous)
+  assert.deepEqual(
+    withPrev.top10.map(p => p.rankDelta),
+    [0, 2, -1, 'new'],
+  )
 })

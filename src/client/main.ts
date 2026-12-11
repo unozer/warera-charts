@@ -2,14 +2,14 @@ import {ApiEndpoint, type LeaderboardRsp} from '../shared/api.ts'
 import {
   COUNTRIES,
   formatDamage,
+  formatRankDelta,
   formatWeekRange,
+  type RankDelta,
   type RankedPlayer,
   type Snapshot,
 } from '../shared/leaderboard.ts'
 
 const MEDALS = ['🥇', '🥈', '🥉'] as const
-const FLAME_PATH =
-  'M13.8 2.2C10.1 4.1 8.4 7.3 9.2 10.6c-.8-.9-1.1-2-.9-3.1C6.1 9.1 5 11.7 5.5 14.6c.4 2.4 2 4.3 4.2 5.2-1-.9-1.5-2.1-1.3-3.5.2-1.4 1.1-2.5 2.4-3.1-.3 1.2.1 2.4 1 3.1.9.7 2 .8 3 .3-.4 1.2-1.3 2.1-2.5 2.6 2.9.6 5.8-.9 6.9-3.7.8-2.1.4-4.5-1-6.3-.3 1.2-1.1 2.1-2.2 2.5.4-1.8-.2-3.7-1.6-4.9-.5 1.3-1.4 2.3-2.6 2.8.2-2.8 1-5.4 2-7.4Z'
 
 /** Crea un elemento. I testi passano da textContent: niente HTML iniettabile. */
 function el(
@@ -43,17 +43,22 @@ function avatar(p: RankedPlayer): HTMLElement {
   return img
 }
 
-function flameIcon(): SVGSVGElement {
-  const ns = 'http://www.w3.org/2000/svg'
-  const svg = document.createElementNS(ns, 'svg')
-  svg.setAttribute('class', 'flame-icon')
-  svg.setAttribute('viewBox', '0 0 24 24')
-  svg.setAttribute('fill', 'currentColor')
-  svg.setAttribute('aria-hidden', 'true')
-  const path = document.createElementNS(ns, 'path')
-  path.setAttribute('d', FLAME_PATH)
-  svg.append(path)
-  return svg
+function deltaBadge(delta: RankDelta): HTMLElement {
+  const [cls, title] =
+    delta === 'new'
+      ? ['delta-new', 'Nuovo ingresso in Top 10']
+      : delta === 0
+        ? ['delta-same', 'Stessa posizione della settimana scorsa']
+        : delta > 0
+          ? [
+              'delta-up',
+              `Salito di ${delta} ${delta === 1 ? 'posizione' : 'posizioni'}`,
+            ]
+          : [
+              'delta-down',
+              `Sceso di ${Math.abs(delta)} ${Math.abs(delta) === 1 ? 'posizione' : 'posizioni'}`,
+            ]
+  return el('span', `delta ${cls}`, formatRankDelta(delta), {title})
 }
 
 const FLAG_CODES = new Set(COUNTRIES.map(c => c.code))
@@ -80,11 +85,12 @@ function row(p: RankedPlayer, index: number): HTMLElement {
   left.append(info)
 
   const right = el('div', 'row-right')
-  const unit = el('span', 'unit', undefined, {
-    title: `${Math.round(p.damage).toLocaleString('en-US')} dmg`,
-  })
-  unit.append(flameIcon())
-  right.append(el('span', 'score', formatDamage(p.damage)), unit)
+  right.append(
+    el('span', 'score', formatDamage(p.damage), {
+      title: `${Math.round(p.damage).toLocaleString('en-US')} dmg`,
+    }),
+  )
+  if (p.rankDelta !== undefined) right.append(deltaBadge(p.rankDelta))
 
   node.append(left, right)
   return node

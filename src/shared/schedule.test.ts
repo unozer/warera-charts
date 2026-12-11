@@ -35,6 +35,8 @@ test('pubblicazione lunedì alle 06 di Roma, con ora solare e legale', () => {
 test('il lunedì si pubblica la settimana appena chiusa', () => {
   assert.equal(previousWeekKey(new Date('2026-12-14T05:00:00Z')), '2026-W50')
   assert.equal(previousWeekKey(new Date('2027-01-04T05:00:00Z')), '2026-W53')
+  // Anche a partire dalla data di snapshot (domenica), torna la settimana prima.
+  assert.equal(previousWeekKey(new Date('2027-01-10T23:55:00Z')), '2026-W53')
 })
 
 test("l'avviso di snapshot mancante parte solo all'ultimo tentativo (23:55)", () => {

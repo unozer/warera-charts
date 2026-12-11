@@ -7,7 +7,7 @@ Community app for **r/WarEraITA**. Every Monday morning it posts the weekly **To
 ## What it does
 
 - **Sunday night** (23:50 and 23:55 UTC, shortly before the game resets its weekly leaderboards) it reads the weekly damage of the players of the four countries from WarEra's public API and stores the Top 10.
-- **Monday at 06:00 (Italian time)** it publishes a post with the leaderboard: a card showing rank, avatar, name, country and damage of each player. The post title is in Italian: `Classifica danni settimana <N> - <YEAR>` ("Damage leaderboard week N"). If the subreddit has a post flair named `classifiche`, it is applied.
+- **Monday at 06:00 (Italian time)** it publishes a post with the leaderboard: a card showing rank, avatar, name, country, damage, and week-over-week rank change (`▲`/`▼`/`=`/`N`, shown once a previous week exists) of each player. The post title is in Italian: `Classifica danni settimana <N> - <YEAR>` ("Damage leaderboard week N"). If the subreddit has a post flair named `classifiche`, it is applied.
 - For old.reddit and clients without interactive posts, the post also contains a text table with the same leaderboard.
 - Each week is published only once, even if the scheduled job runs several times.
 - If something fails (snapshot not saved or post not published), the app sends a notification to the subreddit's **Modmail** (*Notifications* section), configurable in the app settings.

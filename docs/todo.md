@@ -43,7 +43,7 @@
 - [ ] *(Opzionale futuro)* Sentire gli altri mod per eventuale sticky automatico su slot 2.
 
 ## Idee future (da valutare)
-- [ ] **Variazione rispetto alla settimana precedente:** ▲/▼ di posizioni, "NEW" per chi entra in Top 10. Gli snapshot settimanali ci sono già (scadono dopo 30 giorni).
+- [x] **Variazione rispetto alla settimana precedente:** `▲2` (verde), `▼1` (rosso), `=` (bianco), `N` (oro) al posto della fiamma, omessa se manca lo snapshot precedente (implementata in `v0.0.6`).
 - [ ] **Altre classifiche** dai campi di `getUserLite.rankings`: danno totale, ricchezza, livello, bounty, guadagni da mercenario, ecc. Un post per classifica oppure una card a schede.
 - [ ] **Distacco dal primo** e/o **danno totale della community** nella card.
 - [x] Menu moderatore: *"test snapshot classifica"* (dati reali, non salva) e *"pubblica classifica di prova"* (dati di esempio, post `[TEST]`).

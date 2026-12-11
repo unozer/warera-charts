@@ -27,6 +27,8 @@ export const UNKNOWN_COUNTRY: Country = {
   flag: '🏳️',
 }
 
+export type RankDelta = number | 'new'
+
 export type RankedPlayer = {
   id: string
   username: string
@@ -36,6 +38,8 @@ export type RankedPlayer = {
   countryFlag: string
   /** Danno settimanale grezzo (`rankings.weeklyUserDamages.value`). */
   damage: number
+  /** Variazione di posizione rispetto alla Top 10 precedente (`>0` salito, `0` uguale, `<0` sceso, `'new'` nuovo ingresso). */
+  rankDelta?: RankDelta
 }
 
 export type Snapshot = {
@@ -47,6 +51,36 @@ export type Snapshot = {
   /** Somma dei danni settimanali di tutti i giocatori letti. */
   totalDamage: number
   top10: RankedPlayer[]
+}
+
+/**
+ * Calcola la variazione di posizione di ogni giocatore rispetto alla Top 10
+ * della settimana precedente (abbinando per `id`). Se `previous` manca o è
+ * vuoto, lascia `rankDelta` assente (così la colonna non viene mostrata).
+ */
+export function withRankDeltas(
+  snapshot: Snapshot,
+  previous?: Snapshot,
+): Snapshot {
+  if (!previous || previous.top10.length === 0) return snapshot
+  const prevRank = new Map(previous.top10.map((p, i) => [p.id, i + 1]))
+  return {
+    ...snapshot,
+    top10: snapshot.top10.map((p, i) => {
+      const prev = prevRank.get(p.id)
+      return {
+        ...p,
+        rankDelta: prev === undefined ? 'new' : prev - (i + 1),
+      }
+    }),
+  }
+}
+
+/** Formato compatto della variazione: `▲2`, `▼1`, `=`, `N`. */
+export function formatRankDelta(delta: RankDelta): string {
+  if (delta === 'new') return 'N'
+  if (delta === 0) return '='
+  return delta > 0 ? `▲${delta}` : `▼${Math.abs(delta)}`
 }
 
 /**

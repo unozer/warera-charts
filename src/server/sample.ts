@@ -20,6 +20,7 @@ export const SAMPLE_SNAPSHOT: Snapshot = {
       countryName: 'Slovenia',
       countryFlag: '🇸🇮',
       damage: 32470714,
+      rankDelta: 0,
     },
     {
       id: '69ae88ea84786b5c772ef9a7',
@@ -30,6 +31,7 @@ export const SAMPLE_SNAPSHOT: Snapshot = {
       countryName: 'Slovenia',
       countryFlag: '🇸🇮',
       damage: 29669019,
+      rankDelta: 2,
     },
     {
       id: '69df77a40e1f8588dc6a8081',
@@ -40,6 +42,7 @@ export const SAMPLE_SNAPSHOT: Snapshot = {
       countryName: 'Italia',
       countryFlag: '🇮🇹',
       damage: 27499177,
+      rankDelta: -1,
     },
     {
       id: '696951ebf8fa9f2c178a3a5c',
@@ -50,6 +53,7 @@ export const SAMPLE_SNAPSHOT: Snapshot = {
       countryName: 'Slovenia',
       countryFlag: '🇸🇮',
       damage: 25344014,
+      rankDelta: 'new',
     },
     {
       id: '6a411c93acbed8c908b4c74a',
@@ -60,6 +64,7 @@ export const SAMPLE_SNAPSHOT: Snapshot = {
       countryName: 'Slovenia',
       countryFlag: '🇸🇮',
       damage: 24577562,
+      rankDelta: 4,
     },
     {
       id: '69ce6f3724a65424203d7013',
@@ -70,6 +75,7 @@ export const SAMPLE_SNAPSHOT: Snapshot = {
       countryName: 'Slovenia',
       countryFlag: '🇸🇮',
       damage: 24315378,
+      rankDelta: -3,
     },
     {
       id: '6a65e9b725cc3dc563291f49',
@@ -80,6 +86,7 @@ export const SAMPLE_SNAPSHOT: Snapshot = {
       countryName: 'Italia',
       countryFlag: '🇮🇹',
       damage: 24157522,
+      rankDelta: 0,
     },
     {
       id: '69d3bf008137730fe4345d1e',
@@ -90,6 +97,7 @@ export const SAMPLE_SNAPSHOT: Snapshot = {
       countryName: 'Slovenia',
       countryFlag: '🇸🇮',
       damage: 23292765,
+      rankDelta: 1,
     },
     {
       id: '69771149bb31638073c34dc3',
@@ -100,6 +108,7 @@ export const SAMPLE_SNAPSHOT: Snapshot = {
       countryName: 'Slovenia',
       countryFlag: '🇸🇮',
       damage: 23254360,
+      rankDelta: 'new',
     },
     {
       id: '69d2ed249f38d300d59a2af1',
@@ -110,6 +119,7 @@ export const SAMPLE_SNAPSHOT: Snapshot = {
       countryName: 'Italia',
       countryFlag: '🇮🇹',
       damage: 22494882,
+      rankDelta: -2,
     },
   ],
 }

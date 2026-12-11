@@ -12,6 +12,7 @@
       --we-border: #24383b;
       --we-red: #dc5d5f;
       --we-teal: #2dd4bf;
+      --we-green: #34d399;
       --we-gold: #f5c451;
       --we-silver: #cbd5e1;
       --we-bronze: #d98a4e;
@@ -245,7 +246,7 @@
     .row-right {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: clamp(6px, 1.5vw, 10px);
       flex-shrink: 0;
       margin-left: 8px;
     }
@@ -256,15 +257,27 @@
       color: var(--we-gold);
       font-variant-numeric: tabular-nums;
     }
-    .unit {
-      display: inline-flex;
-      align-items: center;
+    .delta {
+      font-family: var(--we-mono);
+      font-weight: 700;
+      font-size: clamp(11px, 1.8vh, 12.5px);
+      width: 2.8ch;
+      text-align: center;
+      flex-shrink: 0;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .delta-up {
+      color: var(--we-green);
+    }
+    .delta-down {
       color: var(--we-red);
     }
-    .flame-icon {
-      width: clamp(12px, 2.2vh, 16px);
-      height: clamp(12px, 2.2vh, 16px);
-      display: block;
+    .delta-same {
+      color: #ffffff;
+    }
+    .delta-new {
+      color: var(--we-gold);
     }
     .status {
       grid-row: 1 / -1;
