@@ -20,7 +20,7 @@
       --we-mono: 'Cascadia Mono', Consolas, Monaco, 'Courier New', monospace;
       /* Tutto scala con l'altezza del post: la card non scrolla mai. */
       --gap: clamp(2px, 0.6vh, 6px);
-      --avatar: clamp(22px, 4.6vh, 36px);
+      --avatar: clamp(24px, 5.6vh, 40px);
       --text: clamp(12px, 2.1vh, 14px);
     }
     * {
@@ -232,17 +232,15 @@
     .country-tag {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      font-family: var(--we-mono);
-      font-size: clamp(9px, 1.5vh, 10.5px);
-      color: var(--we-muted);
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 2px 5px;
-      border-radius: 4px;
       flex-shrink: 0;
-      white-space: nowrap;
       line-height: 1;
+    }
+    .country-tag .flag {
+      height: clamp(11px, 1.8vh, 14px);
+      vertical-align: middle;
+    }
+    .country-tag .flag-emoji {
+      font-size: clamp(11px, 1.8vh, 14px);
     }
     .row-right {
       display: flex;
@@ -275,12 +273,6 @@
       color: var(--we-muted);
       font-family: var(--we-mono);
       font-size: 13px;
-    }
-    /* Telefoni stretti: solo la bandiera, più spazio al nome. */
-    @media (max-width: 440px) {
-      .country-code {
-        display: none;
-      }
     }
     </style>
   </head>

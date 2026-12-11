@@ -75,10 +75,7 @@ function row(p: RankedPlayer, index: number): HTMLElement {
   left.append(el('span', 'pos', MEDALS[index] ?? String(rank)), avatar(p))
   const info = el('div', 'player-info')
   const tag = el('span', 'country-tag', undefined, {title: p.countryName})
-  tag.append(
-    flag(p.countryCode, p.countryFlag),
-    el('span', 'country-code', p.countryCode.toUpperCase()),
-  )
+  tag.append(flag(p.countryCode, p.countryFlag))
   info.append(el('span', 'username', p.username, {title: p.username}), tag)
   left.append(info)
 

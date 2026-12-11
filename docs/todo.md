@@ -33,7 +33,7 @@
 - [x] Primo playtest della card: le immagini esterne sono bloccate e su mobile serviva lo scroll.
 - [x] Avatar ricaricati con `media.upload` (con cache) e card ridisegnata per entrare intera nel post, senza scroll.
 - [x] Secondo playtest (2026-12-10): su PC avatar ok, ma bandiere mostrate come lettere e margine intorno alla card. Corretti con bandiere SVG incluse e senza margine.
-- [ ] Verificare gli avatar su smartphone nel post di prova nuovo (`t3_1yhqeyc`): nello screenshot da mobile c'erano le iniziali, forse perché era il primo post.
+- [x] Verificare gli avatar su smartphone nel post di prova nuovo (`t3_1yhqeyc`): confermati ok su mobile; in `v0.0.5` avatar ingranditi (`clamp(24px, 5.6vh, 40px)`) e rimossa la pill intorno alla bandiera accanto al nome.
 
 ## Fase 4: Automazione & Test
 - [x] Cron di snapshot (gira ogni 5 min, agisce domenica alle 23:50 e 23:55 UTC) con salvataggio su Redis e regole di validità (`decisioni.md` §2).

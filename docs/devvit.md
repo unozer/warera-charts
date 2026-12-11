@@ -18,7 +18,7 @@ Fonte: documentazione ufficiale nel repo [`reddit/devvit-docs`](https://github.c
 ## La nostra app
 - **App:** `warera-classifiche` (account u/unozer). Pagina: <https://developers.reddit.com/apps/warera-classifiche>.
 - **Subreddit di test (privato):** <https://www.reddit.com/r/warera_classifich_dev>, impostato in `devvit.json` → `dev.subreddit`.
-- **Versione attuale:** `0.0.4` caricata e installata su `r/warera_classifich_dev` (con icona mappamondo `assets/icon.png`, `sourceIgnores` per escludere `preview/` e `site/` dal pacchetto sorgente, e avvisi di errore via Modmail Notifications). Stato di `api2.warera.io`: `Pending` (richiesta avviata con la `0.0.1` del 2026-12-10) in <https://developers.reddit.com/apps/warera-classifiche/developer-settings>.
+- **Versione attuale:** `0.0.5` caricata e installata su `r/warera_classifich_dev` (con icona mappamondo `assets/icon.png`, `sourceIgnores` per escludere `preview/` e `site/` dal pacchetto sorgente, e avvisi di errore via Modmail Notifications). Stato di `api2.warera.io`: `Pending` (richiesta avviata con la `0.0.1` del 2026-12-10) in <https://developers.reddit.com/apps/warera-classifiche/developer-settings>.
 
 ## HTTP fetch verso `api2.warera.io`
 - Va dichiarato in `devvit.json`:
