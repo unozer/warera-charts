@@ -83,11 +83,11 @@ In questo file vengono tracciate le scelte tecniche e operative prese durante lo
   - pubblicazione: se manca lo snapshot della settimana o se `submitCustomPost` fallisce.
 - Menu moderatore *"WarEra: test avviso"* per verificare che i messaggi arrivino.
 
-### 10. Conformità alle Devvit Rules (2026-12-10)
-- **Termini e Privacy Policy** propri, obbligatori per l'HTTP fetch, in italiano e inglese (`docs/legal/`). Verranno pubblicati come **pagine wiki di r/WarEraITA** (`warera-classifiche/termini` e `warera-classifiche/privacy`), perché il repo è privato.
+### 10. Conformità alle Devvit Rules (2026-12-10, aggiornato 2026-12-11)
+- **Termini e Privacy Policy** propri, obbligatori per l'HTTP fetch, in italiano e inglese (`docs/legal/`).
 - **Cancellazione dei dati:** trigger `onPostDelete` → cancella `post:<postId>`. Snapshot e cache avatar scadono dopo **30 giorni** (`expiration` di Redis), come raccomandato.
 - **README per la revisione:** panoramica per non sviluppatori, configurazione e comandi, **solo in inglese** (richiesta dell'utente: la pagina dell'app è per i revisori Reddit e per l'App Directory). Card e titoli dei post restano in italiano; i documenti in `docs/` restano in italiano.
-- **Dove stanno Termini e Privacy:** la pagina dell'app chiede due **URL pubblici**. L'app non ha pagine web proprie fuori dai post e il repo è privato, quindi la scelta è il **wiki di r/WarEraITA**: pubblico, gratuito, modificabile solo dai mod, vicino alla community. Alternative possibili: Gist pubblico, GitHub Pages o un repo pubblico separato.
+- **Dove stanno Termini e Privacy (aggiornato 2026-12-11):** la pagina dell'app chiede due **URL pubblici**. Inizialmente era stato ipotizzato il wiki di r/WarEraITA per tenere privato il repo; l'utente ha poi preferito non toccare quel subreddit e rendere pubblico il repo `unozer/warera-charts`, ospitando le pagine su **GitHub Pages** (`https://unozer.github.io/warera-charts/termini/` e `https://unozer.github.io/warera-charts/privacy/`). Il sito statico sta in `site/` (separato da `public/` usato da Devvit) ed è pubblicato sul branch `gh-pages` (`git subtree push --prefix site origin gh-pages`).
 - **Logo WarEra → emblema nostro (deciso dall'utente, 2026-12-10):** le regole vietano loghi e marchi di terzi senza permesso scritto, quindi il logo ufficiale è stato tolto. Al suo posto c'è un **mappamondo stilizzato** in SVG inline, dello **stesso rosso della scritta** (`currentColor` → `--we-red`), con sfondo trasparente, interno al 18% di opacità e un leggero alone. "WarEra" resta solo come nome descrittivo del gioco.
 
 ### 6. Layout Card e Formato Post Reddit

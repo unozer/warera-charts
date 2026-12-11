@@ -19,8 +19,8 @@
 - [x] Verificare nella documentazione Devvit come funzionano playtest, HTTP fetch e immagini (vedi `docs/devvit.md`): il playtest avviene in un subreddit privato separato; `api2.warera.io` richiede una revisione Reddit di 1–2 giorni lavorativi.
 - [ ] **Subito:** primo `devvit upload` / `devvit playtest` minimo con `permissions.http.domains: ["api2.warera.io"]`, per far partire la revisione del dominio.
 - [ ] Nel playtest, verificare se la webview carica direttamente gli avatar da `media.warera.io`; altrimenti caricarli con `media.upload` durante lo snapshot. Il logo va negli asset del client.
-- [x] Testi di Termini e Privacy Policy in italiano e inglese (`docs/legal/`).
-- [ ] *(Insieme)* Creare le pagine wiki `warera-classifiche/termini` e `warera-classifiche/privacy` su r/WarEraITA e riservarne la modifica ai mod.
+- [x] Testi di Termini e Privacy Policy in italiano e inglese (`docs/legal/`), e sito statico in `site/` pushato sul branch `gh-pages` per GitHub Pages.
+- [ ] Rendere pubblico `unozer/warera-charts` su GitHub e abilitare GitHub Pages (`Source: Deploy from a branch → gh-pages / (root)`) per pubblicare `https://unozer.github.io/warera-charts/termini/` e `.../privacy/`.
 - [ ] *(Insieme)* Compilare la pagina dell'app (descrizione breve, link a Termini e Privacy, icona): vedi `docs/pagina-app.md`.
 - [x] Logo WarEra sostituito da un emblema nostro (mappamondo SVG, Devvit Rules).
 - [ ] Icona dell'app per la pagina nell'App Directory, con lo stesso mappamondo.

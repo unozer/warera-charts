@@ -17,18 +17,21 @@ Pagina: <https://developers.reddit.com/apps/warera-classifiche> → impostazioni
 | :--- | :--- |
 | Descrizione breve | `Weekly Top 10 WarEra damage leaderboard for r/WarEraITA (Italy + Slovenia, Liechtenstein, Mongolia). Unofficial community app.` |
 | Descrizione / About | Presa dal `README.md` nella root, già pronto, in inglese. Si aggiorna a ogni `devvit upload`/`publish`. |
-| Terms and Conditions | `https://www.reddit.com/r/WarEraITA/wiki/warera-classifiche/termini` |
-| Privacy Policy | `https://www.reddit.com/r/WarEraITA/wiki/warera-classifiche/privacy` |
+| Terms and Conditions | `https://unozer.github.io/warera-charts/termini/` |
+| Privacy Policy | `https://unozer.github.io/warera-charts/privacy/` |
 | Icona | Il nostro mappamondo (lo stesso della card), **non** il logo WarEra. |
 
-## Pagine wiki da creare su r/WarEraITA
+## Pubblicazione su GitHub Pages
 
-| Pagina | Testo da incollare |
-| :--- | :--- |
-| `warera-classifiche/termini` | `docs/legal/termini.md` |
-| `warera-classifiche/privacy` | `docs/legal/privacy.md` |
+I testi legali sono pubblicati tramite **GitHub Pages** a partire dalla cartella `site/` sul branch `gh-pages` (senza toccare il wiki di r/WarEraITA):
 
-Il wiki di Reddit usa Markdown, quindi i file si incollano così come sono. Dopo la creazione, conviene impostare la modifica delle due pagine come riservata ai moderatori.
+| Pagina | URL pubblico | Sorgente |
+| :--- | :--- | :--- |
+| Home | `https://unozer.github.io/warera-charts/` | `site/index.html` |
+| Termini e condizioni | `https://unozer.github.io/warera-charts/termini/` | `site/termini/index.html` |
+| Privacy Policy | `https://unozer.github.io/warera-charts/privacy/` | `site/privacy/index.html` |
+
+Su GitHub (`unozer/warera-charts`): il repository deve essere **pubblico** e in **Settings → Pages** la sorgente deve essere impostata su **Deploy from a branch** → **`gh-pages`** / **`/(root)`**. Per aggiornare il sito dopo modifiche in `site/` su `main`: `git subtree push --prefix site origin gh-pages`. I testi di riferimento restano allineati con `docs/legal/termini.md` e `docs/legal/privacy.md`.
 
 ## Logo e marchio WarEra
 

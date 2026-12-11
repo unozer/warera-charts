@@ -30,7 +30,7 @@ Nei limiti consentiti dalla legge, i gestori dell'app non sono responsabili di d
 
 ## Privacy
 
-Il trattamento dei dati è descritto nella [Privacy Policy](https://www.reddit.com/r/WarEraITA/wiki/warera-classifiche/privacy).
+Il trattamento dei dati è descritto nella [Privacy Policy](https://unozer.github.io/warera-charts/privacy/).
 
 ## Modifiche
 
@@ -74,7 +74,7 @@ To the extent permitted by law, the app's operators are not liable for any damag
 
 ## Privacy
 
-Data processing is described in the [Privacy Policy](https://www.reddit.com/r/WarEraITA/wiki/warera-classifiche/privacy).
+Data processing is described in the [Privacy Policy](https://unozer.github.io/warera-charts/privacy/).
 
 ## Changes
 

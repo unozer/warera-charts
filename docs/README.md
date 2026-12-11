@@ -23,6 +23,7 @@ src/shared/            Tipi, formato danni (come il gioco), settimana/titolo ISO
 src/server/            Server Devvit: client API WarEra, snapshot, pubblicazione, cron, menu
 src/client/            Card del post (webview): legge /api/leaderboard e disegna la Top 10
 public/                Pagina del post (index.html, bandiere SVG) e bundle client generato
+site/                  Sito statico GitHub Pages (Termini e Privacy Policy pubblici)
 tools/                 Script di build multipiattaforma (clean, watch)
 preview/               Anteprima locale della card in Python (non fa parte dell'app)
 docs/                  Documentazione
@@ -44,6 +45,6 @@ docs/                  Documentazione
 - [api-warera.md](./api-warera.md) — Endpoint WarEra, rate limit, `countryId` Italia e strategia tRPC batching.
 - [decisioni.md](./decisioni.md) — Registro delle decisioni tecniche e di prodotto.
 - [devvit.md](./devvit.md) — Playtest, HTTP fetch, immagini e vincoli della piattaforma Devvit.
-- [pagina-app.md](./pagina-app.md) — Pubblicazione su Reddit: campi della pagina dell'app, pagine wiki, logo.
-- [legal/termini.md](./legal/termini.md) e [legal/privacy.md](./legal/privacy.md) — Termini e Privacy Policy (IT + EN) da pubblicare nel wiki.
+- [pagina-app.md](./pagina-app.md) — Pubblicazione su Reddit: campi della pagina dell'app, URL GitHub Pages, logo.
+- [legal/termini.md](./legal/termini.md) e [legal/privacy.md](./legal/privacy.md) — Termini e Privacy Policy (IT + EN), pubblicati tramite `site/` su GitHub Pages.
 - [todo.md](./todo.md) — Stato avanzamento e attività da svolgere.

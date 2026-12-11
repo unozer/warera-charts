@@ -44,8 +44,8 @@ From the subreddit menu (moderators only):
 
 ## Terms and privacy
 
-- [Terms and Conditions](https://www.reddit.com/r/WarEraITA/wiki/warera-classifiche/termini)
-- [Privacy Policy](https://www.reddit.com/r/WarEraITA/wiki/warera-classifiche/privacy)
+- [Terms and Conditions](https://unozer.github.io/warera-charts/termini/)
+- [Privacy Policy](https://unozer.github.io/warera-charts/privacy/)
 
 ## Contact
 
