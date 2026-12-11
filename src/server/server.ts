@@ -185,22 +185,22 @@ async function routeCronPublish(): Promise<TriggerResponse> {
   return {}
 }
 
-/** Menu moderatore: invia un avviso di prova all'utente impostato in `alertUser`. */
+/** Menu moderatore: invia una notifica di prova in Modmail (Notifications). */
 async function routeMenuTestAlert(): Promise<UiResponse> {
   const res = await sendAlert(
     'Avviso di prova',
-    `Avviso di prova inviato da r/${context.subredditName}. Se lo ricevi, gli avvisi di errore funzionano.`,
+    `Avviso di prova inviato da r/${context.subredditName}. Se lo vedi in Modmail (Notifications), gli avvisi di errore funzionano.`,
   )
   if (res.ok) {
     return {
       showToast: {
-        text: `Avviso di prova inviato a u/${res.to}`,
+        text: 'Avviso di prova inviato in Modmail (Notifications)',
         appearance: 'success',
       },
     }
   }
   if (res.reason === 'disabled') {
-    return {showToast: 'Nessun destinatario impostato in alertUser'}
+    return {showToast: 'Avvisi in Modmail disabilitati nelle impostazioni'}
   }
   return {showToast: `Invio avviso fallito: ${res.error}`.slice(0, 200)}
 }

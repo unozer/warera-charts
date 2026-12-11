@@ -1,17 +1,17 @@
-import {reddit, settings} from '@devvit/web/server'
+import {context, reddit, settings} from '@devvit/web/server'
 
 /** Nome dell'impostazione (devvit.json → settings.subreddit). */
-export const ALERT_USER_SETTING = 'alertUser'
+export const ALERTS_ENABLED_SETTING = 'alertsEnabled'
 
 export type AlertResult =
-  | {ok: true; to: string}
+  | {ok: true; conversationId: string}
   | {ok: false; reason: 'disabled'}
   | {ok: false; reason: 'error'; error: string}
 
 /**
- * Avvisa una sola persona (impostazione `alertUser`, default u/unozer) con un
- * messaggio privato dall'account dell'app. Mai a tutti i mod. Se l'invio
- * fallisce o l'utente non è impostato, l'avviso resta solo nei log.
+ * Invia una notifica nella sezione Notifications della Modmail del subreddit
+ * (impostazione `alertsEnabled`, attiva di default). Se disabilitata o se la
+ * chiamata fallisce, l'avviso resta comunque nei log.
  */
 export async function sendAlert(
   subject: string,
@@ -19,16 +19,16 @@ export async function sendAlert(
 ): Promise<AlertResult> {
   console.error(`AVVISO: ${subject} — ${text}`)
   try {
-    const to = (await settings.get<string>(ALERT_USER_SETTING))
-      ?.trim()
-      .replace(/^\/?u\//, '')
-    if (!to) return {ok: false, reason: 'disabled'}
-    await reddit.sendPrivateMessage({
-      to,
-      subject: `[warera-classifiche] ${subject}`.slice(0, 100),
-      text,
+    const enabled =
+      (await settings.get<boolean>(ALERTS_ENABLED_SETTING)) ?? true
+    if (!enabled) return {ok: false, reason: 'disabled'}
+    // createModNotification antepone "[notification] " (15 caratteri) al subject (max 100).
+    const conversationId = await reddit.modMail.createModNotification({
+      subredditId: context.subredditId,
+      subject: `[warera-classifiche] ${subject}`.slice(0, 85),
+      bodyMarkdown: text,
     })
-    return {ok: true, to}
+    return {ok: true, conversationId}
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err)
     console.error(`invio avviso fallito: ${msg}`)

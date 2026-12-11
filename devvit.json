@@ -41,7 +41,7 @@
       },
       {
         "label": "WarEra: test avviso",
-        "description": "Invia un messaggio privato di prova all'utente che riceve gli avvisi di errore (impostazione dell'app).",
+        "description": "Invia una notifica di prova nella sezione Notifications della Modmail del subreddit.",
         "forUserType": "moderator",
         "location": "subreddit",
         "endpoint": "/internal/menu/test-alert"
@@ -65,12 +65,11 @@
   },
   "settings": {
     "subreddit": {
-      "alertUser": {
-        "type": "string",
-        "label": "Utente Reddit da avvisare in caso di errori",
-        "helpText": "Riceve un messaggio privato se lo snapshot della domenica o la pubblicazione del lunedì falliscono. Solo questo utente, non tutti i mod. Vuoto = nessun avviso.",
-        "placeholder": "unozer",
-        "defaultValue": "unozer"
+      "alertsEnabled": {
+        "type": "boolean",
+        "label": "Avvisi di errore in Modmail",
+        "helpText": "Invia una notifica nella sezione Notifications della Modmail se lo snapshot della domenica o la pubblicazione del lunedì falliscono.",
+        "defaultValue": true
       }
     }
   },
