@@ -112,14 +112,20 @@ async function routeMenuTestSnapshot(): Promise<UiResponse> {
 
 /** Menu moderatore: pubblica un post [TEST] con i dati di esempio (nessuna chiamata a WarEra). */
 async function routeMenuPublishSample(): Promise<UiResponse> {
-  const published = await publishSnapshot(SAMPLE_SNAPSHOT, {
-    subredditName: context.subredditName,
-    test: true,
-  })
-  if (!published) return {showToast: 'Nessun post pubblicato'}
-  return {
-    showToast: {text: 'Post di prova pubblicato', appearance: 'success'},
-    navigateTo: published.url,
+  try {
+    const published = await publishSnapshot(SAMPLE_SNAPSHOT, {
+      subredditName: context.subredditName,
+      test: true,
+    })
+    if (!published) return {showToast: 'Nessun post pubblicato'}
+    return {
+      showToast: {text: 'Post di prova pubblicato', appearance: 'success'},
+      navigateTo: published.url,
+    }
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err)
+    console.error(`pubblicazione di prova fallita: ${msg}`)
+    return {showToast: `Pubblicazione di prova fallita: ${msg}`.slice(0, 200)}
   }
 }
 
@@ -181,13 +187,22 @@ async function routeCronPublish(): Promise<TriggerResponse> {
 
 /** Menu moderatore: invia un avviso di prova all'utente impostato in `alertUser`. */
 async function routeMenuTestAlert(): Promise<UiResponse> {
-  await sendAlert(
+  const res = await sendAlert(
     'Avviso di prova',
     `Avviso di prova inviato da r/${context.subredditName}. Se lo ricevi, gli avvisi di errore funzionano.`,
   )
-  return {
-    showToast: 'Avviso di prova inviato (se il destinatario è impostato)',
+  if (res.ok) {
+    return {
+      showToast: {
+        text: `Avviso di prova inviato a u/${res.to}`,
+        appearance: 'success',
+      },
+    }
   }
+  if (res.reason === 'disabled') {
+    return {showToast: 'Nessun destinatario impostato in alertUser'}
+  }
+  return {showToast: `Invio avviso fallito: ${res.error}`.slice(0, 200)}
 }
 
 /** Trigger: post eliminato o rimosso → cancella i dati della classifica collegati. */

@@ -141,6 +141,7 @@ export async function publishSnapshot(
   if (!flairId)
     console.warn(`flair "${FLAIR_TEXT}" non trovato in r/${opts.subredditName}`)
 
+  const hosted = await hostAvatars(snapshot)
   const post = await reddit.submitCustomPost({
     subredditName: opts.subredditName,
     title,
@@ -149,10 +150,7 @@ export async function publishSnapshot(
     textFallback: {text: textFallback(snapshot)},
     ...(flairId ? {flairId} : {}),
   })
-  await redis.set(
-    Keys.post(post.id),
-    JSON.stringify(await hostAvatars(snapshot)),
-  )
+  await redis.set(Keys.post(post.id), JSON.stringify(hosted))
   if (!opts.test) await redis.set(Keys.published(snapshot.week), post.id)
   console.log(`pubblicato ${post.id} "${title}"`)
   return {postId: post.id, url: post.url}

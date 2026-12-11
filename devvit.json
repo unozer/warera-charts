@@ -4,6 +4,7 @@
   "marketingAssets": {
     "icon": "assets/icon.png"
   },
+  "sourceIgnores": ["preview/**", "site/**"],
   "post": {
     "dir": "public",
     "entrypoints": {
