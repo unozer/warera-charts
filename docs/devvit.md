@@ -18,7 +18,8 @@ Fonte: documentazione ufficiale nel repo [`reddit/devvit-docs`](https://github.c
 ## La nostra app
 - **App:** `warera-classifiche` (account u/unozer). Pagina: <https://developers.reddit.com/apps/warera-classifiche>.
 - **Subreddit di test (privato):** <https://www.reddit.com/r/warera_classifich_dev>, impostato in `devvit.json` → `dev.subreddit`.
-- **Versione attuale:** `0.0.7` caricata e installata su `r/warera_classifich_dev` (con icona mappamondo `assets/icon.png`, `sourceIgnores` per escludere `preview/` e `site/` dal pacchetto sorgente, avvisi di errore via Modmail Notifications, variazione settimanale `▲`/`▼`/`=`/`N` e secondo post settimanale per le UM). Stato di `api2.warera.io`: `Pending` (richiesta avviata con la `0.0.1` del 2026-12-10) in <https://developers.reddit.com/apps/warera-classifiche/developer-settings>.
+- **Versione attuale:** `0.0.8` caricata su Reddit (`README.md` aggiornato con la sezione obbligatoria `## Fetch Domains` e link diretto alla Swagger doc pubblica <https://api2.warera.io/docs/>; installata `0.0.7` su `r/warera_classifich_dev`, con icona mappamondo `assets/icon.png`, `sourceIgnores` per escludere `preview/` e `site/` dal pacchetto sorgente, avvisi di errore via Modmail Notifications, variazione settimanale `▲`/`▼`/`=`/`N` e secondo post settimanale per le UM).
+- **Stato di `api2.warera.io`:** `Rejected` (aggiornato il 2026-12-12 su richiesta avviata con la `v0.0.1` del 2026-12-10, quando mancavano Termini/Privacy e la sezione `## Fetch Domains` con link a <https://api2.warera.io/docs/>). Aggiunta la sezione `## Fetch Domains` in `README.md` e preparata la Modmail di riesame verso `r/Devvit` (<https://developers.reddit.com/apps/warera-classifiche/developer-settings>).
 
 ## HTTP fetch verso `api2.warera.io`
 - Va dichiarato in `devvit.json`:

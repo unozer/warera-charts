@@ -14,6 +14,8 @@
 - [x] Menu moderatore *"WarEra: test snapshot classifica"* (solo toast + log, non salva e non pubblica).
 - [x] `npm run login` (u/unozer), account sviluppatore completato, `npm run upload`: app `warera-classifiche` v0.0.1 registrata, subreddit di test `r/warera_classifich_dev` creato, revisione del dominio `api2.warera.io` avviata (2026-12-10).
 - [x] `README.md` nella root come descrizione dell'app (live su Developer Portal dalla `v0.0.2`, aggiornato alla `v0.0.4` con avvisi in Modmail).
+- [x] Aggiungere la sezione obbligatoria `## Fetch Domains` in `README.md` con link a `https://api2.warera.io/docs/` e caricare la nuova versione (`v0.0.8`) con `npm run upload`.
+- [ ] Inviare Modmail di riesame a `r/Devvit` per `api2.warera.io` (motivazione/re-review dopo il `Rejected` sulla richiesta iniziale partita con `v0.0.1`) e attendere l'approvazione del dominio.
 - [ ] Dopo l'approvazione del dominio `api2.warera.io`: dal subreddit di test `r/warera_classifich_dev` provare il menu *"WarEra: test snapshot classifica"*.
 - [ ] Aggiornare Node a 24.18 (`.nvmrc`, consigliato dal template; ora in locale c'è 24.14.0, che passa comunque tutti i test).
 - [x] Verificare nella documentazione Devvit come funzionano playtest, HTTP fetch e immagini (vedi `docs/devvit.md`): il playtest avviene in un subreddit privato separato; `api2.warera.io` richiede una revisione Reddit di 1–2 giorni lavorativi.

@@ -24,6 +24,16 @@ The moderators and community of r/WarEraITA. The app only works in subreddits wh
 - If WarEra's API does not respond on Sunday night, that week's post is not published and Modmail is notified.
 - The leaderboard card and post titles are in Italian, the language of the community.
 
+## Fetch Domains
+
+The following domain is requested for this app:
+
+- `api2.warera.io` - Official public API backend for the browser strategy game [WarEra](https://warera.io) (public Swagger documentation at <https://api2.warera.io/docs/>). Used strictly server-side (on Sunday at 23:50/23:55 UTC and via the moderator test menu command) to read public weekly damage leaderboards via unauthenticated read-only `GET` requests:
+  - `GET /trpc/user.getUsersByCountry` (player IDs for Italy, Slovenia, Liechtenstein, and Mongolia)
+  - `GET /trpc/user.getUserLite` (batched public player fields: username, avatar URL, country, `weeklyUserDamages`, Military Unit ID)
+  - `GET /trpc/mu.getById` (batched public Military Unit fields: name, avatar URL, country, weekly damage)
+  - No API token is used and **no Reddit user data** (usernames, user IDs, posts, comments, or analytics) is ever sent to `api2.warera.io`.
+
 ## Configuration
 
 1. Install the app in the subreddit from its page in the Reddit App Directory.
