@@ -20,7 +20,7 @@
 - [x] Passare a ponte **`discord.com`** (Global Allowlist): `src/server/discord.ts` + test, `devvit.json` (`domains: ["discord.com"]`, `settings.global`), `tools/push-snapshot-discord.ts` e workflow `.github/workflows/snapshot-discord.yaml`.
 - [x] Pubblicare `v0.0.10` (*unlisted*) con `npx devvit publish` (2026-12-16) e installarla su `r/warera_classifich_dev`.
 - [x] Configurare canale privato Discord + Webhook + Bot (`DISCORD_WEBHOOK_URL` su GitHub Secrets; `discordBotToken` e `discordChannelId` nelle Global App Settings su Devvit) e verificare lettura da Discord su `r/warera_classifich_dev`.
-- [ ] Aggiungere comando *"WarEra: pubblica ora da Discord (TEST)"*, pubblicare `v0.0.11`, testare i 2 post reali `[TEST]` su `r/warera_classifich_dev` e installare su `r/WarEraITA`.
+- [x] Aggiungere comando *"WarEra: pubblica ora da Discord (TEST)"*, pubblicare `v0.0.11` / `v0.0.12`, testare i 2 post reali `[TEST]` su `r/warera_classifich_dev` e installare **`v0.0.12` in produzione su `r/WarEraITA`** (2026-12-16).
 - [ ] Aggiornare Node a 24.18 (`.nvmrc`, consigliato dal template; ora in locale c'è 24.14.0, che passa comunque tutti i test).
 - [x] Verificare nella documentazione Devvit come funzionano playtest, HTTP fetch e immagini (vedi `docs/devvit.md`): il playtest avviene in un subreddit privato separato; `api2.warera.io` richiede una revisione Reddit di 1–2 giorni lavorativi.
 - [x] Testi di Termini e Privacy Policy in italiano e inglese (`docs/legal/`), e sito statico in `site/` pushato sul branch `gh-pages` per GitHub Pages.
@@ -54,4 +54,4 @@
 - [ ] **Altre classifiche** dai campi di `getUserLite.rankings`: danno totale, ricchezza, livello, bounty, guadagni da mercenario, ecc. Un post per classifica oppure una card a schede.
 - [ ] **Distacco dal primo** e/o **danno totale della community** nella card.
 - [x] Menu moderatore: *"test snapshot classifica"*, *"pubblica classifica di prova"* e *"pubblica classifica UM di prova"* (dati di esempio, post `[TEST]`).
-- [ ] Dopo la verifica end-to-end su Discord: installare su `r/WarEraITA`.
+- [x] Dopo la verifica end-to-end su Discord: installata `v0.0.12` su `r/WarEraITA` (2026-12-16).
