@@ -36,6 +36,7 @@ import {SAMPLE_MU_SNAPSHOT, SAMPLE_SNAPSHOT} from './sample.ts'
  */
 const Endpoint = {
   MenuTestSnapshot: 'internal/menu/test-snapshot',
+  MenuPublishDiscordTest: 'internal/menu/publish-discord-test',
   MenuPublishSample: 'internal/menu/publish-sample',
   MenuPublishSampleMu: 'internal/menu/publish-sample-mu',
   MenuTestAlert: 'internal/menu/test-alert',
@@ -69,6 +70,8 @@ async function route(
     rsp = await routeLeaderboard()
   else if (endpoint === Endpoint.MenuTestSnapshot && isPost)
     rsp = await routeMenuTestSnapshot()
+  else if (endpoint === Endpoint.MenuPublishDiscordTest && isPost)
+    rsp = await routeMenuPublishDiscordTest()
   else if (endpoint === Endpoint.MenuPublishSample && isPost)
     rsp = await routeMenuPublishSample(SAMPLE_SNAPSHOT)
   else if (endpoint === Endpoint.MenuPublishSampleMu && isPost)
@@ -125,12 +128,14 @@ async function routeMenuTestSnapshot(): Promise<UiResponse> {
     const m1 = latest.mu?.top10[0]
     const pTop = p1 ? `${p1.username} ${formatDamage(p1.damage)}` : '-'
     const mTop = m1 ? `${m1.username} ${formatDamage(m1.damage)}` : '-'
+    const text = `Discord ${latest.week} OK: 1° ${pTop} · UM 1° ${mTop}`.slice(
+      0,
+      200,
+    )
+    console.log(text)
     return {
       showToast: {
-        text: `Discord ${latest.week} OK: 1° ${pTop} · UM 1° ${mTop}`.slice(
-          0,
-          200,
-        ),
+        text,
         appearance: 'success',
       },
     }
@@ -138,6 +143,57 @@ async function routeMenuTestSnapshot(): Promise<UiResponse> {
     const msg = err instanceof Error ? err.message : String(err)
     console.error(`test snapshot Discord fallito: ${msg}`)
     return {showToast: `Test Discord fallito: ${msg}`.slice(0, 200)}
+  }
+}
+
+/** Menu moderatore: legge gli ultimi snapshot reali da Discord e pubblica entrambi i post [TEST]. */
+async function routeMenuPublishDiscordTest(): Promise<UiResponse> {
+  try {
+    const cfg = await loadDiscordConfig()
+    const snaps = await fetchChannelSnapshots(cfg)
+    const weeks = [...new Set(snaps.map(s => s.week))].sort((a, b) =>
+      b.localeCompare(a),
+    )
+    const latestWeek = weeks[0]
+    if (!latestWeek) {
+      return {
+        showToast: 'Nessuno snapshot trovato nel canale Discord configurato',
+      }
+    }
+
+    const publishedUrls: string[] = []
+    for (const kind of LEADERBOARD_KINDS) {
+      const snap = pickBestSnapshot(snaps, latestWeek, kind)
+      if (!snap || snap.top10.length === 0) continue
+      const prevWeek = previousWeekKey(new Date(snap.capturedAt))
+      const previousSnapshot =
+        (await loadSnapshot(prevWeek, kind)) ??
+        pickBestSnapshot(snaps, prevWeek, kind)
+      const res = await publishSnapshot(snap, {
+        subredditName: context.subredditName,
+        test: true,
+        previousSnapshot,
+      })
+      if (res) {
+        publishedUrls.push(res.url)
+        console.log(`post [TEST] ${kind} ${latestWeek} pubblicato: ${res.url}`)
+      }
+    }
+
+    if (publishedUrls.length === 0) {
+      return {
+        showToast: `Nessun post pubblicato per ${latestWeek} (snapshot vuoto o assente)`,
+      }
+    }
+    const text = `Pubblicati ${publishedUrls.length} post [TEST] da Discord (${latestWeek})`
+    const firstUrl = publishedUrls[0]
+    return firstUrl
+      ? {showToast: {text, appearance: 'success'}, navigateTo: firstUrl}
+      : {showToast: {text, appearance: 'success'}}
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err)
+    console.error(`pubblicazione da Discord fallita: ${msg}`)
+    return {showToast: `Pubblicazione fallita: ${msg}`.slice(0, 200)}
   }
 }
 

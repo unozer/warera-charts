@@ -21,7 +21,7 @@ Fonte: documentazione ufficiale nel repo [`reddit/devvit-docs`](https://github.c
 - **Stato attuale (2026-12-16):**
   - La `0.0.9` (*unlisted*, con `api2.warera.io`) è risultata **`Approved`** in *Review Status* (`Reviewer: AI`, `Policy: Passed` in 1m 18s), ma il dominio `api2.warera.io` è rimasto `Rejected` su `developer-settings` e la Modmail `r/Devvit` non ha ricevuto risposta entro 48h.
   - Si è quindi passati all'**architettura con ponte `discord.com` (Global Allowlist)**: GitHub Actions esegue lo snapshot su `api2.warera.io` la domenica sera (`23:35`/`23:48 UTC`) e lo pubblica su un canale Discord privato via Webhook; Devvit interroga solo `discord.com` (`GET /api/v10/channels/{id}/messages`) con `discordBotToken` e `discordChannelId` (`settings.global`) per leggere gli snapshot del lunedì.
-  - La **`0.0.10`** (*unlisted*, ponte `discord.com`) è stata inviata in revisione con `npx devvit publish` il **2026-12-16**, installata sul subreddit di test `r/warera_classifich_dev`, e le due chiavi globali (`discordBotToken`, `discordChannelId`) sono già visibili su Devvit.
+  - La **`0.0.11`** (*unlisted*, ponte `discord.com` + menu *"WarEra: pubblica ora da Discord (TEST)"*) è stata inviata in revisione con `npx devvit publish` il **2026-12-16** e installata sul subreddit di test `r/warera_classifich_dev` (con `discordBotToken` e `discordChannelId` già configurati).
 
 ## HTTP fetch verso `discord.com`
 - Dichiarato in `devvit.json`:

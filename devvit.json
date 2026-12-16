@@ -33,6 +33,13 @@
         "endpoint": "/internal/menu/test-snapshot"
       },
       {
+        "label": "WarEra: pubblica ora da Discord (TEST)",
+        "description": "Legge gli ultimi snapshot reali (giocatori e UM) da Discord e pubblica entrambi i post [TEST] nel subreddit.",
+        "forUserType": "moderator",
+        "location": "subreddit",
+        "endpoint": "/internal/menu/publish-discord-test"
+      },
+      {
         "label": "WarEra: pubblica classifica di prova",
         "description": "Pubblica un post [TEST] con dati di esempio (nessuna chiamata a WarEra). Usare solo nel subreddit di test.",
         "forUserType": "moderator",

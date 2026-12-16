@@ -48,6 +48,7 @@ From the subreddit menu (moderators only):
 | Command | What it does |
 | :--- | :--- |
 | **WarEra: test snapshot classifica** | Reads the latest snapshot from the configured Discord channel and shows a toast with the #1 player and #1 Military Unit. Saves and publishes nothing. |
+| **WarEra: pubblica ora da Discord (TEST)** | Reads the latest real snapshots (players and Military Units) from Discord and publishes both `[TEST]` posts to the subreddit. |
 | **WarEra: pubblica classifica di prova** | Publishes a `[TEST]` players post with sample data, without calling Discord. Meant for a test subreddit. |
 | **WarEra: pubblica classifica UM di prova** | Publishes a `[TEST]` Military Units post with sample data, without calling Discord. Meant for a test subreddit. |
 | **WarEra: test avviso** | Sends a test notification to the subreddit's Modmail (*Notifications* section). |
