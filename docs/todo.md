@@ -16,7 +16,8 @@
 - [x] `README.md` nella root come descrizione dell'app (live su Developer Portal dalla `v0.0.2`, aggiornato alla `v0.0.4` con avvisi in Modmail).
 - [x] Aggiungere la sezione obbligatoria `## Fetch Domains` in `README.md` con link a `https://api2.warera.io/docs/` e caricare la nuova versione (`v0.0.8`) con `npm run upload`.
 - [x] Inviare Modmail di riesame a `r/Devvit` per `api2.warera.io` (inviata il 2026-12-14 da `u/unozer` con riferimento alla `v0.0.8` e ai link pubblici).
-- [ ] Attendere risposta dalla Modmail `r/Devvit` ed esito dell'approvazione del dominio `api2.warera.io`.
+- [x] Inviare l'app in revisione *unlisted* con `npx devvit publish` (`v0.0.9`, 2026-12-16, stato `Submitted` in *Review Status*).
+- [ ] Attendere l'esito/feedback in *Review Status* e l'approvazione del dominio `api2.warera.io`.
 - [ ] Dopo l'approvazione del dominio `api2.warera.io`: dal subreddit di test `r/warera_classifich_dev` provare il menu *"WarEra: test snapshot classifica"*.
 - [ ] Aggiornare Node a 24.18 (`.nvmrc`, consigliato dal template; ora in locale c'è 24.14.0, che passa comunque tutti i test).
 - [x] Verificare nella documentazione Devvit come funzionano playtest, HTTP fetch e immagini (vedi `docs/devvit.md`): il playtest avviene in un subreddit privato separato; `api2.warera.io` richiede una revisione Reddit di 1–2 giorni lavorativi.
@@ -52,4 +53,4 @@
 - [ ] **Distacco dal primo** e/o **danno totale della community** nella card.
 - [x] Menu moderatore: *"test snapshot classifica"*, *"pubblica classifica di prova"* e *"pubblica classifica UM di prova"* (dati di esempio, post `[TEST]`).
 - [ ] Dopo l'approvazione del dominio: aggiungere un comando *"snapshot + pubblica ora"* con dati reali, per provare tutto il flusso.
-- [ ] Dopo l'approvazione del dominio `api2.warera.io`: testare *"WarEra: test snapshot classifica"* su `r/warera_classifich_dev`, poi inviare in revisione con `npx devvit publish`.
+- [ ] Dopo l'approvazione della review (`v0.0.9`) e di `api2.warera.io`: testare *"WarEra: test snapshot classifica"* su `r/warera_classifich_dev`, poi installare su `r/WarEraITA`.
