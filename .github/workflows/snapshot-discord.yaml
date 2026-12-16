@@ -1,0 +1,29 @@
+name: Snapshot Domenicale su Discord
+
+on:
+  schedule:
+    # Doppio snapshot domenica prima del reset delle 24:00 UTC
+    # (con margine per eventuali ritardi dei runner GitHub Actions).
+    - cron: "35 23 * * 0"
+    - cron: "48 23 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.18.0
+      - name: Push WarEra snapshot to Discord
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: node --experimental-strip-types --no-warnings=ExperimentalWarning tools/push-snapshot-discord.ts

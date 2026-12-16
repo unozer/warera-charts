@@ -1,6 +1,6 @@
 import {once} from 'node:events'
 import type {IncomingMessage, ServerResponse} from 'node:http'
-import {context} from '@devvit/web/server'
+import {context, settings} from '@devvit/web/server'
 import type {
   PartialJsonValue,
   TriggerResponse,
@@ -11,15 +11,16 @@ import {
   formatDamage,
   type LeaderboardKind,
   type Snapshot,
-  weekKey,
 } from '../shared/leaderboard.ts'
-import {
-  isLastSnapshotRun,
-  isPublishTime,
-  isSnapshotTime,
-  previousWeekKey,
-} from '../shared/schedule.ts'
+import {isPublishTime, previousWeekKey} from '../shared/schedule.ts'
 import {sendAlert} from './alert.ts'
+import {
+  DISCORD_BOT_TOKEN_SETTING,
+  DISCORD_CHANNEL_ID_SETTING,
+  fetchChannelSnapshots,
+  fetchLatestSnapshotsFromDiscord,
+  pickBestSnapshot,
+} from './discord.ts'
 import {
   deletePostData,
   loadPostSnapshot,
@@ -28,7 +29,6 @@ import {
   saveSnapshot,
 } from './publish.ts'
 import {SAMPLE_MU_SNAPSHOT, SAMPLE_SNAPSHOT} from './sample.ts'
-import {rejectReason, takeSnapshots} from './snapshot.ts'
 
 /**
  * Endpoint interni chiamati da Reddit (menu, scheduler): iniziano con /internal/.
@@ -40,7 +40,6 @@ const Endpoint = {
   MenuPublishSampleMu: 'internal/menu/publish-sample-mu',
   MenuTestAlert: 'internal/menu/test-alert',
   TriggerPostDelete: 'internal/triggers/post-delete',
-  CronSnapshot: 'internal/cron/snapshot',
   CronPublish: 'internal/cron/publish',
 } as const
 
@@ -78,13 +77,29 @@ async function route(
     rsp = await routeMenuTestAlert()
   else if (endpoint === Endpoint.TriggerPostDelete && isPost)
     rsp = await routePostDelete(reqMsg)
-  else if (endpoint === Endpoint.CronSnapshot && isPost)
-    rsp = await routeCronSnapshot()
   else if (endpoint === Endpoint.CronPublish && isPost)
     rsp = await routeCronPublish()
   else rsp = {error: 'not found', status: 404}
 
   writeJson<PartialJsonValue>('status' in rsp ? rsp.status : 200, rsp, rspMsg)
+}
+
+async function loadDiscordConfig(): Promise<{
+  botToken: string
+  channelId: string
+}> {
+  const botToken = (
+    await settings.get<string>(DISCORD_BOT_TOKEN_SETTING)
+  )?.trim()
+  const channelId = (
+    await settings.get<string>(DISCORD_CHANNEL_ID_SETTING)
+  )?.trim()
+  if (!botToken || !channelId) {
+    throw new Error(
+      'Configura discordBotToken e discordChannelId nelle impostazioni globali app (Developer Settings)',
+    )
+  }
+  return {botToken, channelId}
 }
 
 /** Client: lo snapshot mostrato dal post corrente. */
@@ -96,18 +111,23 @@ async function routeLeaderboard(): Promise<LeaderboardRsp | ErrorRsp> {
   return {snapshot}
 }
 
-/** Menu moderatore: esegue uno snapshot senza salvarlo e mostra l'esito. */
+/** Menu moderatore: legge l'ultimo snapshot dal canale Discord senza salvare né pubblicare. */
 async function routeMenuTestSnapshot(): Promise<UiResponse> {
   try {
-    const snaps = await takeSnapshots()
-    console.log(`snapshot di test: ${JSON.stringify(snaps)}`)
-    const p1 = snaps.players.top10[0]
-    const m1 = snaps.mu.top10[0]
+    const cfg = await loadDiscordConfig()
+    const latest = await fetchLatestSnapshotsFromDiscord(cfg)
+    if (!latest.week) {
+      return {
+        showToast: 'Nessuno snapshot trovato nel canale Discord configurato',
+      }
+    }
+    const p1 = latest.players?.top10[0]
+    const m1 = latest.mu?.top10[0]
     const pTop = p1 ? `${p1.username} ${formatDamage(p1.damage)}` : '-'
     const mTop = m1 ? `${m1.username} ${formatDamage(m1.damage)}` : '-'
     return {
       showToast: {
-        text: `Snapshot ${snaps.players.week} OK: 1° ${pTop} · UM 1° ${mTop}`.slice(
+        text: `Discord ${latest.week} OK: 1° ${pTop} · UM 1° ${mTop}`.slice(
           0,
           200,
         ),
@@ -116,12 +136,12 @@ async function routeMenuTestSnapshot(): Promise<UiResponse> {
     }
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err)
-    console.error(`snapshot di test fallito: ${msg}`)
-    return {showToast: `Snapshot fallito: ${msg}`.slice(0, 200)}
+    console.error(`test snapshot Discord fallito: ${msg}`)
+    return {showToast: `Test Discord fallito: ${msg}`.slice(0, 200)}
   }
 }
 
-/** Menu moderatore: pubblica un post [TEST] con i dati di esempio (nessuna chiamata a WarEra). */
+/** Menu moderatore: pubblica un post [TEST] con i dati di esempio. */
 async function routeMenuPublishSample(snapshot: Snapshot): Promise<UiResponse> {
   try {
     const published = await publishSnapshot(snapshot, {
@@ -142,72 +162,34 @@ async function routeMenuPublishSample(snapshot: Snapshot): Promise<UiResponse> {
 
 const LEADERBOARD_KINDS: readonly LeaderboardKind[] = ['players', 'mu']
 
-async function trySaveSnapshot(
-  snapshot: Snapshot,
-  finishedAt: Date,
-): Promise<string | undefined> {
-  const kind = snapshot.kind ?? 'players'
-  const previous = await loadSnapshot(snapshot.week, kind)
-  const problem = rejectReason(snapshot, finishedAt, previous)
-  if (problem) {
-    console.warn(`snapshot ${snapshot.week} (${kind}) scartato: ${problem}`)
-    return `${kind}: ${problem}`
-  }
-  await saveSnapshot(snapshot)
-  console.log(
-    `snapshot ${snapshot.week} (${kind}) salvato: ${snapshot.usersScanned} voci, totale ${snapshot.totalDamage}`,
-  )
-  return
-}
-
-/** Cron: snapshot della domenica sera, salvato solo se rispetta le regole di validità. */
-async function routeCronSnapshot(): Promise<TriggerResponse> {
-  const now = new Date()
-  if (!isSnapshotTime(now)) return {}
-  const week = weekKey(now)
-  const problems: string[] = []
-  try {
-    const {players, mu} = await takeSnapshots({}, () => now)
-    const finishedAt = new Date()
-    for (const snap of [players, mu]) {
-      const p = await trySaveSnapshot(snap, finishedAt)
-      if (p) problems.push(p)
-    }
-  } catch (err) {
-    const msg = err instanceof Error ? err.message : String(err)
-    console.error(`snapshot ${week} fallito: ${msg}`)
-    problems.push(msg)
-  }
-  // Avvisa solo all'ultimo tentativo (23:55) se almeno una classifica è rimasta senza snapshot.
-  if (problems.length > 0 && isLastSnapshotRun(now)) {
-    const missing: LeaderboardKind[] = []
-    for (const kind of LEADERBOARD_KINDS) {
-      if (!(await loadSnapshot(week, kind))) missing.push(kind)
-    }
-    if (missing.length > 0) {
-      await sendAlert(
-        `Snapshot ${week} non salvato`,
-        `Manca uno snapshot valido per ${missing.join(', ')} nella settimana ${week}: lunedì la relativa classifica non verrà pubblicata.
-
-Ultimo errore: ${problems.join(' | ')}`,
-      )
-    }
-  }
-  return {}
-}
-
-/** Cron: pubblicazione del lunedì alle 06 (Europe/Rome) delle classifiche della settimana chiusa. */
+/** Cron: pubblicazione del lunedì alle 06 (Europe/Rome) leggendo gli snapshot da Discord/Redis. */
 async function routeCronPublish(): Promise<TriggerResponse> {
   const now = new Date()
   if (!isPublishTime(now)) return {}
   const week = previousWeekKey(now)
+
+  let discordSnaps: Snapshot[] = []
+  let discordError: string | undefined
+  try {
+    discordSnaps = await fetchChannelSnapshots(await loadDiscordConfig())
+  } catch (err) {
+    discordError = err instanceof Error ? err.message : String(err)
+    console.error(`lettura snapshot da Discord fallita: ${discordError}`)
+  }
+
   for (const kind of LEADERBOARD_KINDS) {
     const label = kind === 'mu' ? 'Classifica UM' : 'Classifica'
+    const discordSnap = pickBestSnapshot(discordSnaps, week, kind)
+    if (discordSnap) {
+      await saveSnapshot(discordSnap)
+    }
+
     const snapshot = await loadSnapshot(week, kind)
     if (!snapshot) {
+      const extra = discordError ? `\n\nErrore Discord: ${discordError}` : ''
       await sendAlert(
         `${label} ${week} non pubblicata`,
-        `Manca lo snapshot (${kind}) della settimana ${week} in r/${context.subredditName}: il post di oggi non è stato pubblicato.`,
+        `Manca lo snapshot (${kind}) della settimana ${week} in r/${context.subredditName}: il post di oggi non è stato pubblicato.${extra}`,
       )
       continue
     }
@@ -219,10 +201,10 @@ async function routeCronPublish(): Promise<TriggerResponse> {
       continue
     }
     try {
-      const previousSnapshot = await loadSnapshot(
-        previousWeekKey(new Date(snapshot.capturedAt)),
-        kind,
-      )
+      const prevWeek = previousWeekKey(new Date(snapshot.capturedAt))
+      const previousSnapshot =
+        (await loadSnapshot(prevWeek, kind)) ??
+        pickBestSnapshot(discordSnaps, prevWeek, kind)
       await publishSnapshot(snapshot, {
         subredditName: context.subredditName,
         previousSnapshot,

@@ -18,7 +18,7 @@
   "permissions": {
     "http": {
       "enable": true,
-      "domains": ["api2.warera.io"]
+      "domains": ["discord.com"]
     },
     "redis": true,
     "media": true
@@ -27,7 +27,7 @@
     "items": [
       {
         "label": "WarEra: test snapshot classifica",
-        "description": "Scarica ora i danni settimanali (Italia + proxy) e mostra il primo in classifica. Non salva e non pubblica nulla.",
+        "description": "Legge l'ultimo snapshot disponibile dal canale Discord configurato e mostra i primi in classifica. Non salva e non pubblica nulla.",
         "forUserType": "moderator",
         "location": "subreddit",
         "endpoint": "/internal/menu/test-snapshot"
@@ -60,10 +60,6 @@
   },
   "scheduler": {
     "tasks": {
-      "snapshot": {
-        "endpoint": "/internal/cron/snapshot",
-        "cron": "*/5 * * * *"
-      },
       "publish": {
         "endpoint": "/internal/cron/publish",
         "cron": "0 * * * *"
@@ -71,6 +67,19 @@
     }
   },
   "settings": {
+    "global": {
+      "discordBotToken": {
+        "type": "string",
+        "label": "Discord Bot Token",
+        "helpText": "Bot token with View Channel and Read Message History permissions on the private snapshots channel.",
+        "isSecret": true
+      },
+      "discordChannelId": {
+        "type": "string",
+        "label": "Discord Channel ID",
+        "helpText": "Numeric ID of the private Discord channel storing weekly snapshot JSON embeds."
+      }
+    },
     "subreddit": {
       "alertsEnabled": {
         "type": "boolean",

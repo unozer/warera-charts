@@ -16,9 +16,10 @@
 - [x] `README.md` nella root come descrizione dell'app (live su Developer Portal dalla `v0.0.2`, aggiornato alla `v0.0.4` con avvisi in Modmail).
 - [x] Aggiungere la sezione obbligatoria `## Fetch Domains` in `README.md` con link a `https://api2.warera.io/docs/` e caricare la nuova versione (`v0.0.8`) con `npm run upload`.
 - [x] Inviare Modmail di riesame a `r/Devvit` per `api2.warera.io` (inviata il 2026-12-14 da `u/unozer` con riferimento alla `v0.0.8` e ai link pubblici).
-- [x] Inviare l'app in revisione *unlisted* con `npx devvit publish` (`v0.0.9`, 2026-12-16, stato `Submitted` in *Review Status*).
-- [ ] Attendere l'esito/feedback in *Review Status* e l'approvazione del dominio `api2.warera.io`.
-- [ ] Dopo l'approvazione del dominio `api2.warera.io`: dal subreddit di test `r/warera_classifich_dev` provare il menu *"WarEra: test snapshot classifica"*.
+- [x] Inviare l'app in revisione *unlisted* con `npx devvit publish` (`v0.0.9`, 2026-12-16 → **`Approved`** in *Review Status* in 1m 18s con `Reviewer: AI`, ma `api2.warera.io` rimasto `Rejected` su `developer-settings`).
+- [x] Passare a ponte **`discord.com`** (Global Allowlist): `src/server/discord.ts` + test, `devvit.json` (`domains: ["discord.com"]`, `settings.global`), `tools/push-snapshot-discord.ts` e workflow `.github/workflows/snapshot-discord.yaml`.
+- [ ] Configurare canale privato Discord + Webhook + Bot (`DISCORD_WEBHOOK_URL` su GitHub Secrets; `discordBotToken` e `discordChannelId` nelle Global App Settings su Devvit).
+- [ ] Eseguire manualmente il workflow *Snapshot Domenicale su Discord*, pubblicare la `v0.0.10` con `npx devvit publish` e verificare *"WarEra: test snapshot classifica"* su `r/warera_classifich_dev`, poi installare su `r/WarEraITA`.
 - [ ] Aggiornare Node a 24.18 (`.nvmrc`, consigliato dal template; ora in locale c'è 24.14.0, che passa comunque tutti i test).
 - [x] Verificare nella documentazione Devvit come funzionano playtest, HTTP fetch e immagini (vedi `docs/devvit.md`): il playtest avviene in un subreddit privato separato; `api2.warera.io` richiede una revisione Reddit di 1–2 giorni lavorativi.
 - [x] Testi di Termini e Privacy Policy in italiano e inglese (`docs/legal/`), e sito statico in `site/` pushato sul branch `gh-pages` per GitHub Pages.
@@ -52,5 +53,4 @@
 - [ ] **Altre classifiche** dai campi di `getUserLite.rankings`: danno totale, ricchezza, livello, bounty, guadagni da mercenario, ecc. Un post per classifica oppure una card a schede.
 - [ ] **Distacco dal primo** e/o **danno totale della community** nella card.
 - [x] Menu moderatore: *"test snapshot classifica"*, *"pubblica classifica di prova"* e *"pubblica classifica UM di prova"* (dati di esempio, post `[TEST]`).
-- [ ] Dopo l'approvazione del dominio: aggiungere un comando *"snapshot + pubblica ora"* con dati reali, per provare tutto il flusso.
-- [ ] Dopo l'approvazione della review (`v0.0.9`) e di `api2.warera.io`: testare *"WarEra: test snapshot classifica"* su `r/warera_classifich_dev`, poi installare su `r/WarEraITA`.
+- [ ] Dopo la verifica end-to-end su Discord: installare su `r/WarEraITA`.

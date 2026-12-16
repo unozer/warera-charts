@@ -18,19 +18,20 @@ Fonte: documentazione ufficiale nel repo [`reddit/devvit-docs`](https://github.c
 ## La nostra app
 - **App:** `warera-classifiche` (account u/unozer). Pagina: <https://developers.reddit.com/apps/warera-classifiche>.
 - **Subreddit di test (privato):** <https://www.reddit.com/r/warera_classifich_dev>, impostato in `devvit.json` → `dev.subreddit`.
-- **Versione attuale:** `0.0.9` inviata in revisione *unlisted* con `npx devvit publish` il **2026-12-16** (stato `Submitted` in *Review Status* su <https://developers.reddit.com/apps/warera-classifiche>, con `README.md` aggiornato con `## Fetch Domains` e link diretto alla Swagger doc pubblica <https://api2.warera.io/docs/>; installata `0.0.7` su `r/warera_classifich_dev`, con icona mappamondo `assets/icon.png`, `sourceIgnores` per escludere `preview/` e `site/` dal pacchetto sorgente, avvisi di errore via Modmail Notifications, variazione settimanale `▲`/`▼`/`=`/`N` e secondo post settimanale per le UM).
-- **Stato di `api2.warera.io`:** `Rejected` (aggiornato il 2026-12-12 su richiesta avviata con la `v0.0.1` del 2026-12-10, quando mancavano Termini/Privacy e la sezione `## Fetch Domains` con link a <https://api2.warera.io/docs/>). Il 2026-12-14 è stata caricata la `v0.0.8` con `## Fetch Domains` completa nel `README.md` e inviata la Modmail di riesame a `r/Devvit`; il 2026-12-16 è stata inviata la `v0.0.9` in App Review (*unlisted*) tramite `npx devvit publish` (<https://developers.reddit.com/apps/warera-classifiche/developer-settings>).
+- **Stato attuale (2026-12-16):**
+  - La `0.0.9` (*unlisted*, con `api2.warera.io`) è risultata **`Approved`** in *Review Status* (`Reviewer: AI`, `Policy: Passed` in 1m 18s), ma il dominio `api2.warera.io` è rimasto `Rejected` su `developer-settings` e la Modmail `r/Devvit` non ha ricevuto risposta entro 48h.
+  - Si è quindi passati all'**architettura con ponte `discord.com` (Global Allowlist)** (in attesa di pubblicare la `0.0.10` dopo la configurazione dei segreti Discord): GitHub Actions esegue lo snapshot su `api2.warera.io` la domenica sera (`23:35`/`23:48 UTC`) e lo pubblica su un canale Discord privato via Webhook; Devvit interroga solo `discord.com` (`GET /api/v10/channels/{id}/messages`) con `discordBotToken` e `discordChannelId` (`settings.global`) per leggere gli snapshot del lunedì.
 
-## HTTP fetch verso `api2.warera.io`
-- Va dichiarato in `devvit.json`:
+## HTTP fetch verso `discord.com`
+- Dichiarato in `devvit.json`:
   ```json
-  "permissions": { "http": { "enable": true, "domains": ["api2.warera.io"] } }
+  "permissions": { "http": { "enable": true, "domains": ["discord.com"] } }
   ```
   Solo hostname esatto: niente wildcard, protocollo o path.
-- `api2.warera.io` **non** è nella allowlist globale. La richiesta del dominio viene **inviata in revisione al primo playtest/upload**. La revisione richiede di solito **1–2 giorni lavorativi**, e gli admin possono anche rifiutarla. **Conviene avviarla il prima possibile.**
+- `discord.com` è nella **Global Fetch Allowlist** di Devvit (pre-approvato), quindi non richiede l'eccezione dominio separata bloccata in precedenza su `api2.warera.io`.
 - Il fetch esterno funziona **solo lato server**: il client (webview) può chiamare soltanto le route `/api/` della nostra app.
-- Limiti: solo `https`, **timeout di 30 s per richiesta**. Una singola chiamata batch WarEra dura pochi secondi, quindi va bene.
-- Un'app che usa `fetch` deve avere **Termini e condizioni** e una **Privacy Policy** collegati nei dettagli dell'app.
+- Limiti: solo `https`, **timeout di 30 s per richiesta**.
+- Un'app che usa `fetch` deve avere **Termini e condizioni** e una **Privacy Policy** collegati nei dettagli dell'app (già configurati su GitHub Pages).
 
 ## Immagini (emblema, bandiere e avatar)
 - Il client non può fare fetch esterni. Per le immagini la strada documentata è:

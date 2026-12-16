@@ -6,11 +6,11 @@ Community app for **r/WarEraITA**. Every Monday morning it posts the weekly **To
 
 ## What it does
 
-- **Sunday night** (23:50 and 23:55 UTC, shortly before the game resets its weekly leaderboards) it reads the weekly damage of the players and Military Units (UM) of the four countries from WarEra's public API and stores both Top 10s.
-- **Monday at 06:00 (Italian time)** it publishes two posts: one for players (`Classifica danni settimana <N> - <YEAR>`) and one for Military Units (`Classifica danni UM settimana <N> - <YEAR>`). Each card shows rank, avatar, name, country, damage, and week-over-week rank change (`▲`/`▼`/`=`/`N`, shown once a previous week exists). If the subreddit has a post flair named `classifiche`, it is applied.
+- **Sunday night** (23:35 and 23:48 UTC, shortly before the game resets its weekly leaderboards) a scheduled GitHub Actions workflow reads the public WarEra API (`api2.warera.io`), builds both Top 10 snapshots (players and Military Units), and posts them as JSON embeds into a private community Discord channel.
+- **Monday at 06:00 (Italian time)** the Devvit app reads the Sunday snapshot for the closed week from that private Discord channel (`discord.com`), saves it in Redis, and publishes two posts: one for players (`Classifica danni settimana <N> - <YEAR>`) and one for Military Units (`Classifica danni UM settimana <N> - <YEAR>`). Each card shows rank, avatar, name, country, damage, and week-over-week rank change (`▲`/`▼`/`=`/`N`, shown once a previous week exists). If the subreddit has a post flair named `classifiche`, it is applied.
 - For old.reddit and clients without interactive posts, the post also contains a text table with the same leaderboard.
 - Each week is published only once, even if the scheduled job runs several times.
-- If something fails (snapshot not saved or post not published), the app sends a notification to the subreddit's **Modmail** (*Notifications* section), configurable in the app settings.
+- If something fails (snapshot not found or post not published), the app sends a notification to the subreddit's **Modmail** (*Notifications* section), configurable in the app settings.
 
 ## Who it is for
 
@@ -18,27 +18,26 @@ The moderators and community of r/WarEraITA. The app only works in subreddits wh
 
 ## Important notes
 
-- Data comes only from WarEra's **public** API (`api2.warera.io`), with no account or token. The app reads public game data only (name, avatar, country, weekly damage) and **no Reddit user data**.
+- The Devvit app reads pre-computed public game snapshots (name, avatar, country, weekly damage) from the community's private Discord channel via `discord.com`, and **reads or sends zero Reddit user data** externally.
 - Reddit posts cannot display external images, so the avatars of the 10 players are re-uploaded to Reddit when the post is published.
 - Weekly snapshots and the avatar cache expire after 30 days. When a post is deleted or removed, the app deletes the leaderboard data linked to that post.
-- If WarEra's API does not respond on Sunday night, that week's post is not published and Modmail is notified.
+- If no valid snapshot is found on Monday morning, that week's post is not published and Modmail is notified.
 - The leaderboard card and post titles are in Italian, the language of the community.
 
 ## Fetch Domains
 
 The following domain is requested for this app:
 
-- `api2.warera.io` - Official public API backend for the browser strategy game [WarEra](https://warera.io) (public Swagger documentation at <https://api2.warera.io/docs/>). Used strictly server-side (on Sunday at 23:50/23:55 UTC and via the moderator test menu command) to read public weekly damage leaderboards via unauthenticated read-only `GET` requests:
-  - `GET /trpc/user.getUsersByCountry` (player IDs for Italy, Slovenia, Liechtenstein, and Mongolia)
-  - `GET /trpc/user.getUserLite` (batched public player fields: username, avatar URL, country, `weeklyUserDamages`, Military Unit ID)
-  - `GET /trpc/mu.getById` (batched public Military Unit fields: name, avatar URL, country, weekly damage)
-  - No API token is used and **no Reddit user data** (usernames, user IDs, posts, comments, or analytics) is ever sent to `api2.warera.io`.
+- `discord.com` - Included in Devvit's Global Fetch Allowlist. Used strictly server-side (on Monday at 06:00 `Europe/Rome` and via the moderator test menu command) to read the weekly leaderboard JSON embeds posted to a private community Discord channel:
+  - `GET /api/v10/channels/{channelId}/messages` (authenticated read-only request using the app's global `discordBotToken` secret and `discordChannelId` setting).
+  - **Zero Reddit user data** (no usernames, user IDs, posts, comments, or analytics) is ever sent to `discord.com`.
 
 ## Configuration
 
-1. Install the app in the subreddit from its page in the Reddit App Directory.
-2. In the installation settings, **"Avvisi di errore in Modmail"** is enabled by default so errors are reported in the subreddit Modmail (*Notifications* section). Turn it off if you prefer logs only.
-3. *(Optional)* Create a post flair with text `classifiche`: it will be applied to leaderboard posts.
+1. In the app's global Developer Settings, set **`discordBotToken`** (Bot token with `View Channel` and `Read Message History` on the private snapshot channel) and **`discordChannelId`**.
+2. Install the app in the subreddit from its page in the Reddit App Directory.
+3. In the installation settings, **"Avvisi di errore in Modmail"** is enabled by default so errors are reported in the subreddit Modmail (*Notifications* section). Turn it off if you prefer logs only.
+4. *(Optional)* Create a post flair with text `classifiche`: it will be applied to leaderboard posts.
 
 Nothing else is needed: snapshots and publishing run automatically every week.
 
@@ -48,9 +47,9 @@ From the subreddit menu (moderators only):
 
 | Command | What it does |
 | :--- | :--- |
-| **WarEra: test snapshot classifica** | Reads WarEra data now and shows a toast with the #1 player and #1 Military Unit. Saves and publishes nothing. |
-| **WarEra: pubblica classifica di prova** | Publishes a `[TEST]` players post with sample data, without calling WarEra. Meant for a test subreddit. |
-| **WarEra: pubblica classifica UM di prova** | Publishes a `[TEST]` Military Units post with sample data, without calling WarEra. Meant for a test subreddit. |
+| **WarEra: test snapshot classifica** | Reads the latest snapshot from the configured Discord channel and shows a toast with the #1 player and #1 Military Unit. Saves and publishes nothing. |
+| **WarEra: pubblica classifica di prova** | Publishes a `[TEST]` players post with sample data, without calling Discord. Meant for a test subreddit. |
+| **WarEra: pubblica classifica UM di prova** | Publishes a `[TEST]` Military Units post with sample data, without calling Discord. Meant for a test subreddit. |
 | **WarEra: test avviso** | Sends a test notification to the subreddit's Modmail (*Notifications* section). |
 
 ## Terms and privacy
