@@ -18,8 +18,9 @@
 - [x] Inviare Modmail di riesame a `r/Devvit` per `api2.warera.io` (inviata il 2026-12-14 da `u/unozer` con riferimento alla `v0.0.8` e ai link pubblici).
 - [x] Inviare l'app in revisione *unlisted* con `npx devvit publish` (`v0.0.9`, 2026-12-16 → **`Approved`** in *Review Status* in 1m 18s con `Reviewer: AI`, ma `api2.warera.io` rimasto `Rejected` su `developer-settings`).
 - [x] Passare a ponte **`discord.com`** (Global Allowlist): `src/server/discord.ts` + test, `devvit.json` (`domains: ["discord.com"]`, `settings.global`), `tools/push-snapshot-discord.ts` e workflow `.github/workflows/snapshot-discord.yaml`.
+- [x] Pubblicare `v0.0.10` (*unlisted*) con `npx devvit publish` (2026-12-16) e installarla su `r/warera_classifich_dev`.
 - [ ] Configurare canale privato Discord + Webhook + Bot (`DISCORD_WEBHOOK_URL` su GitHub Secrets; `discordBotToken` e `discordChannelId` nelle Global App Settings su Devvit).
-- [ ] Eseguire manualmente il workflow *Snapshot Domenicale su Discord*, pubblicare la `v0.0.10` con `npx devvit publish` e verificare *"WarEra: test snapshot classifica"* su `r/warera_classifich_dev`, poi installare su `r/WarEraITA`.
+- [ ] Eseguire manualmente il workflow *Snapshot Domenicale su Discord*, verificare *"WarEra: test snapshot classifica"* su `r/warera_classifich_dev` e, appena `v0.0.10` è `Approved`, installarla su `r/WarEraITA`.
 - [ ] Aggiornare Node a 24.18 (`.nvmrc`, consigliato dal template; ora in locale c'è 24.14.0, che passa comunque tutti i test).
 - [x] Verificare nella documentazione Devvit come funzionano playtest, HTTP fetch e immagini (vedi `docs/devvit.md`): il playtest avviene in un subreddit privato separato; `api2.warera.io` richiede una revisione Reddit di 1–2 giorni lavorativi.
 - [x] Testi di Termini e Privacy Policy in italiano e inglese (`docs/legal/`), e sito statico in `site/` pushato sul branch `gh-pages` per GitHub Pages.
